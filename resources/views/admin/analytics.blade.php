@@ -1,4 +1,4 @@
-<x-layouts.app title="Analytics Platform">
+﻿<x-layouts.app title="Analytics Platform">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Analytics Platform</h1>
@@ -25,12 +25,12 @@
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Sekolah</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Perguruan Tinggi</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $stats['total_schools'] }}</p>
                     <p class="text-xs text-green-600 mt-1">{{ $stats['active_schools'] }} aktif</p>
                 </div>
-                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                     </svg>
                 </div>
@@ -54,7 +54,7 @@
                 <div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Total Laporan</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ number_format($stats['total_reports']) }}</p>
-                    <p class="text-xs text-blue-600 mt-1">{{ $stats['this_month_reports'] }} bulan ini</p>
+                    <p class="text-xs text-primary-600 mt-1">{{ $stats['this_month_reports'] }} bulan ini</p>
                 </div>
                 <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
                     <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Kasus Siswa</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Kasus Mahasiswa</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ number_format($stats['total_cases']) }}</p>
                     <p class="text-xs text-orange-600 mt-1">{{ $stats['open_cases'] }} terbuka</p>
                 </div>
@@ -122,7 +122,7 @@
     <div class="grid lg:grid-cols-2 gap-6">
         <!-- Top Schools -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Sekolah Teraktif</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Perguruan Tinggi Teraktif</h3>
             <div class="space-y-3">
                 @foreach($topSchools as $school)
                 <a href="{{ route('admin.school.detail', $school) }}" class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
@@ -159,8 +159,8 @@
                         </div>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
                             @if($report->status === 'selesai') bg-green-100 text-green-700
-                            @elseif($report->status === 'diproses') bg-yellow-100 text-yellow-700
-                            @else bg-blue-100 text-blue-700 @endif">
+                            @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700
+                            @else bg-primary-100 text-primary-700 @endif">
                             {{ $report->status }}
                         </span>
                     </div>
@@ -175,7 +175,7 @@
         <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Export Data</h3>
         <div class="flex flex-wrap gap-3">
             <a href="{{ route('admin.export.csv', 'schools') }}" class="btn-secondary text-sm">
-                📊 Export Sekolah (CSV)
+                📊 Export Perguruan Tinggi (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'reports') }}" class="btn-secondary text-sm">
                 📋 Export Laporan (CSV)

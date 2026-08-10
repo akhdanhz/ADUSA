@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Syarat dan Ketentuan e-Report - Sistem Laporan Siswa Digital">
-    <title>Syarat dan Ketentuan - e-Report</title>
+    <meta name="description" content="Syarat dan Ketentuan ADUSA - Sistem Laporan Mahasiswa Digital">
+    <title>Syarat dan Ketentuan - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
-            background: linear-gradient(135deg, #3CB371 0%, #00B4D8 100%);
+            background: linear-gradient(135deg, #00509d 0%, #fdc500 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -26,7 +26,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10 w-auto">
+                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -92,7 +92,7 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">Pendahuluan</h2>
                     <p class="text-white/80 leading-relaxed">
-                        Selamat datang di e-Report. Dengan mengakses dan menggunakan platform e-Report, 
+                        Selamat datang di ADUSA. Dengan mengakses dan menggunakan platform ADUSA, 
                         Anda setuju untuk terikat dengan Syarat dan Ketentuan berikut. Harap baca dengan 
                         seksama sebelum menggunakan layanan kami.
                     </p>
@@ -101,7 +101,7 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">1. Penerimaan Ketentuan</h2>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        Dengan mendaftar, mengakses, atau menggunakan layanan e-Report, Anda menyatakan bahwa:
+                        Dengan mendaftar, mengakses, atau menggunakan layanan ADUSA, Anda menyatakan bahwa:
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
                         <li>Anda telah membaca dan memahami Syarat dan Ketentuan ini</li>
@@ -114,12 +114,12 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">2. Deskripsi Layanan</h2>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        e-Report adalah platform berbasis web untuk manajemen laporan siswa digital yang menyediakan:
+                        ADUSA adalah platform berbasis web untuk manajemen laporan mahasiswa digital yang menyediakan:
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
-                        <li>Sistem pelaporan pelanggaran siswa secara digital</li>
+                        <li>Sistem pelaporan pelanggaran mahasiswa secara digital</li>
                         <li>Dashboard analytics untuk monitoring laporan</li>
-                        <li>Manajemen kasus siswa dan guru</li>
+                        <li>Manajemen kasus mahasiswa dan dosen</li>
                         <li>Notifikasi real-time untuk update status laporan</li>
                         <li>Export data dan laporan dalam format PDF</li>
                         <li>Multi-role access control untuk berbagai pengguna</li>
@@ -160,7 +160,7 @@
                         <li>Mengakses sistem tanpa otorisasi atau mencoba menembus keamanan</li>
                         <li>Menggunakan bot, scraper, atau alat otomatis lainnya</li>
                         <li>Mengganggu atau merusak integritas atau kinerja layanan</li>
-                        <li>Menyalahgunakan data pribadi siswa atau pengguna lain</li>
+                        <li>Menyalahgunakan data pribadi mahasiswa atau pengguna lain</li>
                     </ul>
                 </div>
 
@@ -168,7 +168,7 @@
                     <h2 class="text-2xl font-bold mb-4 text-white">5. Langganan dan Pembayaran</h2>
                     <h3 class="text-xl font-semibold mb-3 text-white">5.1 Paket Langganan</h3>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        e-Report menawarkan berbagai paket langganan dengan fitur dan batasan yang berbeda. 
+                        ADUSA menawarkan berbagai paket langganan dengan fitur dan batasan yang berbeda. 
                         Semua paket dimulai dengan trial gratis 7 hari.
                     </p>
                     <h3 class="text-xl font-semibold mb-3 text-white">5.2 Pembayaran</h3>
@@ -203,7 +203,7 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">7. Hak Kekayaan Intelektual</h2>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        Semua hak kekayaan intelektual dalam platform e-Report, termasuk namun tidak 
+                        Semua hak kekayaan intelektual dalam platform ADUSA, termasuk namun tidak 
                         terbatas pada kode sumber, desain, logo, dan konten, adalah milik PT. Kreasi 
                         Digital Creative Minds Indonesia.
                     </p>
@@ -287,8 +287,8 @@
                         Jika Anda memiliki pertanyaan tentang Syarat dan Ketentuan ini, silakan hubungi kami:
                     </p>
                     <div class="space-y-2 text-white/80">
-                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@ereport.systems" class="text-emerald-400 hover:text-emerald-300">support@ereport.systems</a></p>
-                        <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/628990772526" class="text-emerald-400 hover:text-emerald-300">+62 899 077 2526</a></p>
+                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@adusa.systems" class="text-emerald-400 hover:text-emerald-300">support@adusa.systems</a></p>
+                        <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/6285624036962" class="text-emerald-400 hover:text-emerald-300">+62 856 240 369 62</a></p>
                         <p><strong class="text-white">Perusahaan:</strong> PT. Kreasi Digital Creative Minds Indonesia</p>
                     </div>
                 </div>
@@ -300,7 +300,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} e-Report. All rights reserved.</p>
+                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

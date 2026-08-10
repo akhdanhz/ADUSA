@@ -1,7 +1,7 @@
-<x-layouts.app title="Riwayat Pembayaran">
+﻿<x-layouts.app title="Riwayat Pembayaran">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Riwayat Pembayaran</h1>
-        <p class="text-gray-600 mt-1">Semua transaksi pembayaran sekolah Anda</p>
+        <p class="text-gray-600 mt-1">Semua transaksi pembayaran perguruan tinggi Anda</p>
     </div>
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
@@ -42,7 +42,7 @@
                             @php
                                 $statusConfig = match($transaction->transaction_status) {
                                     'success', 'settlement' => ['text' => 'Paid', 'class' => 'bg-green-100 text-green-700'],
-                                    'pending' => ['text' => 'Pending', 'class' => 'bg-yellow-100 text-yellow-700'],
+                                    'pending' => ['text' => 'Pending', 'class' => 'bg-secondary-100 text-secondary-700'],
                                     'expire', 'expired' => ['text' => 'Expired', 'class' => 'bg-red-100 text-red-700'],
                                     'cancel', 'deny' => ['text' => 'Failed', 'class' => 'bg-red-100 text-red-700'],
                                     default => ['text' => ucfirst($transaction->transaction_status), 'class' => 'bg-gray-100 text-gray-700'],
@@ -88,7 +88,7 @@
                     @php
                         $statusConfig = match($transaction->transaction_status) {
                             'success', 'settlement' => ['text' => 'Paid', 'class' => 'bg-green-100 text-green-700'],
-                            'pending' => ['text' => 'Pending', 'class' => 'bg-yellow-100 text-yellow-700'],
+                            'pending' => ['text' => 'Pending', 'class' => 'bg-secondary-100 text-secondary-700'],
                             'expire', 'expired' => ['text' => 'Expired', 'class' => 'bg-red-100 text-red-700'],
                             'cancel', 'deny' => ['text' => 'Failed', 'class' => 'bg-red-100 text-red-700'],
                             default => ['text' => ucfirst($transaction->transaction_status), 'class' => 'bg-gray-100 text-gray-700'],

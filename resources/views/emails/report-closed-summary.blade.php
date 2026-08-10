@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -65,7 +65,7 @@
                 </div>
                 <div class="meta-item">
                     <label>Ditangani Oleh</label>
-                    <value>{{ $report->assignedTo->name ?? 'Tim Sekolah' }}</value>
+                    <value>{{ $report->assignedTo->name ?? 'Tim Perguruan Tinggi' }}</value>
                 </div>
                 <div class="meta-item">
                     <label>Tanggal Selesai</label>

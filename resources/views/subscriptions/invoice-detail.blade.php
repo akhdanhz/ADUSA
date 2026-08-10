@@ -1,4 +1,4 @@
-<x-layouts.app title="Invoice Detail">
+﻿<x-layouts.app title="Invoice Detail">
     <div class="max-w-4xl mx-auto">
         <!-- Back Button -->
         <div class="mb-6">
@@ -35,7 +35,7 @@
                         <h3 class="text-sm font-semibold text-gray-500 uppercase mb-3">Diterbitkan Atas Nama</h3>
                         <div class="text-gray-900">
                             <p class="font-bold text-lg mb-1">E-Report System</p>
-                            <p class="text-gray-600 text-sm">Platform Manajemen Laporan Sekolah</p>
+                            <p class="text-gray-600 text-sm">Platform Manajemen Laporan Perguruan Tinggi</p>
                             <p class="text-gray-600 text-sm mt-2">support@e-report.com</p>
                         </div>
                     </div>
@@ -120,7 +120,7 @@
                             @php
                                 $statusConfig = match($transaction->transaction_status) {
                                     'success', 'settlement' => ['text' => 'Lunas', 'class' => 'bg-green-100 text-green-700'],
-                                    'pending' => ['text' => 'Menunggu Pembayaran', 'class' => 'bg-yellow-100 text-yellow-700'],
+                                    'pending' => ['text' => 'Menunggu Pembayaran', 'class' => 'bg-secondary-100 text-secondary-700'],
                                     'expire', 'expired' => ['text' => 'Kadaluarsa', 'class' => 'bg-red-100 text-red-700'],
                                     'cancel', 'deny' => ['text' => 'Dibatalkan', 'class' => 'bg-red-100 text-red-700'],
                                     default => ['text' => ucfirst($transaction->transaction_status), 'class' => 'bg-gray-100 text-gray-700'],

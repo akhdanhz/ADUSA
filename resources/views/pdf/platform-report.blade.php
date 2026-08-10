@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -114,11 +114,11 @@
             <div class="stats-row">
                 <div class="stat-box">
                     <div class="value">{{ $stats['total_schools'] }}</div>
-                    <div class="label">Total Sekolah</div>
+                    <div class="label">Total Perguruan Tinggi</div>
                 </div>
                 <div class="stat-box">
                     <div class="value">{{ $stats['active_schools'] }}</div>
-                    <div class="label">Sekolah Aktif</div>
+                    <div class="label">Perguruan Tinggi Aktif</div>
                 </div>
                 <div class="stat-box">
                     <div class="value">{{ $stats['trial_schools'] }}</div>
@@ -134,7 +134,7 @@
                 </div>
                 <div class="stat-box">
                     <div class="value">{{ $stats['total_cases'] }}</div>
-                    <div class="label">Kasus Siswa</div>
+                    <div class="label">Kasus Mahasiswa</div>
                 </div>
             </div>
         </div>
@@ -157,12 +157,12 @@
     </div>
 
     <div class="section">
-        <div class="section-title">Top 10 Sekolah Berdasarkan Aktivitas</div>
+        <div class="section-title">Top 10 Perguruan Tinggi Berdasarkan Aktivitas</div>
         <table>
             <thead>
                 <tr>
                     <th>No</th>
-                    <th>Nama Sekolah</th>
+                    <th>Nama Perguruan Tinggi</th>
                     <th>NPSN</th>
                     <th>Jumlah User</th>
                     <th>Jumlah Laporan</th>

@@ -1,7 +1,7 @@
-<x-layouts.app title="Papan Peringkat">
+﻿<x-layouts.app title="Papan Peringkat">
     <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">🏆 Papan Peringkat Sekolah</h1>
-        <p class="text-gray-600 dark:text-gray-400 mt-1">Siapa siswa paling aktif berkontribusi untuk sekolah?</p>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">🏆 Papan Peringkat Perguruan Tinggi</h1>
+        <p class="text-gray-600 dark:text-gray-400 mt-1">Siapa mahasiswa paling aktif berkontribusi untuk perguruan tinggi?</p>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-8">
@@ -18,7 +18,7 @@
                         <thead class="bg-gray-50 dark:bg-gray-700/50">
                             <tr>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rank</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Siswa</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
                                 <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Streak</th>
                                 <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Total Poin</th>
                             </tr>
@@ -87,7 +87,7 @@
                     <h3 class="text-primary-100 font-medium mb-1">Total Poin Anda</h3>
                     <div class="text-4xl font-bold mb-4">{{ number_format($user->total_points) }} pts</div>
                     <div class="flex items-center justify-between text-sm bg-white/10 rounded-lg p-3">
-                        <span>Peringkat Sekolah</span>
+                        <span>Peringkat Perguruan Tinggi</span>
                         <span class="font-bold">#{{ $myRank }}</span>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                             <span class="text-green-500 mr-2">+10</span> Kirim Laporan
                         </li>
                         <li class="flex items-center">
-                            <span class="text-blue-500 mr-2">+5</span> Laporan Selesai
+                            <span class="text-primary-500 mr-2">+5</span> Laporan Selesai
                         </li>
                         <li class="flex items-center">
                             <span class="text-orange-500 mr-2">+2</span> Streak Harian

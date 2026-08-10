@@ -74,10 +74,19 @@ class AnalyticsController extends Controller
 
         $totalUsers = User::where('school_id', $schoolId)->count();
         
+        $driver = DB::connection()->getDriverName();
+        if ($driver === 'sqlite') {
+            $avgQuery = 'AVG(julianday(updated_at) - julianday(created_at)) as avg_days';
+        } elseif ($driver === 'pgsql') {
+            $avgQuery = 'AVG(EXTRACT(EPOCH FROM (updated_at - created_at)) / 86400) as avg_days';
+        } else {
+            $avgQuery = 'AVG(DATEDIFF(updated_at, created_at)) as avg_days';
+        }
+
         $avgResolutionDays = Report::where('school_id', $schoolId)
             ->where('status', 'selesai')
             ->whereNotNull('updated_at')
-            ->selectRaw('AVG(DATEDIFF(updated_at, created_at)) as avg_days')
+            ->selectRaw($avgQuery)
             ->value('avg_days') ?? 0;
 
         $monthChange = $lastMonthReports > 0 
@@ -135,9 +144,18 @@ class AnalyticsController extends Controller
             ];
         }
 
+        $driver = DB::connection()->getDriverName();
+        if ($driver === 'sqlite') {
+            $selectMonth = "strftime('%Y-%m', created_at) as month";
+        } elseif ($driver === 'pgsql') {
+            $selectMonth = "to_char(created_at, 'YYYY-MM') as month";
+        } else {
+            $selectMonth = "DATE_FORMAT(created_at, '%Y-%m') as month";
+        }
+
         $reports = Report::where('school_id', $schoolId)
             ->where('created_at', '>=', Carbon::now()->subMonths(6))
-            ->select(DB::raw('DATE_FORMAT(created_at, "%Y-%m") as month'), DB::raw('count(*) as total'))
+            ->select(DB::raw($selectMonth), DB::raw('count(*) as total'))
             ->groupBy('month')
             ->get();
 

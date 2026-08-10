@@ -202,11 +202,11 @@ class User extends Authenticatable
     {
         return match($this->role) {
             'super_admin' => 'Super Admin',
-            'admin_sekolah' => 'Admin Sekolah',
-            'manajemen_sekolah' => 'Manajemen Sekolah',
-            'staf_kesiswaan' => 'Staf Kesiswaan',
-            'guru' => 'Guru',
-            'siswa' => 'Siswa',
+            'admin_sekolah' => 'Admin Perguruan Tinggi',
+            'manajemen_sekolah' => 'Manajemen Perguruan Tinggi',
+            'staf_kesiswaan' => 'Tenaga Kesiswaan',
+            'guru' => 'Dosen',
+            'siswa' => 'Mahasiswa',
             default => 'Unknown',
         };
     }

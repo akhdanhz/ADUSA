@@ -1,4 +1,4 @@
-<x-layouts.app title="Edit Pengguna">
+﻿<x-layouts.app title="Edit Pengguna">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Edit Pengguna</h1>
         <p class="text-gray-600 mt-1">Perbarui informasi pengguna</p>
@@ -55,19 +55,19 @@
                 </label>
                 <select id="role" name="role" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('role') border-danger-500 @enderror">
-                    <option value="manajemen_sekolah" {{ old('role', $user->role) == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Sekolah</option>
-                    <option value="staf_kesiswaan" {{ old('role', $user->role) == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kesiswaan</option>
-                    <option value="guru" {{ old('role', $user->role) == 'guru' ? 'selected' : '' }}>Guru</option>
-                    <option value="siswa" {{ old('role', $user->role) == 'siswa' ? 'selected' : '' }}>Siswa</option>
+                    <option value="manajemen_sekolah" {{ old('role', $user->role) == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
+                    <option value="staf_kesiswaan" {{ old('role', $user->role) == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
+                    <option value="guru" {{ old('role', $user->role) == 'guru' ? 'selected' : '' }}>Dosen</option>
+                    <option value="siswa" {{ old('role', $user->role) == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
                 @error('role')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
                 @enderror
             </div>
 
-            <!-- NIP/NISN -->
+            <!-- NIK/NIM -->
             <div>
-                <label for="nip_nisn" class="block text-sm font-medium text-gray-700 mb-2">NIP/NISN</label>
+                <label for="nip_nisn" class="block text-sm font-medium text-gray-700 mb-2">NIK/NIM</label>
                 <input type="text" id="nip_nisn" name="nip_nisn" value="{{ old('nip_nisn', $user->nip_nisn) }}" 
                     maxlength="20" pattern="[0-9]*"
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('nip_nisn') border-danger-500 @enderror">
@@ -89,8 +89,8 @@
             </div>
 
             <!-- Password -->
-            <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-100">
-                <p class="text-sm text-yellow-700 mb-4">
+            <div class="p-4 bg-secondary-50 rounded-xl border border-secondary-100">
+                <p class="text-sm text-secondary-700 mb-4">
                     <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>

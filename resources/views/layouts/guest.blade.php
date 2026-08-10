@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Login' }} - e-Report</title>
+    <title>{{ $title ?? 'Login' }} - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
@@ -16,7 +16,7 @@
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <style>
         .gradient-bg {
-            background: linear-gradient(135deg, #7ED87E 0%, #3CB371 30%, #00B4D8 70%, #155E75 100%);
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 25%, #2563eb 70%, #1d4ed8 100%);
             position: relative;
             overflow: hidden;
         }
@@ -59,7 +59,7 @@
             <div class="absolute inset-0 flex flex-col justify-center items-center px-8 py-12 text-white">
                 <!-- Logo -->
                 <div class="absolute top-6 left-6 flex items-center">
-                    <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-8">
+                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-8">
                 </div>
 
                 <!-- Main Text -->
@@ -68,14 +68,14 @@
                         Selamat<br>Datang.
                     </h1>
                     <p class="text-base text-white/80 max-w-sm">
-                        Sistem manajemen laporan digital untuk sekolah modern Indonesia.
+                        Sistem manajemen laporan digital untuk perguruan tinggi modern Indonesia.
                     </p>
                 </div>
 
                 <!-- Bottom decoration -->
                 <div class="absolute bottom-6 left-6 right-6">
                     <div class="flex items-center justify-between text-white/60 text-xs">
-                        <span>© {{ date('Y') }} e-Report</span>
+                        <span>© {{ date('Y') }} ADUSA</span>
                         <a href="/" class="hover:text-white transition-colors flex items-center gap-1">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -94,7 +94,7 @@
                 <div class="w-full max-w-sm">
                     <!-- Mobile Logo -->
                     <div class="md:hidden flex items-center justify-center mb-6">
-                        <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-8">
+                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-8">
                     </div>
 
                     {{ $slot ?? '' }}
@@ -148,8 +148,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>`;
             } else {
-                bgColor = 'bg-blue-600';
-                borderColor = 'border-blue-700';
+                bgColor = 'bg-primary-600';
+                borderColor = 'border-primary-700';
                 textColor = 'text-white';
                 icon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>

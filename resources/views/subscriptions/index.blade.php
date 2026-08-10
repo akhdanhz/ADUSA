@@ -8,7 +8,7 @@
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Kelola Langganan</h1>
-            <p class="text-gray-600 dark:text-gray-400 mt-1">Kelola paket dan pembayaran langganan sekolah Anda</p>
+            <p class="text-gray-600 dark:text-gray-400 mt-1">Kelola paket dan pembayaran langganan perguruan tinggi Anda</p>
         </div>
         <a href="{{ route('subscriptions.packages') }}" class="btn-primary">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -32,7 +32,7 @@
             
             @if($currentSubscription)
                 <div class="flex items-start gap-6">
-                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
@@ -57,7 +57,7 @@
                                 </span>
                             </div>
                             <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
-                                <div class="h-2.5 rounded-full {{ $currentSubscription->payment_method === 'trial' ? 'bg-orange-500' : ($subscriptionInfo['is_expiring_soon'] ? 'bg-amber-500' : 'bg-indigo-600') }}" 
+                                <div class="h-2.5 rounded-full {{ $currentSubscription->payment_method === 'trial' ? 'bg-orange-500' : ($subscriptionInfo['is_expiring_soon'] ? 'bg-amber-500' : 'bg-primary-600') }}" 
                                      style="width: {{ $subscriptionInfo['progress_percent'] }}%"></div>
                             </div>
                             <div class="flex justify-between text-xs text-gray-400 mt-1">
@@ -179,25 +179,25 @@
             @else
                 <ul class="space-y-3">
                     <li class="flex items-center text-gray-600 dark:text-gray-400">
-                        <svg class="w-5 h-5 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
                         Akses semua fitur
                     </li>
                     <li class="flex items-center text-gray-600 dark:text-gray-400">
-                        <svg class="w-5 h-5 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
                         Multi-user access
                     </li>
                     <li class="flex items-center text-gray-600 dark:text-gray-400">
-                        <svg class="w-5 h-5 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V17a2 2 0 01-2 2z"/>
                         </svg>
                         Laporan analytics
                     </li>
                     <li class="flex items-center text-gray-600 dark:text-gray-400">
-                        <svg class="w-5 h-5 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         Support prioritas
@@ -211,19 +211,19 @@
     <div class="card">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Paket Tersedia</h2>
-            <a href="{{ route('subscriptions.packages') }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Lihat Semua →</a>
+            <a href="{{ route('subscriptions.packages') }}" class="text-primary-600 hover:text-primary-800 text-sm font-medium">Lihat Semua →</a>
         </div>
         
         <div class="grid md:grid-cols-3 gap-4">
             @foreach($packages->take(3) as $pkg)
-                <div class="border rounded-xl p-5 {{ $pkg->is_featured ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-200 dark:border-gray-700' }} relative">
+                <div class="border rounded-xl p-5 {{ $pkg->is_featured ? 'border-primary-500 ring-2 ring-primary-500' : 'border-gray-200 dark:border-gray-700' }} relative">
                     @if($pkg->badge_text)
-                        <span class="absolute -top-3 left-4 px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500 text-white">
+                        <span class="absolute -top-3 left-4 px-3 py-1 text-xs font-semibold rounded-full bg-primary-500 text-white">
                             {{ $pkg->badge_text }}
                         </span>
                     @endif
                     <h3 class="font-semibold text-gray-900 dark:text-white">{{ $pkg->name }}</h3>
-                    <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-2">{{ $pkg->formatted_price }}</p>
+                    <p class="text-2xl font-bold text-primary-600 dark:text-primary-400 mt-2">{{ $pkg->formatted_price }}</p>
                     <p class="text-sm text-gray-500 dark:text-gray-400">{{ $pkg->duration_months }} bulan</p>
                     <a href="{{ route('subscriptions.checkout', $pkg) }}" class="block w-full text-center mt-4 {{ $pkg->is_featured ? 'btn-primary' : 'btn-outline' }} text-sm py-2">
                         Pilih
@@ -238,7 +238,7 @@
         <div class="card">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Riwayat Pembayaran</h2>
-                <a href="{{ route('subscriptions.history') }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Lihat Semua →</a>
+                <a href="{{ route('subscriptions.history') }}" class="text-primary-600 hover:text-primary-800 text-sm font-medium">Lihat Semua →</a>
             </div>
             
             <div class="overflow-x-auto">
@@ -256,7 +256,7 @@
                             <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                                 <td class="py-3 font-mono text-sm text-gray-900 dark:text-white">
                                     @if($transaction->transaction_status === 'pending')
-                                        <a href="{{ route('subscriptions.waiting', $transaction->order_id) }}" class="text-indigo-600 hover:text-indigo-800 hover:underline">
+                                        <a href="{{ route('subscriptions.waiting', $transaction->order_id) }}" class="text-primary-600 hover:text-primary-800 hover:underline">
                                             {{ $transaction->order_id }}
                                         </a>
                                     @else
@@ -269,7 +269,7 @@
                                     @php
                                         $statusConfig = match($transaction->transaction_status) {
                                             'success', 'settlement' => ['text' => 'Paid', 'class' => 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'],
-                                            'pending' => ['text' => 'Pending', 'class' => 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'],
+                                            'pending' => ['text' => 'Pending', 'class' => 'bg-secondary-100 text-secondary-700 dark:bg-secondary-900/30 dark:text-secondary-400'],
                                             'expire', 'expired' => ['text' => 'Expired', 'class' => 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'],
                                             'cancel', 'deny' => ['text' => 'Failed', 'class' => 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'],
                                             default => ['text' => ucfirst($transaction->transaction_status), 'class' => 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400'],
@@ -498,6 +498,103 @@
 </script>
 @endpush
 
+
+{{-- ============================================================ --}}
+{{-- [TEST ONLY] Developer Panel - Hanya tampil di APP_ENV=local  --}}
+{{-- ============================================================ --}}
+@if(app()->isLocal())
+<div id="dev-panel" class="fixed bottom-6 left-6 z-50" x-data="{ open: false }">
+
+    {{-- Toggle Fab Button --}}
+    <button @click="open = !open"
+        class="flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl font-bold text-sm transition-all duration-300 focus:outline-none"
+        :class="open
+            ? 'bg-gray-800 text-amber-400 border-2 border-amber-400'
+            : 'bg-amber-400 text-gray-900 hover:bg-amber-300 border-2 border-amber-500'"
+        title="Developer Testing Panel">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span x-show="!open">Dev</span>
+        <span x-show="open" style="display:none">✕ Tutup</span>
+    </button>
+
+    {{-- Panel Card --}}
+    <div x-show="open"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+         x-transition:leave-end="opacity-0 translate-y-4 scale-95"
+         style="display:none"
+         class="absolute bottom-full mb-3 left-0 w-80 bg-gray-900 border-2 border-amber-400 rounded-2xl shadow-2xl overflow-hidden">
+
+        {{-- Header --}}
+        <div class="bg-amber-400 px-4 py-3 flex items-center gap-2">
+            <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+            </svg>
+            <span class="font-bold text-gray-900 text-sm">🧪 Zona Developer</span>
+            <span class="ml-auto text-xs bg-gray-900 text-amber-400 px-2 py-0.5 rounded-full font-mono">LOCAL</span>
+        </div>
+
+        {{-- Body --}}
+        <div class="p-4 space-y-4">
+
+            {{-- Status indicator --}}
+            <div class="flex items-center gap-3 bg-gray-800 rounded-xl px-3 py-2.5">
+                <div class="w-2.5 h-2.5 rounded-full flex-shrink-0 {{ $currentSubscription ? 'bg-green-400 animate-pulse' : 'bg-red-400' }}"></div>
+                <div>
+                    <p class="text-xs text-gray-400 font-medium">Status Langganan</p>
+                    @if($currentSubscription)
+                        <p class="text-green-400 text-xs font-mono font-bold">
+                            AKTIF → {{ $currentSubscription->expires_at->format('d M Y') }}
+                        </p>
+                        <p class="text-gray-500 text-xs font-mono">
+                            via {{ $currentSubscription->payment_method }}
+                        </p>
+                    @else
+                        <p class="text-red-400 text-xs font-mono font-bold">TIDAK AKTIF</p>
+                    @endif
+                </div>
+            </div>
+
+            {{-- Toggle Button --}}
+            <form method="POST" action="{{ route('subscriptions.test-activate') }}">
+                @csrf
+                @if($currentSubscription)
+                    <button type="submit"
+                        onclick="return confirm('Nonaktifkan langganan test ini?')"
+                        class="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-400 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                        </svg>
+                        Nonaktifkan Langganan
+                    </button>
+                @else
+                    <button type="submit"
+                        class="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Aktifkan 30 Hari (Test)
+                    </button>
+                @endif
+            </form>
+
+            {{-- Info --}}
+            <p class="text-gray-500 text-xs text-center leading-relaxed">
+                Panel ini hanya muncul di <code class="text-amber-400 font-mono bg-gray-800 px-1 rounded">APP_ENV=local</code>.<br>
+                Tidak akan tampil di production.
+            </p>
+        </div>
+    </div>
+</div>
+@endif
 
 @endsection
 

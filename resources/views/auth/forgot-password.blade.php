@@ -50,7 +50,7 @@
                 id="email" 
                 name="email" 
                 value="{{ old('email') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('email') border-danger-500 @enderror"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('email') border-danger-500 @enderror"
                 placeholder="Masukkan email terdaftar"
                 required
                 autofocus
@@ -60,7 +60,7 @@
 
 
         <!-- Submit Button -->
-        <button type="submit" class="w-full bg-gradient-to-r from-[#3CB371] to-[#00B4D8] hover:from-[#2E8B57] hover:to-[#0096C7] text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm">
+        <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
             </svg>
@@ -70,7 +70,7 @@
 
     <!-- Back to Login -->
     <div class="mt-6 text-center text-sm">
-        <a href="{{ route('login') }}" class="text-[#00B4D8] hover:text-[#155E75] font-medium inline-flex items-center gap-1">
+        <a href="{{ route('login') }}" class="text-secondary-500 hover:text-secondary-700 font-medium inline-flex items-center gap-1">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>

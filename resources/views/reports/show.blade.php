@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $report->title }}">
+﻿<x-layouts.app title="{{ $report->title }}">
     <div class="mb-6">
         <a href="{{ route('reports.index') }}"
             class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
@@ -319,8 +319,8 @@
                 <h4 class="font-medium text-gray-900 mb-4">Status Laporan</h4>
                 <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
                     @if($report->status === 'selesai') bg-green-100 text-green-700
-                    @elseif($report->status === 'ditindaklanjuti') bg-blue-100 text-blue-700
-                    @elseif($report->status === 'diproses') bg-yellow-100 text-yellow-700
+                    @elseif($report->status === 'ditindaklanjuti') bg-primary-100 text-primary-700
+                    @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700
                     @else bg-gray-100 text-gray-700 @endif">
                     {{ ucfirst($report->status) }}
                 </span>
@@ -347,7 +347,7 @@
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="font-medium text-gray-900">Audit Trail</h4>
-                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full">Secure</span>
+                        <span class="bg-primary-100 text-primary-800 text-xs px-2 py-0.5 rounded-full">Secure</span>
                     </div>
                     <p class="text-xs text-gray-500 mb-4">Lihat riwayat akses dan perubahan data sensitif laporan ini.</p>
                     <a href="{{ route('audit.show', $report) }}"
@@ -366,7 +366,7 @@
             @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <h4 class="font-medium text-gray-900 mb-4 flex items-center">
-                        <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 mr-2 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
@@ -375,12 +375,12 @@
 
                     @if($report->isAssigned())
                         <!-- Currently Assigned -->
-                        <div class="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-100">
-                            <p class="text-xs text-blue-600 font-medium mb-2">Ditugaskan ke:</p>
+                        <div class="mb-4 p-3 bg-primary-50 rounded-lg border border-primary-100">
+                            <p class="text-xs text-primary-600 font-medium mb-2">Ditugaskan ke:</p>
                             <div class="flex items-center">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-2">
                                     <span
-                                        class="text-blue-700 text-sm font-semibold">{{ strtoupper(substr($report->assignedTo->name, 0, 1)) }}</span>
+                                        class="text-primary-700 text-sm font-semibold">{{ strtoupper(substr($report->assignedTo->name, 0, 1)) }}</span>
                                 </div>
                                 <div>
                                     <p class="font-medium text-gray-900 text-sm">{{ $report->assignedTo->name }}</p>
@@ -517,7 +517,7 @@
                         <div class="flex items-center justify-between">
                             <span class="text-sm text-gray-600">Koreksi Manual:</span>
                             <span
-                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">
+                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
                                 <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
@@ -584,7 +584,7 @@
                                 <option value="transportasi" {{ $report->manual_category === 'transportasi' ? 'selected' : '' }}>Transportasi</option>
                                 <option value="teknologi" {{ $report->manual_category === 'teknologi' ? 'selected' : '' }}>
                                     Teknologi</option>
-                                <option value="guru" {{ $report->manual_category === 'guru' ? 'selected' : '' }}>Guru</option>
+                                <option value="guru" {{ $report->manual_category === 'guru' ? 'selected' : '' }}>Dosen</option>
                                 <option value="kurikulum" {{ $report->manual_category === 'kurikulum' ? 'selected' : '' }}>
                                     Kurikulum</option>
                                 <option value="perpustakaan" {{ $report->manual_category === 'perpustakaan' ? 'selected' : '' }}>Perpustakaan</option>

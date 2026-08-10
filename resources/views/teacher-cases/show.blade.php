@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $teacherCase->case_number }}">
+﻿<x-layouts.app title="{{ $teacherCase->case_number }}">
     <div class="mb-6">
         <a href="{{ route('teacher-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,7 +67,7 @@
                     <div class="flex gap-4">
                         <div class="flex flex-col items-center">
                             <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg
-                                {{ $event['type'] === 'report' ? 'bg-red-100' : 'bg-blue-100' }}">
+                                {{ $event['type'] === 'report' ? 'bg-red-100' : 'bg-primary-100' }}">
                                 {{ $event['type'] === 'report' ? '📝' : $event['data']->type_icon }}
                             </div>
                             @if(!$loop->last)
@@ -129,11 +129,11 @@
         <div class="space-y-6">
             <!-- Teacher Info -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h4 class="font-medium text-gray-900 mb-4">Informasi Guru</h4>
+                <h4 class="font-medium text-gray-900 mb-4">Informasi Dosen</h4>
                 @if($teacherCase->teacher)
                 <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
-                        <span class="text-indigo-700 text-xl font-semibold">{{ strtoupper(substr($teacherCase->teacher->name, 0, 1)) }}</span>
+                    <div class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-3">
+                        <span class="text-primary-700 text-xl font-semibold">{{ strtoupper(substr($teacherCase->teacher->name, 0, 1)) }}</span>
                     </div>
                     <div>
                         <p class="font-medium text-gray-900">{{ $teacherCase->teacher->name }}</p>
@@ -154,19 +154,19 @@
                         // Get accused teachers/staff from linked reports
                         $accusedTeachers = collect();
                         foreach($teacherCase->reports as $report) {
-                            $teachers = $report->accusedUsers->whereIn('role', ['guru', 'staf_kesiswaan']);
+                            $teachers = $report->accusedUsers->whereIn('role', ['dosen', 'staf_kesiswaan']);
                             $accusedTeachers = $accusedTeachers->merge($teachers);
                         }
                         $accusedTeachers = $accusedTeachers->unique('id');
                     @endphp
                     
                     @if($accusedTeachers->count() > 0)
-                    <p class="text-xs text-indigo-600 mb-3">Terdeteksi dari laporan terkait:</p>
+                    <p class="text-xs text-primary-600 mb-3">Terdeteksi dari laporan terkait:</p>
                     <div class="space-y-3">
                         @foreach($accusedTeachers->take(3) as $teacher)
                         <div class="flex items-center">
-                            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
-                                <span class="text-indigo-700 font-semibold">{{ strtoupper(substr($teacher->name, 0, 1)) }}</span>
+                            <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center mr-3">
+                                <span class="text-primary-700 font-semibold">{{ strtoupper(substr($teacher->name, 0, 1)) }}</span>
                             </div>
                             <div>
                                 <p class="font-medium text-gray-900 text-sm">{{ $teacher->name }}</p>
@@ -175,7 +175,7 @@
                         </div>
                         @endforeach
                         @if($accusedTeachers->count() > 3)
-                        <p class="text-xs text-gray-500">+{{ $accusedTeachers->count() - 3 }} guru lainnya</p>
+                        <p class="text-xs text-gray-500">+{{ $accusedTeachers->count() - 3 }} dosen lainnya</p>
                         @endif
                     </div>
                     @else
@@ -186,7 +186,7 @@
                             </svg>
                         </div>
                         <p class="text-sm text-gray-500">Kasus umum</p>
-                        <p class="text-xs text-gray-400">Belum ditentukan guru terkait</p>
+                        <p class="text-xs text-gray-400">Belum ditentukan dosen terkait</p>
                     </div>
                     @endif
                 @endif
@@ -242,8 +242,8 @@
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <h4 class="font-medium text-gray-900 mb-4">Ditangani Oleh</h4>
                 <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                        <span class="text-blue-700 font-semibold">{{ strtoupper(substr($teacherCase->handler->name, 0, 1)) }}</span>
+                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center mr-3">
+                        <span class="text-primary-700 font-semibold">{{ strtoupper(substr($teacherCase->handler->name, 0, 1)) }}</span>
                     </div>
                     <div>
                         <p class="font-medium text-gray-900">{{ $teacherCase->handler->name }}</p>

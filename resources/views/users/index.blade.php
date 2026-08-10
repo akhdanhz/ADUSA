@@ -1,8 +1,8 @@
-<x-layouts.app title="Kelola Pengguna">
+﻿<x-layouts.app title="Kelola Pengguna">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Kelola Pengguna</h1>
-            <p class="text-gray-600 dark:text-gray-400 mt-1">Tambah, edit, atau hapus pengguna sekolah</p>
+            <p class="text-gray-600 dark:text-gray-400 mt-1">Tambah, edit, atau hapus pengguna perguruan tinggi</p>
         </div>
         <div class="flex items-center gap-3">
             <a href="{{ route('users.import') }}" class="btn-secondary inline-flex items-center">
@@ -26,15 +26,15 @@
             <div class="flex-1">
                 <input type="text" name="search" value="{{ request('search') }}"
                     class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="Cari nama, username, email, atau NIP/NISN...">
+                    placeholder="Cari nama, username, email, atau NIK/NIM...">
             </div>
             <div class="sm:w-48">
                 <select name="role" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Peran</option>
-                    <option value="manajemen_sekolah" {{ request('role') == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Sekolah</option>
-                    <option value="staf_kesiswaan" {{ request('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kesiswaan</option>
-                    <option value="guru" {{ request('role') == 'guru' ? 'selected' : '' }}>Guru</option>
-                    <option value="siswa" {{ request('role') == 'siswa' ? 'selected' : '' }}>Siswa</option>
+                    <option value="manajemen_sekolah" {{ request('role') == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
+                    <option value="staf_kesiswaan" {{ request('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
+                    <option value="guru" {{ request('role') == 'guru' ? 'selected' : '' }}>Dosen</option>
+                    <option value="siswa" {{ request('role') == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
             </div>
             <button type="submit" class="btn-secondary py-2">
@@ -48,9 +48,9 @@
 
     <!-- Pending Approvals -->
     @if($pendingUsers->count() > 0)
-    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6 mb-8">
+    <div class="bg-secondary-50 border border-secondary-200 rounded-xl p-6 mb-8">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-yellow-800 flex items-center">
+            <h2 class="text-lg font-bold text-secondary-800 flex items-center">
                 <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -58,9 +58,9 @@
             </h2>
         </div>
 
-        <div class="bg-white rounded-lg border border-yellow-100 overflow-hidden">
+        <div class="bg-white rounded-lg border border-secondary-100 overflow-hidden">
             <table class="w-full">
-                <thead class="bg-yellow-50/50">
+                <thead class="bg-secondary-50/50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
@@ -138,9 +138,9 @@
                     </div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ml-2
                         @if($user->role === 'manajemen_sekolah') bg-purple-100 text-purple-700
-                        @elseif($user->role === 'staf_kesiswaan') bg-blue-100 text-blue-700
+                        @elseif($user->role === 'staf_kesiswaan') bg-primary-100 text-primary-700
                         @elseif($user->role === 'guru') bg-green-100 text-green-700
-                        @else bg-yellow-100 text-yellow-700 @endif">
+                        @else bg-secondary-100 text-secondary-700 @endif">
                         {{ $user->getRoleDisplayName() }}
                     </span>
                 </div>
@@ -191,7 +191,7 @@
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Username</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Peran</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Indeks Perilaku</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">NIP/NISN</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">NIK/NIM</th>
                         <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
                     </tr>
                 </thead>
@@ -218,9 +218,9 @@
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                                 @if($user->role === 'manajemen_sekolah') bg-purple-100 text-purple-700
-                                @elseif($user->role === 'staf_kesiswaan') bg-blue-100 text-blue-700
+                                @elseif($user->role === 'staf_kesiswaan') bg-primary-100 text-primary-700
                                 @elseif($user->role === 'guru') bg-green-100 text-green-700
-                                @else bg-yellow-100 text-yellow-700 @endif">
+                                @else bg-secondary-100 text-secondary-700 @endif">
                                 {{ $user->getRoleDisplayName() }}
                             </span>
                         </td>
@@ -250,10 +250,10 @@
                                     </svg>
                                 </a>
                                 <form method="POST" action="{{ route('users.reset-password', $user) }}" 
-                                      onsubmit="return confirm('Reset password pengguna ini ke default (Siswa123!)?')">
+                                      onsubmit="return confirm('Reset password pengguna ini ke default (Mahasiswa123!)?')">
                                     @csrf
                                     <button type="submit" 
-                                            class="p-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
+                                            class="p-2 text-secondary-600 hover:bg-secondary-50 rounded-lg transition-colors"
                                             title="Reset Password">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11.542 16.516a1 1 0 01-.295.358l-2.545 1.543a1 1 0 01-.979-1.516l1.246-2.075a1 1 0 01.358-.295l1.767-1.728a4 4 0 004.848-6.104 2 2 0 01-3.697 0z"/>
@@ -282,7 +282,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
                             <p class="font-medium">Belum ada pengguna</p>
-                            <p class="text-sm">Tambahkan guru atau siswa baru</p>
+                            <p class="text-sm">Tambahkan dosen atau mahasiswa baru</p>
                         </td>
                     </tr>
                     @endforelse

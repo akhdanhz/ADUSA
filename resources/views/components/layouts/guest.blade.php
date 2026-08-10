@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Login' }} - e-Report</title>
+    <title>{{ $title ?? 'Login' }} - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-bg {
-            background: linear-gradient(135deg, #10b981 0%, #059669 25%, #0d9488 50%, #14b8a6 75%, #34d399 100%);
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 20%, #2563eb 60%, #1d4ed8 100%);
             position: relative;
             overflow: hidden;
         }
@@ -41,7 +41,7 @@
             <div class="absolute inset-0 flex flex-col justify-center items-center p-12 text-white">
                 <!-- Logo -->
                 <div class="absolute top-8 left-8 flex items-center">
-                    <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10">
+                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-10">
                 </div>
                 
                 <!-- Main Text -->
@@ -50,14 +50,14 @@
                         Selamat<br>Datang.
                     </h1>
                     <p class="text-lg text-white/80 max-w-md">
-                        Sistem manajemen laporan digital untuk sekolah modern Indonesia.
+                        Sistem manajemen laporan digital untuk perguruan tinggi modern Indonesia.
                     </p>
                 </div>
 
                 <!-- Bottom decoration -->
                 <div class="absolute bottom-8 left-8 right-8">
                     <div class="flex items-center justify-between text-white/60 text-sm">
-                        <span>© {{ date('Y') }} e-Report</span>
+                        <span>© {{ date('Y') }} ADUSA</span>
                         <a href="/" class="hover:text-white transition-colors flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
@@ -74,7 +74,7 @@
             <div class="w-full max-w-md">
                 <!-- Mobile Logo -->
                 <div class="lg:hidden flex items-center justify-center mb-8">
-                    <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10">
+                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-10">
                 </div>
 
                 {{ $slot }}

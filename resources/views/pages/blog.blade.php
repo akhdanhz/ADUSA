@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blog e-Report - Artikel dan Berita Seputar Pendidikan Digital">
-    <title>Blog - e-Report</title>
+    <meta name="description" content="Blog ADUSA - Artikel dan Berita Seputar Pendidikan Digital">
+    <title>Blog - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
-            background: linear-gradient(135deg, #3CB371 0%, #00B4D8 100%);
+            background: linear-gradient(135deg, #00509d 0%, #fdc500 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -26,7 +26,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10 w-auto">
+                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -80,7 +80,7 @@
             <!-- Header -->
             <div class="text-center mb-16">
                 <h1 class="text-5xl font-bold mb-6">
-                    <span class="gradient-text">Blog e-Report</span>
+                    <span class="gradient-text">Blog ADUSA</span>
                 </h1>
                 <p class="text-xl text-white/70">
                     Artikel dan berita seputar pendidikan digital
@@ -100,9 +100,9 @@
                             <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">Rilis Produk</span>
                             <span>{{ date('d F Y') }}</span>
                         </div>
-                        <h2 class="text-3xl font-bold mb-4 text-white">Memperkenalkan e-Report: Transformasi Digital untuk Sekolah Modern</h2>
+                        <h2 class="text-3xl font-bold mb-4 text-white">Memperkenalkan ADUSA: Transformasi Digital untuk Perguruan Tinggi Modern</h2>
                         <p class="text-white/70 mb-6 leading-relaxed">
-                            Hari ini kami dengan bangga meluncurkan e-Report, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara sekolah menangani laporan siswa, kedisiplinan, dan sarana prasarana.
+                            Hari ini kami dengan bangga meluncurkan ADUSA, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara perguruan tinggi menangani laporan mahasiswa, kedisiplinan, dan sarana prasarana.
                         </p>
                         <a href="#" class="inline-flex items-center text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">
                             Baca Selengkapnya
@@ -127,7 +127,7 @@
                         <div class="text-sm text-cyan-400 mb-2">Fitur</div>
                         <h3 class="text-xl font-bold mb-3 text-white">Anonymous Reporting: Memberikan Rasa Aman bagi Pelapor</h3>
                         <p class="text-white/60 mb-4 line-clamp-2">
-                            Mengapa fitur pelaporan anonim sangat penting untuk meningkatkan partisipasi siswa dalam menjaga lingkungan sekolah.
+                            Mengapa fitur pelaporan anonim sangat penting untuk meningkatkan partisipasi mahasiswa dalam menjaga lingkungan perguruan tinggi.
                         </p>
                         <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
                     </div>
@@ -142,9 +142,9 @@
                     </div>
                     <div class="p-6">
                         <div class="text-sm text-purple-400 mb-2">Analytics</div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Pentingnya Data-Driven Decision Making di Sekolah</h3>
+                        <h3 class="text-xl font-bold mb-3 text-white">Pentingnya Data-Driven Decision Making di Perguruan Tinggi</h3>
                         <p class="text-white/60 mb-4 line-clamp-2">
-                            Bagaimana dashboard analitik e-Report membantu manajemen sekolah mengambil keputusan yang lebih tepat sasaran.
+                            Bagaimana dashboard analitik ADUSA membantu manajemen perguruan tinggi mengambil keputusan yang lebih tepat sasaran.
                         </p>
                         <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
                     </div>
@@ -158,10 +158,10 @@
                              class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <div class="text-sm text-yellow-400 mb-2">Gamification</div>
+                        <div class="text-sm text-secondary-400 mb-2">Gamification</div>
                         <h3 class="text-xl font-bold mb-3 text-white">Membangun Budaya Positif dengan Gamifikasi</h3>
                         <p class="text-white/60 mb-4 line-clamp-2">
-                            Penerapan sistem poin dan lencana (badges) untuk mengapresiasi siswa yang berkontribusi positif.
+                            Penerapan sistem poin dan lencana (badges) untuk mengapresiasi mahasiswa yang berkontribusi positif.
                         </p>
                         <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
                     </div>
@@ -176,12 +176,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-white mb-2">Tentang e-Report</h3>
+                        <h3 class="font-semibold text-white mb-2">Tentang ADUSA</h3>
                         <p class="text-sm text-white/70">Pelajari lebih lanjut tentang platform kami</p>
                     </a>
 
                     <a href="/#features" class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all group">
-                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mb-4 mx-auto">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-cyan-600 rounded-xl flex items-center justify-center mb-4 mx-auto">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                             </svg>
@@ -208,7 +208,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} e-Report. All rights reserved.</p>
+                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

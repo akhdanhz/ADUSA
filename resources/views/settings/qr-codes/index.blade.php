@@ -1,11 +1,11 @@
-<x-layouts.app title="QR Code Settings">
+﻿<x-layouts.app title="QR Code Settings">
     <div class="space-y-6">
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
                     <div
-                        class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        class="w-10 h-10 bg-gradient-to-br from-primary-500 to-purple-600 rounded-lg flex items-center justify-center">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M14 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M4 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M14 17h6 M17 14v6" />
@@ -15,12 +15,12 @@
                 </h1>
                 <p class="text-gray-600 mt-2">Kelola QR Code untuk pelaporan cepat berdasarkan lokasi</p>
             </div>
-            <div class="hidden md:flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-lg border border-indigo-200">
-                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="hidden md:flex items-center gap-2 px-4 py-2 bg-primary-50 rounded-lg border border-primary-200">
+                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span class="text-sm text-indigo-700 font-medium">{{ $qrCodes->total() }} QR Code Aktif</span>
+                <span class="text-sm text-primary-700 font-medium">{{ $qrCodes->total() }} QR Code Aktif</span>
             </div>
         </div>
 
@@ -54,7 +54,7 @@
                             <select name="default_category"
                                 class="w-full rounded-lg border-gray-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm transition-colors">
                                 <option value="">- Pilih Kategori -</option>
-                                @foreach(['perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling', 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler', 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi', 'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium', 'olahraga', 'keagamaan', 'saran', 'lainnya'] as $cat)
+                                @foreach(['perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling', 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler', 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi', 'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium', 'olahraga', 'keagamaan', 'saran', 'lainnya'] as $cat)
                                     <option value="{{ $cat }}">{{ ucfirst($cat) }}</option>
                                 @endforeach
                             </select>
@@ -69,7 +69,7 @@
                         </div>
 
                         <button type="submit"
-                            class="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all transform hover:scale-[1.02]">
+                            class="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all transform hover:scale-[1.02]">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 4v16m8-8H4" />
@@ -85,7 +85,7 @@
                 <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
                     <div class="p-6 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
                         <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                             </svg>
@@ -131,7 +131,7 @@
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             @if($qr->default_category)
                                                 <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
                                                     {{ ucfirst($qr->default_category) }}
                                                 </span>
                                             @else
@@ -185,7 +185,7 @@
                                                 <p class="text-gray-500 mb-4">Buat QR Code pertama Anda untuk memudahkan
                                                     pelaporan berdasarkan lokasi</p>
                                                 <div
-                                                    class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm">
+                                                    class="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary-700 rounded-lg text-sm">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                         viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round"

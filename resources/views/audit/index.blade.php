@@ -68,8 +68,8 @@
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
                                 @if(in_array($log->action, ['user_banned', 'report_deleted'])) bg-red-100 text-red-700
-                                @elseif(in_array($log->action, ['status_changed', 'urgency_changed'])) bg-yellow-100 text-yellow-700
-                                @elseif($log->action == 'report_viewed') bg-blue-50 text-blue-600
+                                @elseif(in_array($log->action, ['status_changed', 'urgency_changed'])) bg-secondary-100 text-secondary-700
+                                @elseif($log->action == 'report_viewed') bg-primary-50 text-primary-600
                                 @else bg-gray-100 text-gray-700 @endif">
                                 {{ ucwords(str_replace('_', ' ', $log->action)) }}
                             </span>
@@ -85,7 +85,7 @@
                         </td>
                         <td class="px-6 py-4 text-gray-600">
                             @if($log->old_values || $log->new_values)
-                                <button onclick="alert('Detail perubahan:\nOld: {{ json_encode($log->old_values) }}\nNew: {{ json_encode($log->new_values) }}')" class="text-xs text-blue-600 hover:underline">
+                                <button onclick="alert('Detail perubahan:\nOld: {{ json_encode($log->old_values) }}\nNew: {{ json_encode($log->new_values) }}')" class="text-xs text-primary-600 hover:underline">
                                     Lihat Perubahan
                                 </button>
                             @else

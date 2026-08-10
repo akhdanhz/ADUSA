@@ -3,8 +3,8 @@
         <div class="max-w-4xl mx-auto px-4">
             <!-- Waiting Status Card -->
             <div id="waiting-card" class="bg-white rounded-2xl shadow-sm p-8 mb-6 text-center">
-                <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-20 h-20 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
@@ -74,7 +74,7 @@
                     <!-- QRIS Payment Section -->
                     <!-- QRIS Payment Section -->
                     <!-- QRIS Payment Section -->
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-6 mb-6">
+                    <div class="bg-gradient-to-br from-primary-50 to-primary-50 border border-primary-200 rounded-2xl p-6 mb-6">
                         <!-- Header with Logos -->
                         <div class="flex items-center justify-between mb-6">
                             <div class="flex items-center gap-2">
@@ -145,7 +145,7 @@
                                                        id="qr-url-input"
                                                        class="text-xs bg-transparent border-none p-0 w-full text-gray-500 focus:ring-0 truncate" 
                                                        readonly>
-                                                <button onclick="copyQrUrl()" class="p-1 text-gray-400 hover:text-blue-600 transition-colors" title="Copy URL">
+                                                <button onclick="copyQrUrl()" class="p-1 text-gray-400 hover:text-primary-600 transition-colors" title="Copy URL">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                                                     </svg>
@@ -160,13 +160,13 @@
                                 <!-- Total Payment -->
                                 <div class="bg-white rounded-xl p-4 shadow-sm mb-4">
                                     <p class="text-sm text-gray-600 mb-1">Total Pembayaran</p>
-                                    <p class="text-3xl font-bold text-indigo-600">Rp {{ number_format($transaction->gross_amount, 0, ',', '.') }}</p>
+                                    <p class="text-3xl font-bold text-primary-600">Rp {{ number_format($transaction->gross_amount, 0, ',', '.') }}</p>
                                 </div>
 
                                 <!-- Instructions -->
-                                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                    <p class="text-sm font-semibold text-blue-900 mb-2">📱 Cara Pembayaran:</p>
-                                    <ol class="text-sm text-blue-800 space-y-1 ml-4 list-decimal">
+                                <div class="bg-primary-50 border border-primary-200 rounded-xl p-4">
+                                    <p class="text-sm font-semibold text-primary-900 mb-2">📱 Cara Pembayaran:</p>
+                                    <ol class="text-sm text-primary-800 space-y-1 ml-4 list-decimal">
                                         <li>Buka aplikasi e-wallet / m-banking</li>
                                         <li>Pilih menu Scan QR / QRIS</li>
                                         <li>Scan QR Code di samping</li>
@@ -179,11 +179,11 @@
                     </div>
                     @elseif($transaction->payment_method === 'gopay' || $transaction->payment_method === 'qris')
                     <!-- QRIS Loading State -->
-                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6 text-center">
-                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-600 mx-auto mb-4"></div>
-                        <h3 class="text-lg font-semibold text-yellow-900 mb-2">Memuat QR Code QRIS...</h3>
-                        <p class="text-sm text-yellow-700">Mohon tunggu sebentar, QR code sedang di-generate oleh Midtrans.</p>
-                        <button onclick="window.location.reload()" class="mt-4 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                    <div class="bg-secondary-50 border border-secondary-200 rounded-xl p-6 text-center">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-secondary-600 mx-auto mb-4"></div>
+                        <h3 class="text-lg font-semibold text-secondary-900 mb-2">Memuat QR Code QRIS...</h3>
+                        <p class="text-sm text-secondary-700">Mohon tunggu sebentar, QR code sedang di-generate oleh Midtrans.</p>
+                        <button onclick="window.location.reload()" class="mt-4 bg-secondary-600 hover:bg-secondary-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
                             Refresh Halaman
                         </button>
                     </div>
@@ -506,8 +506,8 @@
                         if (paymentContent) paymentContent.classList.remove('hidden');
                         // Only show alert if explicit status change or error
                         if (data.status !== 'pending') {
-                            statusAlert.className = 'mt-4 p-4 rounded-xl bg-yellow-50 border border-yellow-200';
-                            statusMessage.className = 'text-yellow-800';
+                            statusAlert.className = 'mt-4 p-4 rounded-xl bg-secondary-50 border border-secondary-200';
+                            statusMessage.className = 'text-secondary-800';
                             statusMessage.textContent = 'Status: ' + data.status + '. Pembayaran belum diterima.';
                             statusAlert.classList.remove('hidden');
                         }

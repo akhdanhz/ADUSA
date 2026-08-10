@@ -1,8 +1,8 @@
-<x-layouts.app title="Penanganan Siswa">
+﻿<x-layouts.app title="Penanganan Mahasiswa">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Penanganan Siswa</h1>
-            <p class="text-gray-600 text-sm mt-1">Kelola dan pantau kasus siswa</p>
+            <h1 class="text-2xl font-bold text-gray-900">Penanganan Mahasiswa</h1>
+            <p class="text-gray-600 text-sm mt-1">Kelola dan pantau kasus mahasiswa</p>
         </div>
         <button onclick="document.getElementById('createCaseModal').classList.remove('hidden')" class="btn-primary">
             <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -16,7 +16,7 @@
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
         <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kasus atau nama siswa..."
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kasus atau nama mahasiswa..."
                     class="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
             </div>
             <div>
@@ -86,7 +86,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
             </svg>
             <h3 class="text-lg font-medium text-gray-900 mb-1">Belum Ada Kasus</h3>
-            <p class="text-gray-500">Mulai dengan membuat kasus penanganan siswa baru.</p>
+            <p class="text-gray-500">Mulai dengan membuat kasus penanganan mahasiswa baru.</p>
         </div>
         @endif
     </div>
@@ -153,7 +153,7 @@
                                     @endif
                                 </p>
                             </div>
-                            <span class="px-2 py-0.5 text-xs rounded-full {{ $report->status === 'dikirim' ? 'bg-gray-100 text-gray-600' : 'bg-yellow-100 text-yellow-700' }}">
+                            <span class="px-2 py-0.5 text-xs rounded-full {{ $report->status === 'dikirim' ? 'bg-gray-100 text-gray-600' : 'bg-secondary-100 text-secondary-700' }}">
                                 {{ ucfirst($report->status) }}
                             </span>
                         </label>

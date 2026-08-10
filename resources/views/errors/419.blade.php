@@ -30,8 +30,8 @@
             </a>
         </div>
 
-        <div class="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <p class="text-sm text-blue-800 dark:text-blue-300">
+        <div class="mt-8 p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+            <p class="text-sm text-primary-800 dark:text-primary-300">
                 <strong>Tips:</strong> Halaman ini muncul karena Anda terlalu lama tidak aktif. 
                 Untuk menghindari masalah ini, pastikan untuk menyelesaikan form dengan cepat atau 
                 centang "Ingat Saya" saat login.

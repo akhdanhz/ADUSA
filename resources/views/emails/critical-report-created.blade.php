@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -173,7 +173,7 @@
 
         <div class="footer">
             <p><strong>e-Report System</strong></p>
-            <p>{{ $report->school->name ?? 'Sistem Pelaporan Sekolah' }}</p>
+            <p>{{ $report->school->name ?? 'Sistem Pelaporan Perguruan Tinggi' }}</p>
             <p>Email ini dikirim secara otomatis. Mohon tidak membalas email ini.</p>
         </div>
     </div>

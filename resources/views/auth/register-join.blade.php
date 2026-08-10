@@ -1,8 +1,8 @@
-<x-layouts.guest title="Gabung Sekolah">
+<x-layouts.guest title="Gabung Perguruan Tinggi">
     <!-- Header -->
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Gabung Sekolah</h1>
-        <p class="text-gray-500 mt-1 text-sm">Daftar sebagai siswa, guru, atau staf di sekolah Anda.</p>
+        <h1 class="text-2xl font-bold text-gray-900">Gabung Perguruan Tinggi</h1>
+        <p class="text-gray-500 mt-1 text-sm">Daftar sebagai mahasiswa, dosen, atau tenaga kemahasiswaan di perguruan tinggi Anda.</p>
     </div>
 
     {{-- Success Message --}}
@@ -44,12 +44,12 @@
         <!-- Join Code -->
         <div>
             <label for="join_code" class="block text-sm font-medium text-gray-700 mb-1">
-                Kode Sekolah *
+                NPSN *
             </label>
             <input type="text" id="join_code" name="join_code" value="{{ old('join_code', request('code')) }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm uppercase @error('join_code') border-danger-500 @enderror"
-                placeholder="Contoh: SMAN1-XYZ" required autofocus>
-            <p class="mt-1 text-xs text-gray-500">Minta kode ini dari admin sekolah Anda</p>
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm uppercase @error('join_code') border-danger-500 @enderror"
+                placeholder="Contoh: UNS-XYZ" required autofocus>
+            <p class="mt-1 text-xs text-gray-500">Minta kode ini dari admin perguruan tinggi Anda</p>
             @error('join_code')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
             @enderror
@@ -61,11 +61,11 @@
                 Daftar Sebagai *
             </label>
             <select id="role" name="role" required
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('role') border-danger-500 @enderror">
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('role') border-danger-500 @enderror">
                 <option value="">Pilih Peran...</option>
-                <option value="siswa" {{ old('role') == 'siswa' ? 'selected' : '' }}>Siswa</option>
-                <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>Guru</option>
-                <option value="staf_kesiswaan" {{ old('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Staf</option>
+                <option value="siswa" {{ old('role') == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
+                <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>Dosen</option>
+                <option value="staf_kesiswaan" {{ old('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Tenaga Kemahasiswaan</option>
             </select>
             @error('role')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
@@ -78,7 +78,7 @@
                 Nama Lengkap *
             </label>
             <input type="text" id="name" name="name" value="{{ old('name') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('name') border-danger-500 @enderror"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('name') border-danger-500 @enderror"
                 placeholder="Masukkan nama lengkap" required>
             @error('name')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
@@ -91,7 +91,7 @@
                 Email *
             </label>
             <input type="email" id="email" name="email" value="{{ old('email') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('email') border-danger-500 @enderror"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('email') border-danger-500 @enderror"
                 placeholder="email@contoh.com" required>
             @error('email')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
@@ -104,7 +104,7 @@
                 Username *
             </label>
             <input type="text" id="username" name="username" value="{{ old('username') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm lowercase @error('username') border-danger-500 @enderror"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm lowercase @error('username') border-danger-500 @enderror"
                 placeholder="username123" required>
             <p class="mt-1 text-xs text-gray-500">8-30 karakter, huruf kecil & angka</p>
             @error('username')
@@ -112,14 +112,14 @@
             @enderror
         </div>
 
-        <!-- NIP/NISN (Optional) -->
+        <!-- NIK/NIM (Optional) -->
         <div>
             <label for="nip_nisn" class="block text-sm font-medium text-gray-700 mb-1">
-                NIP / NISN <span class="text-gray-400 font-normal">(Opsional)</span>
+                NIM / NIK <span class="text-gray-400 font-normal">(Opsional)</span>
             </label>
             <input type="text" id="nip_nisn" name="nip_nisn" value="{{ old('nip_nisn') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('nip_nisn') border-danger-500 @enderror"
-                placeholder="Masukkan NIP atau NISN">
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('nip_nisn') border-danger-500 @enderror"
+                placeholder="Masukkan NIM atau NIK">
             @error('nip_nisn')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
             @enderror
@@ -132,7 +132,7 @@
             </label>
             <div class="relative">
                 <input type="password" id="password" name="password"
-                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm pr-10 @error('password') border-danger-500 @enderror"
+                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm pr-10 @error('password') border-danger-500 @enderror"
                     placeholder="Masukkan password" required>
                 <button type="button" onclick="togglePassword('password')"
                     class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
@@ -162,7 +162,7 @@
             </label>
             <div class="relative">
                 <input type="password" id="password_confirmation" name="password_confirmation"
-                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm pr-10"
+                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm pr-10"
                     placeholder="Ulangi password" required>
                 <button type="button" onclick="togglePassword('password_confirmation')"
                     class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
@@ -184,7 +184,7 @@
 
         <!-- Submit Button -->
         <button type="submit"
-            class="w-full bg-gradient-to-r from-[#3CB371] to-[#00B4D8] hover:from-[#2E8B57] hover:to-[#0096C7] text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
+            class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
             Daftar Sekarang
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -196,7 +196,7 @@
     <div class="mt-6 text-center">
         <p class="text-sm text-gray-600">
             Sudah punya akun?
-            <a href="{{ route('login') }}" class="text-[#00B4D8] hover:text-[#155E75] font-semibold">Login</a>
+            <a href="{{ route('login') }}" class="text-secondary-500 hover:text-secondary-700 font-semibold">Login</a>
         </p>
     </div>
 

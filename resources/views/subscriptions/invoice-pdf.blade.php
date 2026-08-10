@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -206,7 +206,7 @@
             <div class="billing-from">
                 <div class="section-title">Diterbitkan Atas Nama</div>
                 <div class="company-name">E-Report System</div>
-                <div class="info-text">Platform Manajemen Laporan Sekolah</div>
+                <div class="info-text">Platform Manajemen Laporan Perguruan Tinggi</div>
                 <div class="info-text">support@e-report.com</div>
             </div>
             <div class="billing-to">

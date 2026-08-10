@@ -1,4 +1,4 @@
-<x-layouts.app title="Profil {{ $student->name }}">
+﻿<x-layouts.app title="Profil {{ $student->name }}">
     <div class="mb-6">
         <a href="{{ route('student-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -19,7 +19,7 @@
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $student->name }}</h1>
                     <p class="text-gray-500 dark:text-gray-400">{{ $student->username }} • {{ $student->email }}</p>
                     <div class="flex items-center gap-4 mt-2 text-sm">
-                        <span class="text-gray-600 dark:text-gray-400">NISN: {{ $student->nip_nisn ?? '-' }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">NIM: {{ $student->nip_nisn ?? '-' }}</span>
                         <span class="text-gray-600 dark:text-gray-400">{{ $student->phone ?? '-' }}</span>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
             <p class="text-xs text-gray-500">Total Kasus</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
-            <p class="text-2xl font-bold text-yellow-600">{{ $stats['open_cases'] }}</p>
+            <p class="text-2xl font-bold text-secondary-600">{{ $stats['open_cases'] }}</p>
             <p class="text-xs text-gray-500">Kasus Aktif</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">

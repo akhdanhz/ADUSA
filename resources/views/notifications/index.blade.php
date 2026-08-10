@@ -15,7 +15,7 @@
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <div class="divide-y divide-gray-100">
             @forelse($notifications as $notification)
-            <div class="p-4 {{ $notification->isRead() ? 'bg-white' : 'bg-blue-50' }} hover:bg-gray-50 transition-colors">
+            <div class="p-4 {{ $notification->isRead() ? 'bg-white' : 'bg-primary-50' }} hover:bg-gray-50 transition-colors">
                 <div class="flex items-start">
                     <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center mr-4">
                         <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

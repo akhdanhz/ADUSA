@@ -46,7 +46,7 @@
                 id="username" 
                 name="username" 
                 value="{{ old('username') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm @error('username') border-danger-500 @enderror"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('username') border-danger-500 @enderror"
                 placeholder="Masukkan username, email, atau no. HP"
                 required
                 autofocus
@@ -66,7 +66,7 @@
                     type="password" 
                     id="password" 
                     name="password"
-                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3CB371] focus:border-[#3CB371] transition-all text-sm pr-10 @error('password') border-danger-500 @enderror"
+                    class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm pr-10 @error('password') border-danger-500 @enderror"
                     placeholder="Masukkan password"
                     required
                 >
@@ -111,17 +111,17 @@
                 <input 
                     type="checkbox" 
                     name="remember" 
-                    class="w-4 h-4 text-[#3CB371] border-gray-300 rounded focus:ring-[#3CB371]"
+                    class="w-4 h-4 text-primary-500 border-gray-300 rounded focus:ring-primary-500"
                 >
                 <span class="ml-2 text-gray-600">Ingat Saya</span>
             </label>
-            <a href="{{ route('password.request') }}" class="text-[#00B4D8] hover:text-[#155E75] font-medium">
+            <a href="{{ route('password.request') }}" class="text-secondary-500 hover:text-secondary-700 font-medium">
                 Lupa Password?
             </a>
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="w-full bg-gradient-to-r from-[#3CB371] to-[#00B4D8] hover:from-[#2E8B57] hover:to-[#0096C7] text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm">
+        <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm">
             Login
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -135,25 +135,25 @@
         
         <div class="grid grid-cols-2 gap-3">
             <!-- Join School (Student/Teacher) -->
-            <a href="{{ route('register.join') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-[#3CB371] hover:bg-green-50/50 transition-all group">
-                <div class="h-8 w-8 rounded-full bg-green-100 text-[#3CB371] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+            <a href="{{ route('register.join') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-primary-500 hover:bg-green-50/50 transition-all group">
+                <div class="h-8 w-8 rounded-full bg-primary-100 text-primary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                     </svg>
                 </div>
-                <span class="text-xs font-semibold text-gray-700 text-center">Siswa & Guru</span>
-                <span class="text-[10px] text-gray-500 text-center">Gabung Sekolah</span>
+                <span class="text-xs font-semibold text-gray-700 text-center">Mahasiswa & Dosen</span>
+                <span class="text-[10px] text-gray-500 text-center">Gabung Perguruan Tinggi</span>
             </a>
 
             <!-- Register New School -->
-            <a href="{{ route('register') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-[#00B4D8] hover:bg-cyan-50/50 transition-all group">
-                <div class="h-8 w-8 rounded-full bg-cyan-100 text-[#00B4D8] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+            <a href="{{ route('register') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-secondary-500 hover:bg-cyan-50/50 transition-all group">
+                <div class="h-8 w-8 rounded-full bg-secondary-100 text-secondary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                     </svg>
                 </div>
-                <span class="text-xs font-semibold text-gray-700 text-center">Sekolah Baru</span>
-                <span class="text-[10px] text-gray-500 text-center">Daftarkan Sekolah</span>
+                <span class="text-xs font-semibold text-gray-700 text-center">Perguruan Tinggi Baru</span>
+                <span class="text-[10px] text-gray-500 text-center">Daftarkan Perguruan Tinggi</span>
             </a>
         </div>
     </div>

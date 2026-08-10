@@ -18,19 +18,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Step 1: Change role column from ENUM to VARCHAR to allow new values
-        DB::statement("ALTER TABLE users MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'siswa'");
+        // Step 1: Change role column from ENUM to VARCHAR to allow new values.
+        // SQLite does not support ALTER TABLE ... MODIFY COLUMN, so we skip that step there.
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            DB::statement("ALTER TABLE users MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'siswa'");
+        }
 
         // Step 2: Update existing user roles
         DB::statement("UPDATE users SET role = 'staf_kesiswaan' WHERE role = 'guru_bk'");
         DB::statement("UPDATE users SET role = 'manajemen_sekolah' WHERE role = 'kepala_sekolah'");
 
-        // Step 3: Create teacher_cases table
+        // Step 3: Create teacher_cases table (without foreign keys first to avoid MySQL 8 errno:168)
         Schema::create('teacher_cases', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
-            $table->foreignId('teacher_id')->constrained('users')->onDelete('cascade'); // Teacher being handled
-            $table->foreignId('handler_id')->nullable()->constrained('users')->onDelete('set null'); // Who is handling
+            $table->unsignedBigInteger('school_id');
+            $table->unsignedBigInteger('teacher_id');
+            $table->unsignedBigInteger('handler_id')->nullable();
             $table->string('case_number', 50)->unique();
             $table->string('title', 200);
             $table->text('summary')->nullable();
@@ -45,21 +48,33 @@ return new class extends Migration
             $table->index(['teacher_id', 'status']);
         });
 
+        // Add foreign keys separately to avoid MySQL 8 InnoDB errno:168
+        Schema::table('teacher_cases', function (Blueprint $table) {
+            $table->foreign('school_id')->references('id')->on('schools')->onDelete('cascade');
+            $table->foreign('teacher_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('handler_id')->references('id')->on('users')->onDelete('set null');
+        });
+
         // Step 4: Create pivot table for linking reports to teacher cases
         Schema::create('case_teacher_reports', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_case_id')->constrained('teacher_cases')->onDelete('cascade');
-            $table->foreignId('report_id')->constrained('reports')->onDelete('cascade');
+            $table->unsignedBigInteger('teacher_case_id');
+            $table->unsignedBigInteger('report_id');
             $table->timestamps();
 
             $table->unique(['teacher_case_id', 'report_id']);
         });
 
+        Schema::table('case_teacher_reports', function (Blueprint $table) {
+            $table->foreign('teacher_case_id')->references('id')->on('teacher_cases')->onDelete('cascade');
+            $table->foreign('report_id')->references('id')->on('reports')->onDelete('cascade');
+        });
+
         // Step 5: Create teacher case follow-ups table
         Schema::create('case_teacher_follow_ups', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_case_id')->constrained('teacher_cases')->onDelete('cascade');
-            $table->foreignId('conducted_by')->nullable()->constrained('users')->onDelete('set null');
+            $table->unsignedBigInteger('teacher_case_id');
+            $table->unsignedBigInteger('conducted_by')->nullable();
             $table->enum('type', ['meeting', 'call', 'home_visit', 'counseling', 'mediation', 'other'])->default('meeting');
             $table->date('follow_up_date');
             $table->text('notes');
@@ -69,6 +84,11 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('teacher_case_id');
+        });
+
+        Schema::table('case_teacher_follow_ups', function (Blueprint $table) {
+            $table->foreign('teacher_case_id')->references('id')->on('teacher_cases')->onDelete('cascade');
+            $table->foreign('conducted_by')->references('id')->on('users')->onDelete('set null');
         });
     }
 

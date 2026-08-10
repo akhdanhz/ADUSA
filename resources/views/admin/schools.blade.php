@@ -1,13 +1,13 @@
-<x-layouts.app title="Semua Sekolah">
+﻿<x-layouts.app title="Semua Perguruan Tinggi">
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Monitoring Sekolah</h1>
-        <p class="text-gray-600 mt-1">Kelola dan pantau semua sekolah terdaftar</p>
+        <h1 class="text-2xl font-bold text-gray-900">Monitoring Perguruan Tinggi</h1>
+        <p class="text-gray-600 mt-1">Kelola dan pantau semua perguruan tinggi terdaftar</p>
     </div>
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-            <p class="text-sm text-gray-500">Total Sekolah</p>
+            <p class="text-sm text-gray-500">Total Perguruan Tinggi</p>
             <p class="text-2xl font-bold text-gray-900">{{ $totalSchools }}</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
@@ -16,11 +16,11 @@
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
             <p class="text-sm text-gray-500">Trial</p>
-            <p class="text-2xl font-bold text-yellow-600">{{ $trialSchools }}</p>
+            <p class="text-2xl font-bold text-secondary-600">{{ $trialSchools }}</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
             <p class="text-sm text-gray-500">Total User</p>
-            <p class="text-2xl font-bold text-blue-600">{{ $totalUsers }}</p>
+            <p class="text-2xl font-bold text-primary-600">{{ $totalUsers }}</p>
         </div>
     </div>
 
@@ -50,7 +50,7 @@
             <table class="w-full">
                 <thead class="bg-gray-50 border-b border-gray-100">
                     <tr>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Sekolah</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Perguruan Tinggi</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">NPSN</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Users</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
@@ -72,7 +72,7 @@
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                                 @if($school->subscription_status === 'active') bg-green-100 text-green-700
-                                @elseif($school->subscription_status === 'trial') bg-yellow-100 text-yellow-700
+                                @elseif($school->subscription_status === 'trial') bg-secondary-100 text-secondary-700
                                 @else bg-red-100 text-red-700 @endif">
                                 {{ ucfirst($school->subscription_status) }}
                             </span>
@@ -87,7 +87,7 @@
                     @empty
                     <tr>
                         <td colspan="6" class="px-6 py-12 text-center text-gray-500">
-                            Tidak ada sekolah ditemukan
+                            Tidak ada perguruan tinggi ditemukan
                         </td>
                     </tr>
                     @endforelse

@@ -1,4 +1,4 @@
-<x-layouts.app title="Backup & Keamanan">
+﻿<x-layouts.app title="Backup & Keamanan">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Backup & Keamanan</h1>
         <p class="text-gray-600 mt-1">Kelola backup data dan pengaturan keamanan</p>
@@ -10,7 +10,7 @@
             <h3 class="font-semibold text-gray-900 mb-4">Statistik Sistem</h3>
             <div class="space-y-4">
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                    <span class="text-gray-600">Total Sekolah</span>
+                    <span class="text-gray-600">Total Perguruan Tinggi</span>
                     <span class="font-bold text-gray-900">{{ $stats['total_schools'] }}</span>
                 </div>
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
@@ -37,14 +37,14 @@
             <h3 class="font-semibold text-gray-900 mb-4">Backup Data</h3>
             
             <div class="space-y-4">
-                <div class="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                <div class="p-4 bg-primary-50 border border-primary-100 rounded-xl">
                     <div class="flex items-center mb-2">
-                        <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        <span class="font-medium text-blue-900">Backup Otomatis</span>
+                        <span class="font-medium text-primary-900">Backup Otomatis</span>
                     </div>
-                    <p class="text-sm text-blue-700">Sistem melakukan backup otomatis setiap hari pada pukul 02:00 WIB.</p>
+                    <p class="text-sm text-primary-700">Sistem melakukan backup otomatis setiap hari pada pukul 02:00 WIB.</p>
                 </div>
 
                 <button type="button" class="w-full btn-primary py-3" onclick="showToast('Fitur backup manual akan tersedia pada integrasi selanjutnya.', 'info')">
@@ -73,7 +73,7 @@
                         <p class="font-medium text-gray-900">Two-Factor Auth</p>
                         <p class="text-sm text-gray-500">Aktifkan 2FA untuk admin</p>
                     </div>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary-700">
                         Segera Hadir
                     </span>
                 </div>

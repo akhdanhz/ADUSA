@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Raport Perilaku Guru/Staf</title>
+    <title>Raport Perilaku Dosen/Staf</title>
     <style>
         * {
             margin: 0;
@@ -135,19 +135,19 @@
     <div class="header">
         <p style="font-size: 10px; color: #6366f1; font-weight: bold; margin-bottom: 5px;">📄 e-Report - Sistem Pelaporan Digital</p>
         <h1>{{ $school->name }}</h1>
-        <h2>Raport Perilaku Guru/Staf</h2>
-        <p>{{ $school->address ?? 'Alamat Sekolah' }}</p>
+        <h2>Raport Perilaku Dosen/Staf</h2>
+        <p>{{ $school->address ?? 'Alamat Perguruan Tinggi' }}</p>
     </div>
 
     <div class="section">
-        <div class="section-title">Data Guru/Staf</div>
+        <div class="section-title">Data Dosen/Staf</div>
         <div class="info-grid">
             <div class="info-row">
                 <div class="info-label">Nama Lengkap</div>
                 <div class="info-value">: {{ $user->name }}</div>
             </div>
             <div class="info-row">
-                <div class="info-label">NIP</div>
+                <div class="info-label">NIK</div>
                 <div class="info-value">: {{ $user->nip_nisn ?? '-' }}</div>
             </div>
             <div class="info-row">
@@ -187,7 +187,7 @@
 
     @if($reportsAbout->count() > 0)
     <div class="section">
-        <div class="section-title">Riwayat Laporan Terkait Guru/Staf</div>
+        <div class="section-title">Riwayat Laporan Terkait Dosen/Staf</div>
         <table class="report-table">
             <thead>
                 <tr>
@@ -227,7 +227,7 @@
         
         <div class="signature-box">
             <p>{{ now()->translatedFormat('d F Y') }}</p>
-            <p>Kepala Sekolah / Manajemen</p>
+            <p>Kepala Perguruan Tinggi / Manajemen</p>
             <div class="signature-line"></div>
             <p>(_______________________)</p>
         </div>

@@ -13,8 +13,8 @@ class SentimentAnalysisService
 
     public function __construct()
     {
-        $this->apiKey = config('services.gemini.api_key');
-        $this->model = config('services.gemini.model', 'gemini-2.0-flash');
+        $this->apiKey = (string) config('services.gemini.api_key', '');
+        $this->model = (string) config('services.gemini.model', 'gemini-2.0-flash');
         // Use v1 API (v1beta deprecated for some models)
         $this->endpoint = "https://generativelanguage.googleapis.com/v1/models/{$this->model}:generateContent";
     }
@@ -28,6 +28,10 @@ class SentimentAnalysisService
      */
     public function analyzeReport(string $title, string $content): array
     {
+        if (empty($this->apiKey)) {
+            return $this->getDefaultResult();
+        }
+
         try {
             $prompt = $this->buildPrompt($title, $content);
             
@@ -81,6 +85,10 @@ class SentimentAnalysisService
      */
     public function analyzeReportFull(string $content): array
     {
+        if (empty($this->apiKey)) {
+            return $this->getDefaultFullResult($content);
+        }
+
         try {
             $prompt = $this->buildFullPrompt($content);
             
@@ -371,6 +379,10 @@ PROMPT;
      */
     public function generateTitle(string $content): string
     {
+        if (empty($this->apiKey)) {
+            return 'Laporan Baru';
+        }
+
         try {
             $prompt = <<<PROMPT
 Anda adalah asisten admin sekolah.

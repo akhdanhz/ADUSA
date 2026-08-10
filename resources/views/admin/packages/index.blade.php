@@ -34,8 +34,8 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card">
             <div class="flex items-center">
-                <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                     </svg>
                 </div>
@@ -101,9 +101,9 @@
         @if($packages->count() > 0)
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="packages-grid">
                 @foreach($packages as $package)
-                    <div class="relative border rounded-xl p-5 {{ $package->is_active ? 'border-gray-200 dark:border-gray-700' : 'border-gray-100 dark:border-gray-800 opacity-60' }} {{ $package->is_featured ? 'ring-2 ring-indigo-500' : '' }}">
+                    <div class="relative border rounded-xl p-5 {{ $package->is_active ? 'border-gray-200 dark:border-gray-700' : 'border-gray-100 dark:border-gray-800 opacity-60' }} {{ $package->is_featured ? 'ring-2 ring-primary-500' : '' }}">
                         @if($package->badge_text)
-                            <span class="absolute -top-3 left-4 px-3 py-1 text-xs font-semibold rounded-full {{ $package->badge_color ?? 'bg-indigo-500 text-white' }}">
+                            <span class="absolute -top-3 left-4 px-3 py-1 text-xs font-semibold rounded-full {{ $package->badge_color ?? 'bg-primary-500 text-white' }}">
                                 {{ $package->badge_text }}
                             </span>
                         @endif
@@ -111,7 +111,7 @@
                         <div class="flex justify-between items-start mb-4">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ $package->name }}</h3>
-                                <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">{{ $package->formatted_price }}</p>
+                                <p class="text-2xl font-bold text-primary-600 dark:text-primary-400 mt-1">{{ $package->formatted_price }}</p>
                                 <p class="text-sm text-gray-500 dark:text-gray-400">{{ $package->duration_months }} bulan</p>
                             </div>
                             <div class="flex items-center space-x-1">
@@ -143,7 +143,7 @@
                                 {{ $package->is_active ? 'Aktif' : 'Nonaktif' }}
                             </span>
                             <div class="flex space-x-2">
-                                <a href="{{ route('admin.packages.edit', $package) }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Edit</a>
+                                <a href="{{ route('admin.packages.edit', $package) }}" class="text-primary-600 hover:text-primary-800 text-sm font-medium">Edit</a>
                                 <button onclick="deletePackage({{ $package->id }})" class="text-red-600 hover:text-red-800 text-sm font-medium">Hapus</button>
                             </div>
                         </div>
@@ -155,7 +155,7 @@
                 <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                 </svg>
-                <p>Belum ada paket. <a href="{{ route('admin.packages.create') }}" class="text-indigo-600 hover:underline">Buat paket pertama</a></p>
+                <p>Belum ada paket. <a href="{{ route('admin.packages.create') }}" class="text-primary-600 hover:underline">Buat paket pertama</a></p>
             </div>
         @endif
     </div>
@@ -190,7 +190,7 @@
                         @foreach($promotions as $promo)
                             <tr class="{{ $promo->is_active ? '' : 'opacity-50' }}">
                                 <td class="py-4">
-                                    <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">{{ $promo->code }}</span>
+                                    <span class="font-mono font-semibold text-primary-600 dark:text-primary-400">{{ $promo->code }}</span>
                                 </td>
                                 <td class="py-4">
                                     <span class="text-gray-900 dark:text-white">{{ $promo->name }}</span>
@@ -249,7 +249,7 @@
                 <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                 </svg>
-                <p>Belum ada promosi. <a href="{{ route('admin.promotions.create') }}" class="text-indigo-600 hover:underline">Buat promosi pertama</a></p>
+                <p>Belum ada promosi. <a href="{{ route('admin.promotions.create') }}" class="text-primary-600 hover:underline">Buat promosi pertama</a></p>
             </div>
         @endif
     </div>

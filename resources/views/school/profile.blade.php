@@ -1,7 +1,7 @@
-<x-layouts.app title="Profil Sekolah">
+﻿<x-layouts.app title="Profil Perguruan Tinggi">
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Profil Sekolah</h1>
-        <p class="text-gray-600 mt-1">Kelola informasi sekolah Anda</p>
+        <h1 class="text-2xl font-bold text-gray-900">Profil Perguruan Tinggi</h1>
+        <p class="text-gray-600 mt-1">Kelola informasi Perguruan Tinggi Anda</p>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">
@@ -14,8 +14,8 @@
                 <div class="grid sm:grid-cols-2 gap-5">
                     <div class="sm:col-span-2 bg-primary-50 border border-primary-200 rounded-xl p-4 flex items-center justify-between">
                         <div>
-                            <h3 class="text-sm font-semibold text-primary-900">Kode Gabung Sekolah (Join Code)</h3>
-                            <p class="text-xs text-primary-700 mt-1">Bagikan kode ini kepada siswa/guru untuk mendaftar mandiri.</p>
+                            <h3 class="text-sm font-semibold text-primary-900">Kode Gabung Perguruan Tinggi (Join Code)</h3>
+                            <p class="text-xs text-primary-700 mt-1">Bagikan kode ini kepada mahasiswa/dosen untuk mendaftar mandiri.</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <code class="px-3 py-1 bg-white border border-primary-300 rounded-lg text-lg font-mono font-bold text-primary-700 tracking-wider select-all">{{ $school->join_code }}</code>
@@ -29,14 +29,14 @@
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Sekolah *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Perguruan Tinggi *</label>
                         <input type="text" name="name" value="{{ old('name', $school->name) }}" required maxlength="100"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('name') border-danger-500 @enderror">
                         @error('name')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Sekolah *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Perguruan Tinggi *</label>
                         <input type="email" name="email" value="{{ old('email', $school->email) }}" required
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('email') border-danger-500 @enderror">
                         @error('email')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
@@ -62,7 +62,7 @@
                         <label class="block text-sm font-medium text-gray-700 mb-2">Website</label>
                         <input type="url" name="website" value="{{ old('website', $school->website) }}"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('website') border-danger-500 @enderror"
-                            placeholder="https://sekolah.sch.id">
+                            placeholder="https://perguruan tinggi.sch.id">
                         @error('website')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
 
@@ -110,8 +110,8 @@
                         <span class="w-3 h-3 bg-primary-500 rounded-full mr-2"></span>
                         <span class="text-primary-700 font-medium">Aktif</span>
                     @elseif($school->subscription_status === 'trial')
-                        <span class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                        <span class="text-yellow-700 font-medium">Masa Percobaan</span>
+                        <span class="w-3 h-3 bg-secondary-500 rounded-full mr-2"></span>
+                        <span class="text-secondary-700 font-medium">Masa Percobaan</span>
                     @else
                         <span class="w-3 h-3 bg-danger-500 rounded-full mr-2"></span>
                         <span class="text-danger-700 font-medium">{{ ucfirst($school->subscription_status) }}</span>
@@ -140,11 +140,11 @@
                         <span class="font-semibold text-gray-900">{{ $school->users()->count() }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-600">Guru</span>
+                        <span class="text-gray-600">Dosen</span>
                         <span class="font-semibold text-gray-900">{{ $school->teachers()->count() }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-600">Siswa</span>
+                        <span class="text-gray-600">Mahasiswa</span>
                         <span class="font-semibold text-gray-900">{{ $school->students()->count() }}</span>
                     </div>
                 </div>

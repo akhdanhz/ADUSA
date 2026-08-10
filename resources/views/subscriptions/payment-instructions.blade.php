@@ -67,7 +67,7 @@
             <div class="border-t border-gray-200 dark:border-gray-700 mt-4 pt-4">
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-semibold text-gray-900 dark:text-white">Total Bayar</span>
-                    <span class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{{ $payment->formatted_amount }}</span>
+                    <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">{{ $payment->formatted_amount }}</span>
                 </div>
             </div>
         </div>
@@ -77,35 +77,35 @@
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Instruksi Pembayaran</h2>
             
             @if($payment->payment_method === 'bank_transfer')
-                <div class="bg-indigo-50 dark:bg-indigo-900/30 rounded-xl p-4 mb-4">
-                    <p class="text-sm text-indigo-700 dark:text-indigo-400 font-medium mb-2">Transfer ke rekening:</p>
+                <div class="bg-primary-50 dark:bg-primary-900/30 rounded-xl p-4 mb-4">
+                    <p class="text-sm text-primary-700 dark:text-primary-400 font-medium mb-2">Transfer ke rekening:</p>
                     <p class="text-lg font-bold text-gray-900 dark:text-white">Bank BCA</p>
-                    <p class="text-xl font-mono font-bold text-indigo-600 dark:text-indigo-400">1234 5678 9012</p>
+                    <p class="text-xl font-mono font-bold text-primary-600 dark:text-primary-400">1234 5678 9012</p>
                     <p class="text-gray-600 dark:text-gray-400">a.n. PT E-Report Indonesia</p>
                 </div>
             @elseif($payment->payment_method === 'virtual_account')
-                <div class="bg-indigo-50 dark:bg-indigo-900/30 rounded-xl p-4 mb-4">
-                    <p class="text-sm text-indigo-700 dark:text-indigo-400 font-medium mb-2">Nomor Virtual Account:</p>
-                    <p class="text-2xl font-mono font-bold text-indigo-600 dark:text-indigo-400">8808 {{ str_pad($payment->id, 12, '0', STR_PAD_LEFT) }}</p>
+                <div class="bg-primary-50 dark:bg-primary-900/30 rounded-xl p-4 mb-4">
+                    <p class="text-sm text-primary-700 dark:text-primary-400 font-medium mb-2">Nomor Virtual Account:</p>
+                    <p class="text-2xl font-mono font-bold text-primary-600 dark:text-primary-400">8808 {{ str_pad($payment->id, 12, '0', STR_PAD_LEFT) }}</p>
                     <p class="text-gray-600 dark:text-gray-400">Bank BCA Virtual Account</p>
                 </div>
             @else
-                <div class="bg-indigo-50 dark:bg-indigo-900/30 rounded-xl p-4 mb-4">
-                    <p class="text-indigo-700 dark:text-indigo-400">Silakan transfer ke dompet digital kami</p>
+                <div class="bg-primary-50 dark:bg-primary-900/30 rounded-xl p-4 mb-4">
+                    <p class="text-primary-700 dark:text-primary-400">Silakan transfer ke dompet digital kami</p>
                 </div>
             @endif
 
             <div class="space-y-3 text-sm">
                 <div class="flex items-start gap-3">
-                    <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">1</span>
+                    <span class="w-6 h-6 bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">1</span>
                     <p class="text-gray-600 dark:text-gray-400">Transfer sesuai nominal yang tertera</p>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">2</span>
+                    <span class="w-6 h-6 bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">2</span>
                     <p class="text-gray-600 dark:text-gray-400">Simpan bukti pembayaran</p>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">3</span>
+                    <span class="w-6 h-6 bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">3</span>
                     <p class="text-gray-600 dark:text-gray-400">Langganan akan aktif otomatis (1x24 jam)</p>
                 </div>
             </div>

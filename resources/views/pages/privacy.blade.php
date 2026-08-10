@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kebijakan Privasi e-Report - Sistem Laporan Siswa Digital">
-    <title>Kebijakan Privasi - e-Report</title>
+    <meta name="description" content="Kebijakan Privasi ADUSA - Sistem Laporan Mahasiswa Digital">
+    <title>Kebijakan Privasi - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
-            background: linear-gradient(135deg, #3CB371 0%, #00B4D8 100%);
+            background: linear-gradient(135deg, #00509d 0%, #fdc500 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -26,7 +26,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10 w-auto">
+                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -92,9 +92,9 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">Pendahuluan</h2>
                     <p class="text-white/80 leading-relaxed">
-                        PT. Kreasi Digital Creative Minds Indonesia ("kami", "e-Report") berkomitmen untuk melindungi privasi Anda. 
+                        PT. Kreasi Digital Creative Minds Indonesia ("kami", "ADUSA") berkomitmen untuk melindungi privasi Anda. 
                         Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda 
-                        saat menggunakan platform e-Report.
+                        saat menggunakan platform ADUSA.
                     </p>
                 </div>
 
@@ -104,8 +104,8 @@
                         Kami mengumpulkan beberapa jenis informasi untuk menyediakan dan meningkatkan layanan kami:
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
-                        <li><strong class="text-white">Informasi Akun:</strong> Nama, email, nomor telepon, dan informasi sekolah</li>
-                        <li><strong class="text-white">Informasi Laporan:</strong> Data laporan siswa, kategori pelanggaran, dan status penanganan</li>
+                        <li><strong class="text-white">Informasi Akun:</strong> Nama, email, nomor telepon, dan informasi perguruan tinggi</li>
+                        <li><strong class="text-white">Informasi Laporan:</strong> Data laporan mahasiswa, kategori pelanggaran, dan status penanganan</li>
                         <li><strong class="text-white">Informasi Teknis:</strong> Alamat IP, jenis browser, sistem operasi, dan log aktivitas</li>
                         <li><strong class="text-white">Informasi Pembayaran:</strong> Data transaksi langganan (diproses melalui Midtrans)</li>
                     </ul>
@@ -117,8 +117,8 @@
                         Kami menggunakan informasi yang dikumpulkan untuk:
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
-                        <li>Menyediakan dan memelihara layanan e-Report</li>
-                        <li>Memproses dan mengelola laporan siswa</li>
+                        <li>Menyediakan dan memelihara layanan ADUSA</li>
+                        <li>Memproses dan mengelola laporan mahasiswa</li>
                         <li>Mengirimkan notifikasi terkait status laporan</li>
                         <li>Memproses pembayaran langganan</li>
                         <li>Meningkatkan keamanan dan mencegah penyalahgunaan</li>
@@ -192,8 +192,8 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">8. Privasi Anak-anak</h2>
                     <p class="text-white/80 leading-relaxed">
-                        Layanan kami ditujukan untuk digunakan oleh institusi pendidikan. Data siswa di bawah 
-                        umur 18 tahun harus dikelola oleh pihak sekolah yang berwenang. Kami tidak secara 
+                        Layanan kami ditujukan untuk digunakan oleh institusi pendidikan. Data mahasiswa di bawah 
+                        umur 18 tahun harus dikelola oleh pihak perguruan tinggi yang berwenang. Kami tidak secara 
                         sengaja mengumpulkan informasi pribadi dari anak-anak tanpa persetujuan orang tua atau wali.
                     </p>
                 </div>
@@ -214,7 +214,7 @@
                         hak-hak Anda, silakan hubungi kami:
                     </p>
                     <div class="space-y-2 text-white/80">
-                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@ereport.systems" class="text-emerald-400 hover:text-emerald-300">support@ereport.systems</a></p>
+                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@adusa.systems" class="text-emerald-400 hover:text-emerald-300">support@adusa.systems</a></p>
                         <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/628990772526" class="text-emerald-400 hover:text-emerald-300">+62 899 077 2526</a></p>
                         <p><strong class="text-white">Perusahaan:</strong> PT. Kreasi Digital Creative Minds Indonesia</p>
                     </div>
@@ -227,7 +227,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} e-Report. All rights reserved.</p>
+                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

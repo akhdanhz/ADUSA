@@ -5,7 +5,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('subscriptions.packages') }}" class="text-indigo-600 hover:text-indigo-800 flex items-center text-sm">
+        <a href="{{ route('subscriptions.packages') }}" class="text-primary-600 hover:text-primary-800 flex items-center text-sm">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
             </svg>
@@ -26,7 +26,7 @@
                     <!-- Package Details -->
                     <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-5 mb-6">
                         <div class="flex items-start gap-4">
-                            <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
                                 <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                                 </svg>
@@ -51,7 +51,7 @@
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Kode Promo</label>
                         <div class="flex gap-3">
                             <input type="text" id="promo-input" value="{{ $promoCode ?? '' }}"
-                                class="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white uppercase font-mono"
+                                class="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 dark:bg-gray-800 dark:text-white uppercase font-mono"
                                 placeholder="Masukkan kode promo"
                                 {{ $promoCode ? 'readonly' : '' }}>
                             <button type="button" id="apply-promo-btn" onclick="validatePromo()" 
@@ -75,7 +75,7 @@
                         <div class="grid sm:grid-cols-3 gap-3">
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="payment_method" value="qris" class="peer sr-only payment-method-radio" checked>
-                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-indigo-500 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all">
+                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-primary-500 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all">
                                     <div class="flex items-center justify-center mb-2">
                                         <svg class="w-8 h-8 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
@@ -86,7 +86,7 @@
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="payment_method" value="virtual_account" class="peer sr-only payment-method-radio">
-                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-indigo-500 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all">
+                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-primary-500 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all">
                                     <div class="flex items-center justify-center mb-2">
                                         <svg class="w-8 h-8 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -97,7 +97,7 @@
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="payment_method" value="ewallet" class="peer sr-only payment-method-radio">
-                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-indigo-500 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all">
+                                <div class="p-4 border border-gray-200 dark:border-gray-700 rounded-xl peer-checked:border-primary-500 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all">
                                     <div class="flex items-center justify-center mb-2">
                                         <svg class="w-8 h-8 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -115,42 +115,42 @@
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="bca" class="peer sr-only" checked>
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/960px-Bank_Central_Asia.svg.png" alt="BCA" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">BCA VA</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="bri" class="peer sr-only">
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/BRI_2025_%28with_full_name%29.svg/960px-BRI_2025_%28with_full_name%29.svg.png" alt="BRI" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">BRI VA</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="bni" class="peer sr-only">
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Bank_Negara_Indonesia_logo_%282004%29.svg/330px-Bank_Negara_Indonesia_logo_%282004%29.svg.png" alt="BNI" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">BNI VA</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="permata" class="peer sr-only">
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Permata_Bank_%282024%29.svg/330px-Permata_Bank_%282024%29.svg.png" alt="Permata" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">Permata VA</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="cimb" class="peer sr-only">
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/CIMB_Niaga_logo.svg/960px-CIMB_Niaga_logo.svg.png" alt="CIMB" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">CIMB VA</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer">
                                 <input type="radio" name="bank_va" value="mandiri" class="peer sr-only">
-                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 peer-checked:ring-2 peer-checked:ring-indigo-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
+                                <div class="p-3 border border-gray-200 dark:border-gray-700 rounded-lg peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/20 peer-checked:ring-2 peer-checked:ring-primary-500 transition-all hover:border-gray-300 flex flex-col items-center justify-center gap-2 min-h-[80px]">
                                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bank_Mandiri_logo_2016.svg/330px-Bank_Mandiri_logo_2016.svg.png" alt="Mandiri" class="h-4 md:h-5 w-auto object-contain">
                                     <p class="text-center text-xs font-medium text-gray-900 dark:text-white">Mandiri VA</p>
                                 </div>
@@ -160,7 +160,7 @@
 
                     <!-- School Info -->
                     <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 mb-6">
-                        <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Informasi Sekolah</h4>
+                        <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Informasi Perguruan Tinggi</h4>
                         <p class="text-gray-900 dark:text-white font-medium">{{ $school->name }}</p>
                         <p class="text-gray-500 dark:text-gray-400 text-sm">{{ $school->email }}</p>
                     </div>
@@ -191,7 +191,7 @@
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
                     <div class="flex justify-between">
                         <span class="font-semibold text-gray-900 dark:text-white">Total</span>
-                        <span id="total-price" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Rp {{ number_format($finalPrice, 0, ',', '.') }}</span>
+                        <span id="total-price" class="text-2xl font-bold text-primary-600 dark:text-primary-400">Rp {{ number_format($finalPrice, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
@@ -365,4 +365,89 @@ function removePromo() {
     document.getElementById('total-price').textContent = 'Rp {{ number_format($package->price, 0, ",", ".") }}';
 }
 </script>
+
+{{-- ============================================================ --}}
+{{-- [TEST ONLY] Dev Panel Inject Pembayaran - Hanya di local     --}}
+{{-- ============================================================ --}}
+@if(app()->isLocal())
+<div id="dev-checkout-panel" class="fixed bottom-6 left-6 z-50" x-data="{ open: false }">
+
+    {{-- FAB Button --}}
+    <button @click="open = !open"
+        class="flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl font-bold text-sm transition-all duration-300 focus:outline-none"
+        :class="open
+            ? 'bg-gray-800 text-amber-400 border-2 border-amber-400'
+            : 'bg-amber-400 text-gray-900 hover:bg-amber-300 border-2 border-amber-500'"
+        title="Dev: Inject Pembayaran">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <span x-show="!open">Dev</span>
+        <span x-show="open" style="display:none">✕ Tutup</span>
+    </button>
+
+    {{-- Panel Card --}}
+    <div x-show="open"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+         x-transition:leave-end="opacity-0 translate-y-4 scale-95"
+         style="display:none"
+         class="absolute bottom-full mb-3 left-0 w-80 bg-gray-900 border-2 border-amber-400 rounded-2xl shadow-2xl overflow-hidden">
+
+        {{-- Header --}}
+        <div class="bg-amber-400 px-4 py-3 flex items-center gap-2">
+            <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span class="font-bold text-gray-900 text-sm">⚡ Inject Pembayaran</span>
+            <span class="ml-auto text-xs bg-gray-900 text-amber-400 px-2 py-0.5 rounded-full font-mono">LOCAL</span>
+        </div>
+
+        {{-- Body --}}
+        <div class="p-4 space-y-4">
+
+            {{-- Package Info --}}
+            <div class="bg-gray-800 rounded-xl px-3 py-3">
+                <p class="text-xs text-gray-400 font-medium mb-1">Paket yang akan diaktifkan</p>
+                <p class="text-white font-bold text-sm">{{ $package->name }}</p>
+                <div class="flex justify-between mt-1">
+                    <p class="text-amber-400 text-xs font-mono">{{ $package->formatted_price }}</p>
+                    <p class="text-gray-400 text-xs font-mono">{{ $package->duration_days }} hari</p>
+                </div>
+            </div>
+
+            {{-- Warning --}}
+            <div class="bg-red-900/40 border border-red-700 rounded-xl px-3 py-2">
+                <p class="text-red-400 text-xs leading-relaxed">
+                    ⚠️ Ini akan <strong>membatalkan</strong> langganan aktif yang ada dan langsung mengaktifkan paket ini.
+                </p>
+            </div>
+
+            {{-- Inject Button --}}
+            <form method="POST" action="{{ route('subscriptions.inject-payment', $package) }}">
+                @csrf
+                <button type="submit"
+                    onclick="return confirm('Inject pembayaran untuk paket &quot;{{ $package->name }}&quot;?\n\nLangganan aktif yang ada akan dibatalkan.')"
+                    class="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold py-3 px-4 rounded-xl transition-all duration-200 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Suntikkan Pembayaran Sekarang
+                </button>
+            </form>
+
+            {{-- Info --}}
+            <p class="text-gray-500 text-xs text-center leading-relaxed">
+                Bypass Midtrans. Hanya di <code class="text-amber-400 bg-gray-800 px-1 rounded">APP_ENV=local</code>.
+            </p>
+        </div>
+    </div>
+</div>
+@endif
+
 @endsection

@@ -107,7 +107,16 @@ class DashboardController extends Controller
             $query->where('user_id', $user->id);
         }
 
-        $data = $query->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, count(*) as count")
+        $driver = $query->getConnection()->getDriverName();
+        if ($driver === 'sqlite') {
+            $selectRaw = "strftime('%Y-%m', created_at) as month, count(*) as count";
+        } elseif ($driver === 'pgsql') {
+            $selectRaw = "to_char(created_at, 'YYYY-MM') as month, count(*) as count";
+        } else {
+            $selectRaw = "DATE_FORMAT(created_at, '%Y-%m') as month, count(*) as count";
+        }
+
+        $data = $query->selectRaw($selectRaw)
             ->where('created_at', '>=', now()->subMonths(6))
             ->groupBy('month')
             ->orderBy('month')

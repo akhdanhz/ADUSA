@@ -106,17 +106,17 @@
                             </svg>
                         </a>
 
-                        <a href="mailto:{{ $supportEmail }}" class="flex items-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors group">
-                            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                        <a href="mailto:{{ $supportEmail }}" class="flex items-center p-3 bg-primary-50 dark:bg-primary-900/20 rounded-xl hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors group">
+                            <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
                             </div>
                             <div>
                                 <p class="text-sm font-medium text-gray-900 dark:text-white">Email</p>
-                                <p class="text-xs text-blue-600 dark:text-blue-400">{{ $supportEmail }}</p>
+                                <p class="text-xs text-primary-600 dark:text-primary-400">{{ $supportEmail }}</p>
                             </div>
-                            <svg class="w-4 h-4 ml-auto text-gray-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 ml-auto text-gray-400 group-hover:text-primary-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                             </svg>
                         </a>
@@ -134,7 +134,7 @@
                             Hari kerja: 1-2 jam
                         </li>
                         <li class="flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 mr-2 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                             Akhir pekan: 24 jam
@@ -156,7 +156,7 @@
             </h2>
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach($myMessages as $msg)
-                    <div class="card {{ $msg->status === 'replied' ? 'border-l-4 border-green-500' : ($msg->status === 'unread' ? 'border-l-4 border-yellow-500' : '') }}">
+                    <div class="card {{ $msg->status === 'replied' ? 'border-l-4 border-green-500' : ($msg->status === 'unread' ? 'border-l-4 border-secondary-500' : '') }}">
                         <div class="flex items-start justify-between mb-2">
                             <span class="font-medium text-gray-900 dark:text-white">{{ $msg->subject ?: $msg->type_label }}</span>
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $msg->status_color }}">

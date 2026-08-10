@@ -1,4 +1,4 @@
-<x-layouts.app title="Dashboard">
+﻿<x-layouts.app title="Dashboard">
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Dashboard</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">Selamat datang, {{ auth()->user()->name }}!</p>
@@ -43,23 +43,23 @@
 
     <!-- Pending Approval Alert -->
     @if(isset($pendingUsersCount) && $pendingUsersCount > 0)
-    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 rounded-r-lg">
+    <div class="bg-secondary-50 border-l-4 border-secondary-400 p-4 mb-6 rounded-r-lg">
         <div class="flex">
             <div class="flex-shrink-0">
-                <svg class="h-5 w-5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <svg class="h-5 w-5 text-secondary-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />
                 </svg>
             </div>
             <div class="ml-3">
-                <h3 class="text-sm font-medium text-yellow-800">
+                <h3 class="text-sm font-medium text-secondary-800">
                     Persetujuan Diperlukan: {{ $pendingUsersCount }} Kredensial Baru
                 </h3>
-                <div class="mt-2 text-sm text-yellow-700">
-                    <p>Ada siswa/guru baru yang mendaftar dan menunggu persetujuan Anda untuk bisa login.</p>
+                <div class="mt-2 text-sm text-secondary-700">
+                    <p>Ada mahasiswa/dosen baru yang mendaftar dan menunggu persetujuan Anda untuk bisa login.</p>
                 </div>
                 <div class="mt-4">
                     <div class="-mx-2 -my-1.5 flex">
-                        <a href="{{ route('users.index') }}" class="px-3 py-2 rounded-md text-sm font-medium text-yellow-800 hover:bg-yellow-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                        <a href="{{ route('users.index') }}" class="px-3 py-2 rounded-md text-sm font-medium text-secondary-800 hover:bg-secondary-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-500">
                             Kelola Pengguna &rarr;
                         </a>
                     </div>
@@ -148,8 +148,8 @@
                         <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Menunggu Proses</p>
                         <p class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-1">{{ $stats['pending_reports'] ?? 0 }}</p>
                     </div>
-                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
@@ -180,7 +180,7 @@
                     <div>
                         <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
                             @if(auth()->user()->isSuperAdmin())
-                                Total Sekolah
+                                Total Perguruan Tinggi
                             @else
                                 Total Pengguna
                             @endif
@@ -234,7 +234,7 @@
                             <div class="h-2.5 rounded-full transition-all duration-500 ease-out 
                                 @if($stat['color'] === 'red') bg-red-500
                                 @elseif($stat['color'] === 'green') bg-green-500
-                                @elseif($stat['color'] === 'blue') bg-blue-500
+                                @elseif($stat['color'] === 'blue') bg-primary-500
                                 @elseif($stat['color'] === 'orange') bg-orange-500
                                 @else bg-gray-500 @endif
                             " style="width: {{ $stat['percentage'] }}%"></div>
@@ -355,7 +355,7 @@
                                     <span class="text-xs text-gray-400 dark:text-gray-500">{{ $report->created_at->diffForHumans() }}</span>
                                     <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium 
                                         @if($report->status === 'selesai') bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400
-                                        @elseif($report->status === 'diproses') bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400
+                                        @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700 dark:bg-secondary-900/30 dark:text-secondary-400
                                         @else bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 @endif">
                                         {{ ucfirst($report->status) }}
                                     </span>
@@ -410,7 +410,7 @@
                     </div>
                     <div>
                         <p class="font-medium text-gray-900 dark:text-gray-100">Tambah Pengguna</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Guru atau siswa baru</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Dosen atau mahasiswa baru</p>
                     </div>
                 </a>
                 @endif

@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $studentCase->case_number }}">
+﻿<x-layouts.app title="{{ $studentCase->case_number }}">
     <div class="mb-6">
         <a href="{{ route('student-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,7 +67,7 @@
                     <div class="flex gap-4">
                         <div class="flex flex-col items-center">
                             <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg
-                                {{ $event['type'] === 'report' ? 'bg-red-100' : 'bg-blue-100' }}">
+                                {{ $event['type'] === 'report' ? 'bg-red-100' : 'bg-primary-100' }}">
                                 {{ $event['type'] === 'report' ? '📝' : $event['data']->type_icon }}
                             </div>
                             <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
@@ -130,7 +130,7 @@
         <div class="space-y-6">
             <!-- Student Info -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h4 class="font-medium text-gray-900 mb-4">Informasi Siswa</h4>
+                <h4 class="font-medium text-gray-900 mb-4">Informasi Mahasiswa</h4>
                 @if($studentCase->student)
                 <div class="flex items-center mb-4">
                     <div class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-3">
@@ -149,7 +149,7 @@
                         // Get accused students from linked reports
                         $accusedStudents = collect();
                         foreach($studentCase->reports as $report) {
-                            $students = $report->accusedUsers->where('role', 'siswa');
+                            $students = $report->accusedUsers->where('role', 'mahasiswa');
                             $accusedStudents = $accusedStudents->merge($students);
                         }
                         $accusedStudents = $accusedStudents->unique('id');
@@ -170,7 +170,7 @@
                         </div>
                         @endforeach
                         @if($accusedStudents->count() > 3)
-                        <p class="text-xs text-gray-500">+{{ $accusedStudents->count() - 3 }} siswa lainnya</p>
+                        <p class="text-xs text-gray-500">+{{ $accusedStudents->count() - 3 }} mahasiswa lainnya</p>
                         @endif
                     </div>
                     @else
@@ -181,7 +181,7 @@
                             </svg>
                         </div>
                         <p class="text-sm text-gray-500">Kasus umum</p>
-                        <p class="text-xs text-gray-400">Tidak terkait siswa spesifik</p>
+                        <p class="text-xs text-gray-400">Tidak terkait mahasiswa spesifik</p>
                     </div>
                     @endif
                 @endif
@@ -237,8 +237,8 @@
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <h4 class="font-medium text-gray-900 mb-4">Konselor</h4>
                 <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                        <span class="text-blue-700 font-semibold">{{ strtoupper(substr($studentCase->counselor->name, 0, 1)) }}</span>
+                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center mr-3">
+                        <span class="text-primary-700 font-semibold">{{ strtoupper(substr($studentCase->counselor->name, 0, 1)) }}</span>
                     </div>
                     <div>
                         <p class="font-medium text-gray-900">{{ $studentCase->counselor->name }}</p>

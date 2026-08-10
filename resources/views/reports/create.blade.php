@@ -9,20 +9,20 @@
             class="space-y-6">
             @csrf
 
-            <!-- AI Auto-generates Title -->
-            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-xl p-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="font-medium text-purple-800">✨ Judul Otomatis oleh AI</p>
-                        <p class="text-sm text-purple-600">Cukup isi laporan, judul akan dibuat otomatis oleh AI.</p>
-                    </div>
+            <!-- Title Input -->
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
+                    Judul Laporan <span class="text-danger-500">*</span>
+                </label>
+                <input type="text" id="title" name="title" maxlength="100" required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('title') border-danger-500 @enderror"
+                    placeholder="Tuliskan judul laporan Anda..."
+                    value="{{ old('title') }}">
+                <div class="flex justify-between mt-1">
+                    <p class="text-sm text-gray-500">Tuliskan judul yang singkat dan jelas</p>
+                    <p class="text-sm text-gray-500"><span id="titleCount">0</span>/100</p>
                 </div>
+                @error('title')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
             </div>
 
             <!-- Accused Persons (Multi-select with tags) -->
@@ -53,9 +53,9 @@
                         @php
                             $groupedUsers = $reportableUsers->groupBy(function ($user) {
                                 return match ($user->role) {
-                                    'siswa' => 'Siswa',
-                                    'guru' => 'Guru',
-                                    'staf_kesiswaan' => 'Staf Kesiswaan',
+                                    'siswa' => 'Mahasiswa',
+                                    'guru' => 'Dosen',
+                                    'staf_kesiswaan' => 'Staf Kemahasiswaan',
                                     default => 'Lainnya'
                                 };
                             });
@@ -94,6 +94,74 @@
                 @error('content')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
             </div>
 
+            <!-- Category Selection -->
+            <div>
+                <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
+                    Kategori Pengaduan
+                    <span class="text-gray-400 font-normal text-xs ml-1">(Opsional — AI akan menentukan jika tidak dipilih)</span>
+                </label>
+                <div class="relative">
+                    <select id="category" name="category"
+                        class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent appearance-none bg-white text-gray-700 @error('category') border-danger-500 @enderror">
+                        <option value="">🤖 Biarkan AI menentukan kategori</option>
+                        <optgroup label="── Perilaku & Sosial">
+                            <option value="perilaku"      {{ old('category') == 'perilaku'      ? 'selected' : '' }}>🧑‍⚖️ Perilaku</option>
+                            <option value="bullying"      {{ old('category') == 'bullying'      ? 'selected' : '' }}>🚫 Bullying / Perundungan</option>
+                            <option value="keamanan"      {{ old('category') == 'keamanan'      ? 'selected' : '' }}>🔒 Keamanan</option>
+                            <option value="sosial"        {{ old('category') == 'sosial'        ? 'selected' : '' }}>🤝 Sosial</option>
+                            <option value="keagamaan"     {{ old('category') == 'keagamaan'     ? 'selected' : '' }}>🕌 Keagamaan</option>
+                        </optgroup>
+                        <optgroup label="── Akademik">
+                            <option value="akademik"      {{ old('category') == 'akademik'      ? 'selected' : '' }}>📚 Akademik</option>
+                            <option value="kehadiran"     {{ old('category') == 'kehadiran'     ? 'selected' : '' }}>📅 Kehadiran</option>
+                            <option value="prestasi"      {{ old('category') == 'prestasi'      ? 'selected' : '' }}>🏆 Prestasi</option>
+                            <option value="kurikulum"     {{ old('category') == 'kurikulum'     ? 'selected' : '' }}>📋 Kurikulum</option>
+                            <option value="guru"          {{ old('category') == 'guru'          ? 'selected' : '' }}>👨‍🏫 Dosen / Tenaga Pengajar</option>
+                            <option value="laboratorium"  {{ old('category') == 'laboratorium'  ? 'selected' : '' }}>🔬 Laboratorium</option>
+                            <option value="perpustakaan"  {{ old('category') == 'perpustakaan'  ? 'selected' : '' }}>📖 Perpustakaan</option>
+                        </optgroup>
+                        <optgroup label="── Fasilitas & Infrastruktur">
+                            <option value="fasilitas"     {{ old('category') == 'fasilitas'     ? 'selected' : '' }}>🏫 Fasilitas Umum</option>
+                            <option value="kebersihan"    {{ old('category') == 'kebersihan'    ? 'selected' : '' }}>🧹 Kebersihan</option>
+                            <option value="kantin"        {{ old('category') == 'kantin'        ? 'selected' : '' }}>🍽️ Kantin</option>
+                            <option value="transportasi"  {{ old('category') == 'transportasi'  ? 'selected' : '' }}>🚌 Transportasi</option>
+                            <option value="teknologi"     {{ old('category') == 'teknologi'     ? 'selected' : '' }}>💻 Teknologi & IT</option>
+                            <option value="olahraga"      {{ old('category') == 'olahraga'      ? 'selected' : '' }}>⚽ Olahraga</option>
+                            <option value="ekstrakurikuler" {{ old('category') == 'ekstrakurikuler' ? 'selected' : '' }}>🎭 Ekstrakurikuler</option>
+                        </optgroup>
+                        <optgroup label="── Kesehatan & Konseling">
+                            <option value="kesehatan"     {{ old('category') == 'kesehatan'     ? 'selected' : '' }}>🏥 Kesehatan</option>
+                            <option value="konseling"     {{ old('category') == 'konseling'     ? 'selected' : '' }}>💬 Konseling / BK</option>
+                        </optgroup>
+                        <optgroup label="── Keuangan & Administrasi">
+                            <option value="keuangan"      {{ old('category') == 'keuangan'      ? 'selected' : '' }}>💰 Keuangan</option>
+                        </optgroup>
+                        <optgroup label="── Lainnya">
+                            <option value="saran"         {{ old('category') == 'saran'         ? 'selected' : '' }}>💡 Saran / Aspirasi</option>
+                            <option value="lainnya"       {{ old('category') == 'lainnya'       ? 'selected' : '' }}>📝 Lainnya</option>
+                        </optgroup>
+                    </select>
+                    <!-- Chevron icon -->
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </div>
+                @error('category')
+                    <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
+                @enderror
+                <!-- Preview badge: shows selected category with icon -->
+                <div id="category-preview" class="hidden mt-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                        Kategori dipilih: <strong id="category-label"></strong>
+                    </span>
+                </div>
+            </div>
+
             <!-- Attachment -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Lampiran (Opsional)</label>
@@ -121,7 +189,7 @@
                         class="mt-1 w-5 h-5 text-amber-600 border-amber-300 rounded focus:ring-amber-500">
                     <div class="ml-3">
                         <span class="font-medium text-amber-800">🎭 Kirim sebagai Anonim</span>
-                        <p class="text-sm text-amber-700 mt-1">Identitas Anda akan disembunyikan dari pihak sekolah.
+                        <p class="text-sm text-amber-700 mt-1">Identitas Anda akan disembunyikan dari pihak perguruan tinggi.
                             Maksimal 2 laporan anonim per hari.</p>
                     </div>
                 </label>
@@ -132,14 +200,14 @@
             </div>
 
             <!-- Info Box -->
-            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+            <div class="bg-primary-50 border border-primary-100 rounded-xl p-4">
                 <div class="flex">
-                    <svg class="w-5 h-5 text-blue-500 mr-3 mt-0.5" fill="none" stroke="currentColor"
+                    <svg class="w-5 h-5 text-primary-500 mr-3 mt-0.5" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <div class="text-sm text-blue-700">
+                    <div class="text-sm text-primary-700">
                         <p class="font-medium">Klasifikasi Otomatis</p>
                         <p class="mt-1">Laporan Anda akan dianalisis secara otomatis untuk klasifikasi awal.</p>
                     </div>
@@ -184,7 +252,7 @@
                             class="absolute inset-0 border-4 border-purple-600 rounded-full border-t-transparent animate-spin">
                         </div>
                         <div
-                            class="absolute inset-2 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center">
+                            class="absolute inset-2 bg-gradient-to-br from-purple-500 to-primary-600 rounded-full flex items-center justify-center">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -233,7 +301,7 @@
                     'Menganalisis isi laporan...',
                     'Menentukan kategori...',
                     'Menganalisis sentimen...',
-                    'Membuat judul otomatis...',
+                    'Menilai tingkat urgensi...',
                     'Hampir selesai...'
                 ];
                 let i = 0;
@@ -244,12 +312,54 @@
             }, 0);
         });
 
+        // Title character counter
+        const titleInput = document.getElementById('title');
+        const titleCount = document.getElementById('titleCount');
+        if (titleInput && titleCount) {
+            titleCount.textContent = titleInput.value.length;
+            titleInput.addEventListener('input', function () {
+                titleCount.textContent = this.value.length;
+            });
+        }
+
         // Character counter
         const content = document.getElementById('content');
         const charCount = document.getElementById('charCount');
         content.addEventListener('input', function () {
             charCount.textContent = this.value.length;
         });
+
+        // Category preview badge
+        const categorySelect = document.getElementById('category');
+        const categoryPreview = document.getElementById('category-preview');
+        const categoryLabel = document.getElementById('category-label');
+
+        if (categorySelect) {
+            // Show badge on initial load if old value exists
+            if (categorySelect.value) {
+                const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+                categoryLabel.textContent = selectedOption.text;
+                categoryPreview.classList.remove('hidden');
+            }
+
+            categorySelect.addEventListener('change', function () {
+                if (this.value) {
+                    const selectedOption = this.options[this.selectedIndex];
+                    categoryLabel.textContent = selectedOption.text;
+                    categoryPreview.classList.remove('hidden');
+                    // Animate in
+                    categoryPreview.style.opacity = '0';
+                    categoryPreview.style.transform = 'translateY(-4px)';
+                    requestAnimationFrame(() => {
+                        categoryPreview.style.transition = 'all 0.2s ease';
+                        categoryPreview.style.opacity = '1';
+                        categoryPreview.style.transform = 'translateY(0)';
+                    });
+                } else {
+                    categoryPreview.classList.add('hidden');
+                }
+            });
+        }
 
         // File name display
         const fileInput = document.getElementById('attachment');

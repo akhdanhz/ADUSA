@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -48,7 +48,7 @@
             
             <div class="subscription-details">
                 <h3 style="margin-top: 0; color: #f59e0b;">Detail Langganan</h3>
-                <p><span class="label">Sekolah:</span> {{ $subscription->school->name }}</p>
+                <p><span class="label">Perguruan Tinggi:</span> {{ $subscription->school->name }}</p>
                 <p><span class="label">Paket:</span> {{ $subscription->package->name ?? 'Trial' }}</p>
                 <p><span class="label">Berakhir Pada:</span> {{ $subscription->end_date->format('d/m/Y') }}</p>
             </div>

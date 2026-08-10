@@ -1,6 +1,6 @@
 {
-    "name": "e-Report - Sistem Pelaporan Sekolah",
-    "short_name": "e-Report",
+    "name": "ADUSA - Pengaduan dan Sampaikan Aspirasi",
+    "short_name": "ADUSA",
     "description": "Platform pelaporan digital untuk sekolah dengan AI-powered sentiment analysis",
     "start_url": "/dashboard",
     "display": "standalone",

@@ -1,10 +1,10 @@
-<x-layouts.app title="Laporan">
+﻿<x-layouts.app title="Laporan">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Laporan</h1>
             <p class="text-gray-600 mt-1">
                 @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
-                    Semua laporan sekolah
+                    Semua laporan perguruan tinggi
                 @else
                     Laporan yang telah Anda kirim
                 @endif
@@ -116,8 +116,8 @@
                             <h3 class="font-semibold text-gray-900 text-base">{{ $report->title }}</h3>
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium shrink-0
                                 @if($report->status === 'selesai') bg-green-100 text-green-700
-                                @elseif($report->status === 'ditindaklanjuti') bg-blue-100 text-blue-700
-                                @elseif($report->status === 'diproses') bg-yellow-100 text-yellow-700
+                                @elseif($report->status === 'ditindaklanjuti') bg-primary-100 text-primary-700
+                                @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700
                                 @else bg-gray-100 text-gray-700 @endif">
                                 {{ ucfirst($report->status) }}
                             </span>
@@ -197,8 +197,8 @@
                     <div class="flex items-center justify-between mb-2">
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
                             @if($report->status === 'selesai') bg-green-100 text-green-700
-                            @elseif($report->status === 'ditindaklanjuti') bg-blue-100 text-blue-700
-                            @elseif($report->status === 'diproses') bg-yellow-100 text-yellow-700
+                            @elseif($report->status === 'ditindaklanjuti') bg-primary-100 text-primary-700
+                            @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700
                             @else bg-gray-100 text-gray-700 @endif">
                             {{ ucfirst($report->status) }}
                         </span>

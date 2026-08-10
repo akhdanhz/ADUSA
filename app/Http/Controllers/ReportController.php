@@ -128,7 +128,7 @@ class ReportController extends Controller
         $reportableUsers = User::where('school_id', $user->school_id)
             ->where('id', '!=', $user->id) // Cannot report self
             ->whereIn('role', ['siswa', 'guru', 'staf_kesiswaan'])
-            ->orderByRaw("FIELD(role, 'siswa', 'guru', 'staf_kesiswaan')")
+            ->orderByRaw("CASE role WHEN 'siswa' THEN 1 WHEN 'guru' THEN 2 WHEN 'staf_kesiswaan' THEN 3 ELSE 4 END")
             ->orderBy('name')
             ->get(['id', 'name', 'role']);
 
@@ -144,8 +144,9 @@ class ReportController extends Controller
 
         $validated = $request->validate([
             'title' => [
-                'nullable', // AI will generate if empty
+                'required',
                 'string',
+                'min:5',
                 'max:100',
             ],
             'category' => [
@@ -203,6 +204,8 @@ class ReportController extends Controller
             'is_anonymous' => ['nullable', 'boolean'],
             'device_fingerprint' => ['nullable', 'string', 'max:64'],
         ], [
+            'title.required' => 'Judul laporan wajib diisi.',
+            'title.min' => 'Judul laporan minimal 5 karakter.',
             'title.max' => 'Judul maksimal 100 karakter.',
             'content.min' => 'Isi laporan minimal 20 karakter.',
             'content.max' => 'Isi laporan maksimal 2000 karakter.',
@@ -273,8 +276,8 @@ class ReportController extends Controller
         // Use Google Gemini AI for FULL analysis (title + sentiment + category) in ONE call
         $aiResult = $this->sentimentService->analyzeReportFull($validated['content']);
 
-        // Use AI-generated title or user-provided (if any)
-        $title = $validated['title'] ?? $aiResult['title'];
+        // Use user-provided title
+        $title = $validated['title'];
 
         // Use user-selected category or fallback to AI-suggested category
         $userCategory = $validated['category'] ?? null;

@@ -154,7 +154,7 @@
             // Header (Original Message)
             let html = `
                 <div class="flex justify-end mb-3">
-                    <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
+                    <div class="bg-primary-100 dark:bg-primary-900/30 text-primary-900 dark:text-primary-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
                          <p class="whitespace-pre-wrap">${data.message.content}</p>
                          <p class="text-[10px] opacity-70 mt-1 text-right">${data.message.created_at}</p>
                     </div>
@@ -176,7 +176,7 @@
                 } else {
                     html += `
                          <div class="flex justify-end mb-3">
-                            <div class="bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
+                            <div class="bg-primary-50 dark:bg-primary-900/20 text-primary-900 dark:text-primary-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
                                  <p class="whitespace-pre-wrap">${reply.message}</p>
                                  <p class="text-[10px] opacity-70 mt-1 text-right">${reply.created_at}</p>
                             </div>
@@ -308,7 +308,7 @@
         const container = document.getElementById('thread-messages');
         const optimisticHtml = `
              <div class="flex justify-end mb-3 opacity-50">
-                <div class="bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
+                <div class="bg-primary-50 dark:bg-primary-900/20 text-primary-900 dark:text-primary-100 rounded-lg rounded-tr-none p-3 max-w-[85%] text-xs">
                      <p class="whitespace-pre-wrap">${message}</p>
                      <p class="text-[10px] opacity-70 mt-1 text-right">Sending...</p>
                 </div>

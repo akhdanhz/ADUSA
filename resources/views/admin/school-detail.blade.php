@@ -1,15 +1,15 @@
-<x-layouts.app title="{{ $school->name }}">
+﻿<x-layouts.app title="{{ $school->name }}">
     <div class="mb-6">
         <a href="{{ route('admin.schools') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
-            Kembali ke Daftar Sekolah
+            Kembali ke Daftar Perguruan Tinggi
         </a>
         <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $school->name }}</h1>
-                <p class="text-gray-600 dark:text-gray-400 mt-1">Detail informasi sekolah</p>
+                <p class="text-gray-600 dark:text-gray-400 mt-1">Detail informasi perguruan tinggi</p>
             </div>
             @if($school->subscription_status === 'suspended')
             <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-red-100 text-red-700">
@@ -27,7 +27,7 @@
         <div class="lg:col-span-2 space-y-6">
             <!-- School Info -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Informasi Sekolah</h3>
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Informasi Perguruan Tinggi</h3>
                 <dl class="grid grid-cols-2 gap-4">
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Email</dt>
@@ -128,7 +128,7 @@
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                             @if($payment->status === 'paid') bg-green-100 text-green-700
-                            @elseif($payment->status === 'pending') bg-yellow-100 text-yellow-700
+                            @elseif($payment->status === 'pending') bg-secondary-100 text-secondary-700
                             @else bg-red-100 text-red-700 @endif">
                             {{ ucfirst($payment->status) }}
                         </span>
@@ -191,7 +191,7 @@
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Status Akun</h3>
                 <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
                     @if($school->subscription_status === 'active') bg-green-100 text-green-700
-                    @elseif($school->subscription_status === 'trial') bg-yellow-100 text-yellow-700
+                    @elseif($school->subscription_status === 'trial') bg-secondary-100 text-secondary-700
                     @elseif($school->subscription_status === 'suspended') bg-red-100 text-red-700
                     @else bg-gray-100 text-gray-700 @endif">
                     {{ ucfirst($school->subscription_status) }}
@@ -255,7 +255,7 @@
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
                     </svg>
-                    Nonaktifkan Sekolah
+                    Nonaktifkan Perguruan Tinggi
                 </button>
                 @endif
             </div>
@@ -265,8 +265,8 @@
     <!-- Suspend Modal -->
     <div id="suspend-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Nonaktifkan Sekolah</h3>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">Sekolah ini tidak akan dapat mengakses sistem selama dinonaktifkan.</p>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Nonaktifkan Perguruan Tinggi</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">Perguruan Tinggi ini tidak akan dapat mengakses sistem selama dinonaktifkan.</p>
             
             <form method="POST" action="{{ route('admin.school.toggle-status', $school) }}">
                 @csrf

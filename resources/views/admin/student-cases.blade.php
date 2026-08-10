@@ -1,7 +1,7 @@
-<x-layouts.app title="Semua Kasus Siswa">
+﻿<x-layouts.app title="Semua Kasus Mahasiswa">
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Semua Kasus Siswa</h1>
-        <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Pantau kasus penanganan siswa dari semua sekolah</p>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Semua Kasus Mahasiswa</h1>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Pantau kasus penanganan mahasiswa dari semua perguruan tinggi</p>
     </div>
 
     <!-- Stats Cards -->
@@ -12,11 +12,11 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <p class="text-sm text-gray-500 dark:text-gray-400">Terbuka</p>
-            <p class="text-2xl font-bold text-blue-600">{{ $openCases }}</p>
+            <p class="text-2xl font-bold text-primary-600">{{ $openCases }}</p>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <p class="text-sm text-gray-500 dark:text-gray-400">Dalam Penanganan</p>
-            <p class="text-2xl font-bold text-yellow-600">{{ $inProgressCases }}</p>
+            <p class="text-2xl font-bold text-secondary-600">{{ $inProgressCases }}</p>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <p class="text-sm text-gray-500 dark:text-gray-400">Terselesaikan</p>
@@ -33,7 +33,7 @@
             </div>
             <div>
                 <select name="school_id" class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
-                    <option value="">Semua Sekolah</option>
+                    <option value="">Semua Perguruan Tinggi</option>
                     @foreach($schools as $school)
                         <option value="{{ $school->id }}" {{ request('school_id') == $school->id ? 'selected' : '' }}>{{ $school->name }}</option>
                     @endforeach
@@ -68,8 +68,8 @@
                 <thead class="bg-gray-50 dark:bg-gray-700 border-b border-gray-100 dark:border-gray-600">
                     <tr>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Kasus</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Sekolah</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Siswa</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Perguruan Tinggi</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Mahasiswa</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Prioritas</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Status</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Tanggal</th>

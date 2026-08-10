@@ -75,10 +75,10 @@
                                         <div>
                                             <span class="h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white
                                                 @if($log->action === 'created') bg-green-500
-                                                @elseif($log->action === 'viewed') bg-blue-500
-                                                @elseif($log->action === 'status_changed') bg-yellow-500
+                                                @elseif($log->action === 'viewed') bg-primary-500
+                                                @elseif($log->action === 'status_changed') bg-secondary-500
                                                 @elseif($log->action === 'commented') bg-purple-500
-                                                @elseif($log->action === 'assigned') bg-indigo-500
+                                                @elseif($log->action === 'assigned') bg-primary-500
                                                 @elseif($log->action === 'exported') bg-pink-500
                                                 @else bg-gray-500
                                                 @endif">
@@ -115,10 +115,10 @@
                                             <div class="mt-1">
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                                                     @if($log->action === 'created') bg-green-100 text-green-800
-                                                    @elseif($log->action === 'viewed') bg-blue-100 text-blue-800
-                                                    @elseif($log->action === 'status_changed') bg-yellow-100 text-yellow-800
+                                                    @elseif($log->action === 'viewed') bg-primary-100 text-primary-800
+                                                    @elseif($log->action === 'status_changed') bg-secondary-100 text-secondary-800
                                                     @elseif($log->action === 'commented') bg-purple-100 text-purple-800
-                                                    @elseif($log->action === 'assigned') bg-indigo-100 text-indigo-800
+                                                    @elseif($log->action === 'assigned') bg-primary-100 text-primary-800
                                                     @else bg-gray-100 text-gray-800
                                                     @endif">
                                                     {{ strtoupper(str_replace('_', ' ', $log->action)) }}

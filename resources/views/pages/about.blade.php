@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tentang e-Report - Sistem Informasi Laporan Digital untuk Sekolah Modern">
-    <title>Tentang e-Report - Sistem Laporan Siswa Digital</title>
+    <meta name="description" content="Tentang ADUSA - Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern">
+    <title>Tentang ADUSA - Sistem Laporan Mahasiswa Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
-            background: linear-gradient(135deg, #3CB371 0%, #00B4D8 100%);
+            background: linear-gradient(135deg, #00509d 0%, #fdc500 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -31,7 +31,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/bgHHDbVR/Logo-1-1.png" alt="Logo" class="h-10 w-auto">
+                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -85,27 +85,27 @@
             <!-- Header -->
             <div class="text-center mb-16">
                 <div class="mb-8">
-                    <img src="https://i.ibb.co.com/chWmj9Bf/Logo-1.png" alt="e-Report Logo" class="h-32 mx-auto">
+                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA Logo" class="h-32 mx-auto">
                 </div>
                 <h1 class="text-5xl font-bold mb-6">
-                    Tentang <span class="gradient-text">e-Report</span>
+                    Tentang <span class="gradient-text">ADUSA</span>
                 </h1>
                 <p class="text-xl text-white/70 max-w-3xl mx-auto">
-                    Sistem Informasi Laporan Digital untuk Sekolah Modern
+                    Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern
                 </p>
             </div>
 
-            <!-- What is e-Report -->
+            <!-- What is ADUSA -->
             <div class="bg-white/5 border border-white/10 rounded-3xl p-10 mb-8">
-                <h2 class="text-3xl font-bold mb-6 text-white">Apa itu e-Report?</h2>
+                <h2 class="text-3xl font-bold mb-6 text-white">Apa itu ADUSA?</h2>
                 <p class="text-white/80 leading-relaxed text-lg mb-4">
-                    <strong class="text-white">e-Report</strong> (Sistem Informasi Laporan Digital) adalah platform berbasis web yang dikembangkan 
-                    untuk mengatasi isu di sekolah. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses 
-                    pelaporan di lingkungan sekolah, menggantikan metode konvensional dengan solusi digital yang cepat, 
+                    <strong class="text-white">ADUSA</strong> (Sistem Informasi Laporan Digital) adalah platform berbasis web yang dikembangkan 
+                    untuk mengatasi isu di perguruan tinggi. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses 
+                    pelaporan di lingkungan perguruan tinggi, menggantikan metode konvensional dengan solusi digital yang cepat, 
                     transparan, dan akurat.
                 </p>
                 <p class="text-white/80 leading-relaxed text-lg">
-                    Dengan e-Report, siswa, guru, maupun staf dapat mengirimkan laporan (akademik, sarana prasarana, 
+                    Dengan ADUSA, mahasiswa, dosen, maupun staf dapat mengirimkan laporan (akademik, sarana prasarana, 
                     atau kedisiplinan) secara real-time dan memantau status tindak lanjutnya.
                 </p>
             </div>
@@ -135,7 +135,7 @@
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-cyan-600 rounded-xl flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                             </svg>
@@ -189,7 +189,7 @@
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-1">Backend</h3>
-                            <p class="text-white/70">Laravel (PHP Framework)</p>
+                            <p class="text-white/70">Laravel 12 (PHP Framework)</p>
                         </div>
                     </div>
                     <div class="flex items-start">
@@ -202,7 +202,7 @@
                         </div>
                     </div>
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                        <div class="w-10 h-10 bg-primary-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
                             <span class="text-2xl">💾</span>
                         </div>
                         <div>
@@ -222,47 +222,30 @@
                 </div>
             </div>
 
-            <!-- Partnership -->
-            <div class="bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/30 rounded-3xl p-10 mb-8">
-                <h2 class="text-3xl font-bold mb-6 text-white">Kerjasama</h2>
-                <div class="flex flex-col md:flex-row items-center gap-8">
-                    <div class="flex gap-6">
-                        <img src="https://i.ibb.co.com/VcT1YMcT/Logo-Utama.png" alt="SMAN 1 TURI Logo" class="h-24 object-contain">
-                        <img src="https://i.ibb.co.com/JRjQhmqm/ADW-300x149.png" alt="Smart School Logo" class="h-24 object-contain">
-                    </div>
-                    <div class="flex-1">
-                        <p class="text-white/80 leading-relaxed text-lg">
-                            Proyek ini dikembangkan dengan kerjasama bersama <strong class="text-white">SMAN 1 TURI</strong>. 
-                            Jika Anda menemukan bug atau memiliki saran pengembangan fitur, silakan buat issue baru 
-                            atau hubungi tim pengembang.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
             <!-- Company Info -->
             <div class="bg-white/5 border border-white/10 rounded-3xl p-10 mb-8">
                 <h2 class="text-3xl font-bold mb-6 text-white">Tentang Perusahaan</h2>
                 <p class="text-white/80 leading-relaxed text-lg mb-4">
-                    e-Report adalah perangkat lunak open-source yang dikembangkan oleh 
+                    ADUSA adalah perangkat lunak open-source yang dikembangkan oleh 
                     <strong class="text-white">PT. Kreasi Digital Creative Minds Indonesia</strong>.
                 </p>
                 <p class="text-white/80 leading-relaxed text-lg mb-6">
                     Kami berkomitmen untuk menyediakan solusi teknologi pendidikan yang inovatif, 
-                    membantu sekolah-sekolah di Indonesia dalam transformasi digital mereka.
+                    membantu perguruan tinggi-perguruan tinggi di Indonesia dalam transformasi digital mereka.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="mailto:support@ereport.systems" class="inline-flex items-center px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
+                    <a href="mailto:support@adusa.systems" class="inline-flex items-center px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        support@ereport.systems
+                        support@adusa.systems
                     </a>
-                    <a href="https://wa.me/628990772526" target="_blank" class="inline-flex items-center px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 rounded-xl transition-colors">
+                    <a href="https://wa.me/6285624036962" target="_blank" class="inline-flex items-center px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 rounded-xl transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/>
                         </svg>
-                        +62 899 077 2526
+                        +62 856 240 369 62
                     </a>
                 </div>
             </div>
@@ -272,7 +255,7 @@
                 <h2 class="text-3xl font-bold mb-4 text-white">⚠️ Keamanan</h2>
                 <p class="text-white/80 leading-relaxed text-lg">
                     Jika Anda menemukan celah keamanan pada sistem ini, harap segera laporkan kepada 
-                    tim IT sekolah atau pengembang melalui email. <strong class="text-white">Jangan mempublikasikannya secara umum.</strong>
+                    tim IT perguruan tinggi atau pengembang melalui email. <strong class="text-white">Jangan mempublikasikannya secara umum.</strong>
                 </p>
             </div>
 
@@ -280,10 +263,10 @@
             <div class="text-center mt-16">
                 <h2 class="text-3xl font-bold mb-4 text-white">Siap Memulai?</h2>
                 <p class="text-xl text-white/70 mb-8">
-                    Bergabunglah dengan 500+ sekolah yang telah mempercayai e-Report
+                    Bergabunglah dengan 500+ perguruan tinggi yang telah mempercayai ADUSA
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="/register" class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold text-lg rounded-2xl hover:shadow-lg transition-all">
+                    <a href="/register" class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-yellow-400 to-blue-500 text-white font-semibold text-lg rounded-2xl hover:shadow-lg transition-all">
                         Daftar Gratis 7 Hari
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -301,7 +284,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} e-Report. All rights reserved.</p>
+                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

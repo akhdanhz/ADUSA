@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -313,7 +313,7 @@
             <tr>
                 <td>
                     <p>Mengetahui,</p>
-                    <p>Kepala Sekolah</p>
+                    <p>Kepala Perguruan Tinggi</p>
                     <div class="signature-line"></div>
                     <p>(_______________________)</p>
                 </td>
@@ -324,7 +324,7 @@
                     <p>(_______________________)</p>
                 </td>
                 <td>
-                    <p>Admin Sekolah</p>
+                    <p>Admin Perguruan Tinggi</p>
                     <p>&nbsp;</p>
                     <div class="signature-line"></div>
                     <p>(_______________________)</p>

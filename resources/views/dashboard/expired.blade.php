@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Langganan Berakhir')
 
@@ -25,7 +25,7 @@
             <!-- Message - Different for admin vs non-admin -->
             @if($isAdmin ?? false)
             <p class="text-gray-600 dark:text-gray-400 mb-6">
-                Paket langganan sekolah Anda telah berakhir. Silakan beli paket baru untuk melanjutkan menggunakan semua fitur e-Report.
+                Paket langganan perguruan tinggi Anda telah berakhir. Silakan beli paket baru untuk melanjutkan menggunakan semua fitur e-Report.
             </p>
 
             <!-- Info Box for Admin -->
@@ -61,7 +61,7 @@
 
             @else
             <p class="text-gray-600 dark:text-gray-400 mb-6">
-                Layanan e-Report untuk sekolah Anda telah berakhir. Silakan hubungi admin sekolah Anda untuk membeli paket agar dapat melanjutkan menggunakan layanan ini.
+                Layanan e-Report untuk perguruan tinggi Anda telah berakhir. Silakan hubungi admin perguruan tinggi Anda untuk membeli paket agar dapat melanjutkan menggunakan layanan ini.
             </p>
 
             <!-- Info Box for Non-Admin -->
@@ -73,7 +73,7 @@
                     <div class="text-left">
                         <p class="text-amber-800 dark:text-amber-300 text-sm font-medium">Informasi</p>
                         <p class="text-amber-700 dark:text-amber-400 text-sm mt-1">
-                            Hanya admin sekolah yang dapat membeli atau memperpanjang paket langganan. Jika Anda membutuhkan akses segera, hubungi admin sekolah Anda.
+                            Hanya admin perguruan tinggi yang dapat membeli atau memperpanjang paket langganan. Jika Anda membutuhkan akses segera, hubungi admin perguruan tinggi Anda.
                         </p>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
             <!-- School Info -->
             @if(auth()->user()->school)
             <div class="text-sm text-gray-500 dark:text-gray-400 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
-                <p>Sekolah: <span class="font-medium text-gray-700 dark:text-gray-300">{{ auth()->user()->school->name }}</span></p>
+                <p>Perguruan Tinggi: <span class="font-medium text-gray-700 dark:text-gray-300">{{ auth()->user()->school->name }}</span></p>
             </div>
             @endif
         </div>

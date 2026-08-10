@@ -1,4 +1,4 @@
-<x-layouts.app title="Import Pengguna">
+﻿<x-layouts.app title="Import Pengguna">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Import Pengguna</h1>
@@ -24,7 +24,7 @@
                     {{ session('import_success') }} pengguna berhasil diimport!
                 </p>
                 <p class="text-sm text-green-600 dark:text-green-400">
-                    Password default: <code class="bg-green-100 dark:bg-green-800 px-1 rounded">Nip{NIP/NISN}!</code>
+                    Password default: <code class="bg-green-100 dark:bg-green-800 px-1 rounded">Nip{NIK/NIM}!</code>
                 </p>
             </div>
         </div>
@@ -45,27 +45,27 @@
 
     <!-- Import Errors -->
     @if(session('import_errors') && count(session('import_errors')) > 0)
-    <div class="mb-6 bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4">
+    <div class="mb-6 bg-secondary-50 dark:bg-secondary-900/30 border border-secondary-200 dark:border-secondary-800 rounded-xl p-4">
         <div class="flex items-start">
-            <svg class="w-6 h-6 text-yellow-500 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-secondary-500 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
             </svg>
             <div class="flex-1">
-                <p class="font-semibold text-yellow-800 dark:text-yellow-200">
+                <p class="font-semibold text-secondary-800 dark:text-secondary-200">
                     {{ count(session('import_errors')) }} baris gagal diimport:
                 </p>
                 <div class="mt-3 max-h-48 overflow-y-auto">
                     <table class="w-full text-sm">
-                        <thead class="text-left text-yellow-700 dark:text-yellow-300">
+                        <thead class="text-left text-secondary-700 dark:text-secondary-300">
                             <tr>
                                 <th class="pb-2 pr-4">Baris</th>
                                 <th class="pb-2 pr-4">Nama</th>
                                 <th class="pb-2">Error</th>
                             </tr>
                         </thead>
-                        <tbody class="text-yellow-600 dark:text-yellow-400">
+                        <tbody class="text-secondary-600 dark:text-secondary-400">
                             @foreach(session('import_errors') as $error)
-                            <tr class="border-t border-yellow-200 dark:border-yellow-700">
+                            <tr class="border-t border-secondary-200 dark:border-secondary-700">
                                 <td class="py-2 pr-4 align-top">{{ $error['row'] }}</td>
                                 <td class="py-2 pr-4 align-top">{{ $error['nama'] }}</td>
                                 <td class="py-2 align-top">
@@ -163,7 +163,7 @@
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nama</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Huruf dan spasi saja</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">siswa, guru, staf_kesiswaan, manajemen_sekolah</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, dosen, staf_kesiswaan, manajemen_sekolah</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nip_nisn</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">telepon</td><td class="px-3 py-2">-</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format +62...</td></tr>
                     </tbody>
@@ -171,18 +171,18 @@
             </div>
 
             <!-- Password Info -->
-            <div class="p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg border border-blue-200 dark:border-blue-700">
+            <div class="p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg border border-primary-200 dark:border-primary-700">
                 <div class="flex items-start">
-                    <svg class="w-5 h-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-primary-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                     <div>
-                        <p class="font-medium text-blue-800 dark:text-blue-200">Password Default</p>
-                        <p class="text-sm text-blue-600 dark:text-blue-400 mt-1">
-                            Password otomatis: <code class="bg-blue-100 dark:bg-blue-800 px-1.5 py-0.5 rounded font-mono">Nip{NIP/NISN}!</code>
+                        <p class="font-medium text-primary-800 dark:text-primary-200">Password Default</p>
+                        <p class="text-sm text-primary-600 dark:text-primary-400 mt-1">
+                            Password otomatis: <code class="bg-primary-100 dark:bg-primary-800 px-1.5 py-0.5 rounded font-mono">Nip{NIK/NIM}!</code>
                         </p>
-                        <p class="text-sm text-blue-600 dark:text-blue-400">
-                            Contoh: NIP/NISN <code class="font-mono">12345678</code> → Password <code class="font-mono">Nip12345678!</code>
+                        <p class="text-sm text-primary-600 dark:text-primary-400">
+                            Contoh: NIK/NIM <code class="font-mono">12345678</code> → Password <code class="font-mono">Nip12345678!</code>
                         </p>
                     </div>
                 </div>

@@ -1,9 +1,9 @@
-<x-layouts.app title="Analitik">
+﻿<x-layouts.app title="Analitik">
     <div class="mb-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Analitik & Statistik</h1>
-                <p class="text-gray-600 dark:text-gray-400 mt-1">Ringkasan data laporan sekolah Anda</p>
+                <p class="text-gray-600 dark:text-gray-400 mt-1">Ringkasan data laporan perguruan tinggi Anda</p>
             </div>
             <div class="flex items-center gap-2">
                 <a href="{{ route('pdf.analytics') }}" class="btn-primary inline-flex items-center">
@@ -56,8 +56,8 @@
                     </p>
                     @endif
                 </div>
-                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                 </div>
@@ -70,8 +70,8 @@
                     <p class="text-sm text-gray-500">Menunggu Proses</p>
                     <p class="text-2xl font-bold text-gray-900">{{ $stats['pending_reports'] }}</p>
                 </div>
-                <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
@@ -164,7 +164,7 @@
             <div class="space-y-3">
                 @php
                     $categories = ['perilaku' => 'Perilaku', 'akademik' => 'Akademik', 'kehadiran' => 'Kehadiran', 'bullying' => 'Bullying', 'konseling' => 'Konseling', 'lainnya' => 'Lainnya'];
-                    $categoryColors = ['perilaku' => 'bg-purple-500', 'akademik' => 'bg-blue-500', 'kehadiran' => 'bg-yellow-500', 'bullying' => 'bg-red-500', 'konseling' => 'bg-green-500', 'lainnya' => 'bg-gray-500'];
+                    $categoryColors = ['perilaku' => 'bg-purple-500', 'akademik' => 'bg-primary-500', 'kehadiran' => 'bg-secondary-500', 'bullying' => 'bg-red-500', 'konseling' => 'bg-green-500', 'lainnya' => 'bg-gray-500'];
                     $totalCategory = array_sum($reportsByCategory) ?: 1;
                 @endphp
                 @foreach($categories as $key => $label)
@@ -187,7 +187,7 @@
             <h3 class="font-semibold text-gray-900 mb-4">Laporan per Status</h3>
             <div class="grid grid-cols-2 gap-4">
                 @php
-                    $statuses = ['dikirim' => ['label' => 'Dikirim', 'color' => 'bg-gray-100 text-gray-700'], 'diproses' => ['label' => 'Diproses', 'color' => 'bg-yellow-100 text-yellow-700'], 'ditindaklanjuti' => ['label' => 'Ditindaklanjuti', 'color' => 'bg-blue-100 text-blue-700'], 'selesai' => ['label' => 'Selesai', 'color' => 'bg-green-100 text-green-700']];
+                    $statuses = ['dikirim' => ['label' => 'Dikirim', 'color' => 'bg-gray-100 text-gray-700'], 'diproses' => ['label' => 'Diproses', 'color' => 'bg-secondary-100 text-secondary-700'], 'ditindaklanjuti' => ['label' => 'Ditindaklanjuti', 'color' => 'bg-primary-100 text-primary-700'], 'selesai' => ['label' => 'Selesai', 'color' => 'bg-green-100 text-green-700']];
                 @endphp
                 @foreach($statuses as $key => $status)
                 <div class="p-4 rounded-xl {{ $status['color'] }}">

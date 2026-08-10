@@ -523,5 +523,131 @@ class SubscriptionController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * [TEST ONLY] Toggle a fake 30-day subscription for local development.
+     * Activate if not active, deactivate if currently active.
+     * This method is ONLY available in local/testing environment.
+     */
+    public function testActivate(Request $request)
+    {
+        // Guard: only allow in local or testing environment
+        if (!app()->isLocal() && !app()->runningUnitTests()) {
+            abort(403, 'Fitur ini hanya tersedia di environment local.');
+        }
+
+        $school = auth()->user()->school;
+
+        // Check if there's already an active subscription
+        $activeSubscription = Subscription::where('school_id', $school->id)
+            ->where('status', 'active')
+            ->where('expires_at', '>', now())
+            ->first();
+
+        if ($activeSubscription) {
+            // --- DEACTIVATE: Cancel the active subscription ---
+            $activeSubscription->update([
+                'status'     => 'cancelled',
+                'expires_at' => now(),
+            ]);
+
+            $school->update(['subscription_status' => 'expired']);
+
+            return redirect()->route('subscriptions.index')
+                ->with('success', '[TEST] Langganan berhasil dinonaktifkan.');
+        } else {
+            // --- ACTIVATE: Create a fake 30-day subscription ---
+            $package = SubscriptionPackage::where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('price', 'desc')
+                ->first();
+
+            if (!$package) {
+                return redirect()->route('subscriptions.index')
+                    ->with('error', '[TEST] Tidak ada paket aktif di database. Silakan buat paket terlebih dahulu.');
+            }
+
+            Subscription::create([
+                'school_id'         => $school->id,
+                'package_id'        => $package->id,
+                'status'            => 'active',
+                'starts_at'         => now(),
+                'expires_at'        => now()->addDays(30),
+                'amount_paid'       => 0,
+                'payment_method'    => 'test_mode',
+                'payment_reference' => 'TEST-' . strtoupper(uniqid()),
+            ]);
+
+            $school->update(['subscription_status' => 'active']);
+
+            return redirect()->route('subscriptions.index')
+                ->with('success', '[TEST] Langganan 30 hari berhasil diaktifkan menggunakan paket "' . $package->name . '".');
+        }
+    }
+
+    /**
+     * [TEST ONLY] Inject/simulate a successful payment for a specific package.
+     * Bypasses Midtrans entirely and directly activates the subscription.
+     * This method is ONLY available in local/testing environment.
+     */
+    public function injectPayment(Request $request, SubscriptionPackage $package)
+    {
+        // Guard: only allow in local or testing environment
+        if (!app()->isLocal() && !app()->runningUnitTests()) {
+            abort(403, 'Fitur ini hanya tersedia di environment local.');
+        }
+
+        if (!$package->is_active) {
+            return redirect()->route('subscriptions.packages')
+                ->with('error', '[TEST] Paket tidak aktif.');
+        }
+
+        $school = auth()->user()->school;
+
+        DB::beginTransaction();
+        try {
+            // Cancel any existing active subscription first
+            Subscription::where('school_id', $school->id)
+                ->where('status', 'active')
+                ->where('expires_at', '>', now())
+                ->update(['status' => 'cancelled', 'expires_at' => now()]);
+
+            // Create the new subscription
+            $subscription = Subscription::create([
+                'school_id'         => $school->id,
+                'package_id'        => $package->id,
+                'status'            => 'active',
+                'starts_at'         => now(),
+                'expires_at'        => now()->addDays($package->duration_days ?: 30),
+                'amount_paid'       => $package->price,
+                'payment_method'    => 'inject_test',
+                'payment_reference' => 'INJECT-' . strtoupper(uniqid()),
+            ]);
+
+            // Update school subscription status
+            $school->update(['subscription_status' => 'active']);
+
+            // Log the action
+            AuditLog::create([
+                'user_id'     => auth()->id(),
+                'action'      => 'subscription_activated',
+                'model_type'  => Subscription::class,
+                'model_id'    => $subscription->id,
+                'description' => '[TEST] Inject pembayaran paket "' . $package->name . '" hingga ' . $subscription->expires_at->format('d M Y'),
+                'ip_address'  => $request->ip(),
+                'user_agent'  => $request->userAgent(),
+            ]);
+
+            DB::commit();
+
+            return redirect()->route('subscriptions.index')
+                ->with('success', '[TEST] Pembayaran berhasil disuntikkan! Paket "' . $package->name . '" aktif hingga ' . $subscription->expires_at->format('d M Y') . '.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->with('error', '[TEST] Gagal inject pembayaran: ' . $e->getMessage());
+        }
+    }
 }
 

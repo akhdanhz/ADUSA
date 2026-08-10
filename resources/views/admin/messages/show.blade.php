@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Detail Pesan')
 
@@ -80,7 +80,7 @@
                         Sumber: {{ $message->source === 'landing_page' ? 'Landing Page' : 'Dalam Aplikasi' }}
                     </span>
                     @if($message->user)
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400">
                             Pengguna Terdaftar
                         </span>
                     @endif
@@ -153,9 +153,9 @@
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Kirim Via</label>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <!-- Email Option - Always available -->
-                                <label class="relative flex flex-col items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:border-blue-400 dark:hover:border-blue-500 transition-colors has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-900/20">
+                                <label class="relative flex flex-col items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:border-primary-400 dark:hover:border-primary-500 transition-colors has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/20">
                                     <input type="radio" name="send_via" value="email" class="sr-only" checked>
-                                    <svg class="w-6 h-6 text-blue-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-6 h-6 text-primary-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                     </svg>
                                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Email</span>
@@ -217,7 +217,7 @@
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aksi Cepat</h3>
                 <div class="space-y-3">
                     <a href="mailto:{{ $message->email }}?subject=Re: {{ urlencode($message->subject ?: 'Pesan Anda ke e-Report') }}" 
-                       class="flex items-center w-full px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
+                       class="flex items-center w-full px-4 py-3 bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-400 rounded-xl hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
@@ -269,7 +269,7 @@
                         </div>
                         @if($message->school)
                             <div class="flex justify-between">
-                                <span class="text-gray-500 dark:text-gray-400">Sekolah</span>
+                                <span class="text-gray-500 dark:text-gray-400">Perguruan Tinggi</span>
                                 <a href="{{ route('admin.school.detail', $message->school) }}" class="text-primary-600 hover:text-primary-700 dark:text-primary-400">
                                     {{ $message->school->name }}
                                 </a>

@@ -1,7 +1,7 @@
-<x-layouts.guest title="Daftar Sekolah">
+<x-layouts.guest title="Daftar Perguruan Tinggi">
     <!-- Header -->
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Daftar Sekolah</h1>
+        <h1 class="text-2xl font-bold text-gray-900">Daftar Perguruan Tinggi</h1>
         <p class="text-gray-500 mt-1 text-sm">Mulai dengan 7 hari percobaan gratis!</p>
     </div>
 
@@ -43,23 +43,23 @@
 
         <!-- School Info Section -->
         <div class="pb-4 border-b border-gray-100">
-            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Informasi Sekolah</h2>
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Informasi Perguruan Tinggi</h2>
 
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Sekolah *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Perguruan Tinggi *</label>
                     <input type="text" name="school_name" value="{{ old('school_name') }}" required maxlength="100"
                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('school_name') border-danger-500 @enderror"
-                        placeholder="SMA Negeri 1 Contoh">
+                        placeholder="Universitas Negeri Sebelas Maret">
                     @error('school_name')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Sekolah *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Perguruan Tinggi *</label>
                         <input type="email" name="school_email" value="{{ old('school_email') }}" required
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('school_email') border-danger-500 @enderror"
-                            placeholder="info@sekolah.sch.id">
+                            placeholder="info@univ.ac.id">
                         @error('school_email')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
                     <div>
@@ -110,7 +110,7 @@
 
         <!-- Admin Info Section -->
         <div class="pt-2">
-            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Akun Admin Sekolah</h2>
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Akun Admin Perguruan Tinggi</h2>
 
             <div class="space-y-4">
                 <div>
@@ -199,7 +199,7 @@
 
         <!-- Submit -->
         <button type="submit"
-            class="w-full bg-gradient-to-r from-[#3CB371] to-[#00B4D8] hover:from-[#2E8B57] hover:to-[#0096C7] text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm mt-6">
+            class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 text-sm mt-6">
             Daftar Sekarang
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -207,7 +207,7 @@
         </button>
 
         <p class="text-center text-xs text-gray-500 mt-4">
-            Dengan mendaftar, Anda menyetujui <a href="#" class="text-[#00B4D8] hover:underline">Syarat & Ketentuan</a>
+            Dengan mendaftar, Anda menyetujui <a href="#" class="text-secondary-500 hover:underline">Syarat & Ketentuan</a>
             kami.
         </p>
     </form>
@@ -215,7 +215,7 @@
     <div class="mt-6 text-center">
         <p class="text-sm text-gray-600">
             Sudah punya akun?
-            <a href="{{ route('login') }}" class="text-[#00B4D8] hover:text-[#155E75] font-semibold">Login</a>
+            <a href="{{ route('login') }}" class="text-secondary-500 hover:text-secondary-700 font-semibold">Login</a>
         </p>
     </div>
 
