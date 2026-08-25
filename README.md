@@ -1,6 +1,6 @@
 <p align="center">
     <a href="#" target="_blank">
-        <img src="https://i.ibb.co.com/chWmj9Bf/Logo-1.png" width="150" alt="e-Report Logo">
+        <img src="https://i.ibb.co.com/chWmj9Bf/Logo-1.png" width="150" alt="ADUSA Logo">
     </a>
 </p>
 
@@ -10,20 +10,20 @@
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="License">
 </p>
 
-## Tentang e-Report
+## Tentang ADUSA
 
-**e-Report** (Sistem Informasi Laporan Digital) adalah platform berbasis web yang dikembangkan untuk mengatasi isu di sekolah. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses pelaporan di lingkungan sekolah, menggantikan metode konvensional dengan solusi digital yang cepat, transparan, dan akurat.
+**ADUSA** (Aplikasi Pengaduan dan Aspirasi Mahasiswa) adalah platform berbasis web yang dikembangkan untuk memfasilitasi mahasiswa dalam menyampaikan keluhan, saran, maupun aspirasi di lingkungan kampus. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses penyampaian aspirasi dan pelaporan, menggantikan metode konvensional dengan solusi digital yang transparan, terpadu, dan responsif.
 
-Dengan e-Report, siswa, guru, maupun staf dapat mengirimkan laporan (akademik, sarana prasarana, atau kedisiplinan) secara real-time dan memantau status tindak lanjutnya.
+Dengan ADUSA, mahasiswa dapat mengirimkan pengaduan atau aspirasi (terkait akademik, fasilitas kampus, maupun layanan administrasi) secara *real-time* dan memantau status tindak lanjutnya oleh pihak fakultas maupun rektorat.
 
 ## Fitur Utama
 
-- **📝 Pelaporan Mudah & Cepat:** Antarmuka yang ramah pengguna (user-friendly) untuk membuat laporan baru.
-- **🔒 Keamanan & Privasi:** Data pelapor dan isi laporan dijaga kerahasiaannya.
-- **📱 Responsif:** Akses mudah melalui Desktop, Tablet, maupun Smartphone.
-- **📊 Dashboard Admin:** Panel kontrol terpusat untuk memverifikasi dan menindaklanjuti laporan masuk.
-- **🔔 Notifikasi Status:** Pelacakan status laporan (Terkirim, Diproses, Selesai).
-- **📂 Manajemen Arsip:** Penyimpanan riwayat laporan digital yang terorganisir.
+- **📝 Pengaduan & Aspirasi Mudah:** Antarmuka yang ramah pengguna (user-friendly) untuk mempermudah mahasiswa membuat tiket laporan atau aspirasi baru.
+- **🔒 Keamanan & Privasi:** Data mahasiswa dan isi laporan dijaga kerahasiaannya (mendukung fitur laporan anonim jika diperlukan).
+- **📱 Responsif:** Akses mudah kapan saja melalui Desktop, Tablet, maupun Smartphone.
+- **📊 Dashboard Admin:** Panel kontrol terpusat bagi pihak kampus untuk memverifikasi, mendisposisi, dan menindaklanjuti laporan yang masuk.
+- **🔔 Notifikasi Status:** Pelacakan status pengaduan/aspirasi (Terkirim, Diproses, Selesai/Ditanggapi).
+- **📂 Manajemen Arsip:** Penyimpanan riwayat pengaduan dan aspirasi digital yang terorganisir untuk evaluasi kampus.
 
 ## Teknologi yang Digunakan
 
@@ -40,8 +40,8 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
 
 1.  **Clone Repositori**
     ```bash
-    git clone [https://github.com/username-anda/e-report.git](https://github.com/username-anda/e-report.git)
-    cd e-report
+    git clone [https://github.com/username-anda/adusa.git](https://github.com/username-anda/adusa.git)
+    cd adusa
     ```
 
 2.  **Install Dependencies**
@@ -55,7 +55,7 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
     ```bash
     cp .env.example .env
     ```
-    Buka file `.env` dan sesuaikan konfigurasi database (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+    Buka file `.env` dan sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
 
 4.  **Generate Key**
     ```bash
@@ -75,19 +75,6 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
     ```
     Buka browser dan akses `http://localhost:8000`.
 
-## Kontribusi
-<p align="center">
-    <a href="#" target="_blank">
-        <img src="https://i.ibb.co.com/VcT1YMcT/Logo-Utama.png" width="150" alt="turi logo">
-         <img src="https://i.ibb.co.com/JRjQhmqm/ADW-300x149.png" width="150" alt="Smart school">
-    </a>
-</p>
-Proyek ini dikembangkan dengan kerjasama bersama SMAN 1 TURI. Jika Anda menemukan bug atau memiliki saran pengembangan fitur, silakan buat issue baru atau hubungi tim pengembang.
-
 ## Keamanan
 
-Jika Anda menemukan celah keamanan pada sistem ini, harap segera laporkan kepada tim IT sekolah atau pengembang melalui email, jangan mempublikasikannya secara umum.
-
-## Lisensi
-
-e-Report adalah perangkat lunak open-source dikembangkan oleh PT. KREASI DIGITAL CREATIVE MINDS INDONESIA
+Jika Anda menemukan celah keamanan pada sistem ini, harap segera laporkan kepada tim IT kampus atau pengembang melalui email. Mohon untuk tidak mempublikasikannya secara umum guna menjaga keamanan data mahasiswa dan universitas.
