@@ -1,6 +1,6 @@
 <p align="center">
     <a href="#" target="_blank">
-        <img src="https://i.ibb.co.com/chWmj9Bf/Logo-1.png" width="150" alt="ADUSA Logo">
+        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" width="150" alt="ADUSA Logo">
     </a>
 </p>
 
