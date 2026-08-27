@@ -14,7 +14,7 @@ class SentimentAnalysisService
     public function __construct()
     {
         $this->apiKey = (string) config('services.gemini.api_key', '');
-        $this->model = (string) config('services.gemini.model', 'gemini-2.0-flash');
+        $this->model = (string) config('services.gemini.model', 'gemini-3.6-flash');
         // Use v1 API (v1beta deprecated for some models)
         $this->endpoint = "https://generativelanguage.googleapis.com/v1/models/{$this->model}:generateContent";
     }

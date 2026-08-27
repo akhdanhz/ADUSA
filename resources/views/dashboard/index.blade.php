@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Dashboard">
+<x-layouts.app title="Dashboard">
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Dashboard</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">Selamat datang, {{ auth()->user()->name }}!</p>
@@ -14,7 +14,7 @@
             ->get();
     @endphp
 
-    @if($criticalReports->count() > 0 && auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan', 'super_admin']))
+    @if($criticalReports->count() > 0 && auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']))
     <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-lg animate-pulse">
         <div class="flex">
             <div class="flex-shrink-0">

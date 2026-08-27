@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Invoice Detail">
+<x-layouts.app title="Invoice Detail">
     <div class="max-w-4xl mx-auto">
         <!-- Back Button -->
         <div class="mb-6">
@@ -150,10 +150,10 @@
                         </p>
                     @endif
                     <div class="text-center mt-4 mb-2">
-                        <img src="https://i.ibb.co.com/HpBRhxmR/Logo.png" alt="E-Report Logo" class="inline-block" style="height: 24px;">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="E-Report Logo" class="inline-block" style="height: 24px;">
                     </div>
                     <p class="text-xs text-gray-400 text-center">
-                        © PT. KREASI DIGITAL CREATIVE MINDS INDONESIA all rights reserved
+                        � PT. KREASI DIGITAL CREATIVE MINDS INDONESIA all rights reserved
                     </p>
                 </div>
             </div>

@@ -59,7 +59,7 @@
             <div class="absolute inset-0 flex flex-col justify-center items-center px-8 py-12 text-white">
                 <!-- Logo -->
                 <div class="absolute top-6 left-6 flex items-center">
-                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-8">
+                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-8">
                 </div>
 
                 <!-- Main Text -->
@@ -94,7 +94,7 @@
                 <div class="w-full max-w-sm">
                     <!-- Mobile Logo -->
                     <div class="md:hidden flex items-center justify-center mb-6">
-                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-8">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-8">
                     </div>
 
                     {{ $slot ?? '' }}

@@ -63,7 +63,7 @@
             <!-- Logo -->
             <div class="h-16 flex items-center px-6 border-b border-gray-800 flex-shrink-0">
                 <a href="/" class="flex items-center">
-                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-9">
+                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-9">
                 </a>
             </div>
 

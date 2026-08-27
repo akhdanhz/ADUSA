@@ -31,7 +31,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -85,7 +85,7 @@
             <!-- Header -->
             <div class="text-center mb-16">
                 <div class="mb-8">
-                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA Logo" class="h-32 mx-auto">
+                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA Logo" class="h-32 mx-auto">
                 </div>
                 <h1 class="text-5xl font-bold mb-6">
                     Tentang <span class="gradient-text">ADUSA</span>

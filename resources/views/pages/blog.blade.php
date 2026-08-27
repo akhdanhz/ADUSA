@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex items-center gap-2">
-                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="Logo" class="h-10 w-auto">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="Logo" class="h-10 w-auto">
                     </a>
                 </div>
 
@@ -129,7 +129,7 @@
                         <p class="text-white/60 mb-4 line-clamp-2">
                             Mengapa fitur pelaporan anonim sangat penting untuk meningkatkan partisipasi mahasiswa dalam menjaga lingkungan perguruan tinggi.
                         </p>
-                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
+                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel ?</a>
                     </div>
                 </article>
 
@@ -146,7 +146,7 @@
                         <p class="text-white/60 mb-4 line-clamp-2">
                             Bagaimana dashboard analitik ADUSA membantu manajemen perguruan tinggi mengambil keputusan yang lebih tepat sasaran.
                         </p>
-                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
+                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel ?</a>
                     </div>
                 </article>
 
@@ -163,7 +163,7 @@
                         <p class="text-white/60 mb-4 line-clamp-2">
                             Penerapan sistem poin dan lencana (badges) untuk mengapresiasi mahasiswa yang berkontribusi positif.
                         </p>
-                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel →</a>
+                        <a href="#" class="text-sm text-white/80 group-hover:text-emerald-400 transition-colors">Baca Artikel ?</a>
                     </div>
                 </article>
             </div>
@@ -208,7 +208,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">� {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

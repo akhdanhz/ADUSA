@@ -183,7 +183,7 @@
             <div class="flex justify-between items-center h-20 relative">
                 <!-- Logo -->
                 <div class="flex items-center pl-4">
-                    <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-11">
+                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-11">
                 </div>
 
                 <!-- Desktop Menu -->
@@ -985,7 +985,7 @@
                             </div>
                             <div>
                                 <p class="text-white font-semibold">WhatsApp</p>
-                                <p class="text-white/70">+62 85624036962</p>
+                                <p class="text-white/70">+6285624036962</p>
                             </div>
                             <svg class="w-5 h-5 text-gray-500 ml-auto group-hover:text-white group-hover:translate-x-1 transition-all"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -994,7 +994,7 @@
                             </svg>
                         </a>
 
-                        <a href="mailto:support@ereport.systems"
+                        <a href="mailto:support@adusa.systems"
                             class="flex items-center p-5 glass-card rounded-2xl hover:bg-white/5 transition-colors group">
                             <div
                                 class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mr-5">
@@ -1086,7 +1086,7 @@
                 <!-- Brand -->
                 <div class="col-span-2 md:col-span-1">
                     <div class="flex items-center mb-6">
-                        <img src="https://i.ibb.co.com/0ygjwLBW/logo-adusa.png" alt="ADUSA logo" class="h-10">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-10">
                     </div>
                     <p class="text-white/70">ADUSA adalah sistem manajemen "Pengaduan dan Sampaikan Aspirasi" laporan mahasiswa digital untuk perguruan tinggi.</p>
                 </div>

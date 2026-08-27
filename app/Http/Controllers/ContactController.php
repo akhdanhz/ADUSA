@@ -14,9 +14,9 @@ use Illuminate\Support\Str;
 class ContactController extends Controller
 {
     // Contact information constants
-    const SUPPORT_EMAIL = 'support@ereport.systems';
-    const SUPPORT_WHATSAPP = '+628990772526';
-    const SUPPORT_WHATSAPP_FORMATTED = '628990772526';
+    const SUPPORT_EMAIL = 'support@adusa.systems';
+    const SUPPORT_WHATSAPP = '+6285624036962';
+    const SUPPORT_WHATSAPP_FORMATTED = '6285624036962';
 
     /**
      * Handle landing page contact form submission.
@@ -377,8 +377,8 @@ class ContactController extends Controller
                 // Send email reply
                 Mail::raw($validated['reply_message'], function ($mail) use ($message) {
                     $mail->to($message->email)
-                        ->from(self::SUPPORT_EMAIL, 'e-Report Support')
-                        ->subject('Re: ' . ($message->subject ?: 'Pesan Anda ke e-Report'));
+                        ->from(self::SUPPORT_EMAIL, 'ADUSA Support')
+                        ->subject('Re: ' . ($message->subject ?: 'Pesan Anda ke ADUSA'));
                 });
             } elseif ($validated['send_via'] === 'whatsapp') {
                 // For WhatsApp, we'll generate a link that admin can click
