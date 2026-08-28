@@ -34,9 +34,9 @@
                     <div>
                         <h3 class="text-sm font-semibold text-gray-500 uppercase mb-3">Diterbitkan Atas Nama</h3>
                         <div class="text-gray-900">
-                            <p class="font-bold text-lg mb-1">E-Report System</p>
+                            <p class="font-bold text-lg mb-1">ADUSA System</p>
                             <p class="text-gray-600 text-sm">Platform Manajemen Laporan Perguruan Tinggi</p>
-                            <p class="text-gray-600 text-sm mt-2">support@e-report.com</p>
+                            <p class="text-gray-600 text-sm mt-2">support@adusa.systems</p>
                         </div>
                     </div>
 
@@ -142,7 +142,7 @@
                 <div class="mt-8 pt-6 border-t border-gray-200">
                     <p class="text-sm text-gray-500 text-center">
                         Invoice ini sah dan diproses secara otomatis.<br>
-                        Silakan hubungi <span class="text-primary-600 font-medium">support@e-report.com</span> apabila kamu membutuhkan bantuan.
+                        Silakan hubungi <span class="text-primary-600 font-medium">support@adusa.systems</span> apabila kamu membutuhkan bantuan.
                     </p>
                     @if(in_array($transaction->transaction_status, ['success', 'settlement']))
                         <p class="text-xs text-gray-400 text-center mt-2">
@@ -150,10 +150,10 @@
                         </p>
                     @endif
                     <div class="text-center mt-4 mb-2">
-                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="E-Report Logo" class="inline-block" style="height: 24px;">
+                        <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA Logo" class="inline-block" style="height: 24px;">
                     </div>
                     <p class="text-xs text-gray-400 text-center">
-                        © PT. KREASI DIGITAL CREATIVE MINDS INDONESIA all rights reserved
+                         ADUSA all rights reserved
                     </p>
                 </div>
             </div>

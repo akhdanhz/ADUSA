@@ -39,6 +39,11 @@
         }
     </script>
     <style>
+        /* Hide Google Translate top banner */
+        body { top: 0 !important; }
+        .skiptranslate iframe { display: none !important; }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        
         /* Custom Scrollbar for Sidebar */
         .custom-scrollbar::-webkit-scrollbar {
             width: 5px;
@@ -52,6 +57,18 @@
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background-color: #4b5563; /* gray-600 */
+        }
+        
+        /* Notification Widget Desktop Fix */
+        @media (min-width: 640px) {
+            #notification-menu {
+                position: absolute !important;
+                top: 100% !important;
+                right: 0 !important;
+                left: auto !important;
+                width: 24rem !important; /* 384px */
+                margin-top: 0.5rem !important;
+            }
         }
     </style>
 </head>
@@ -333,7 +350,7 @@
                             </button>
                             
                             <!-- Notification Dropdown -->
-                            <div id="notification-menu" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden z-50">
+                            <div id="notification-menu" class="hidden fixed left-4 right-4 top-16 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden z-50">
                                 <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
                                     <h3 class="font-semibold text-gray-900">Notifikasi</h3>
                                     @if($unreadCount > 0)
@@ -670,7 +687,7 @@
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'id',
-                includedLanguages: 'en,ja,zh-CN,de,fr,ar,ru',
+                includedLanguages: 'en,ja,zh-CN,ms,de,fr,ar,ru',
                 layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
                 autoDisplay: false
             }, 'google_translate_element');

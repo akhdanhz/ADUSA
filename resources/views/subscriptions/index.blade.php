@@ -234,13 +234,15 @@
     </div>
 
     <!-- Payment History -->
-    @if($paymentHistory->count() > 0)
-        <div class="card">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Riwayat Pembayaran</h2>
+    <div class="card">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Riwayat Pembayaran</h2>
+            @if($paymentHistory->count() > 0)
                 <a href="{{ route('subscriptions.history') }}" class="text-primary-600 hover:text-primary-800 text-sm font-medium">Lihat Semua →</a>
-            </div>
-            
+            @endif
+        </div>
+        
+        @if($paymentHistory->count() > 0)
             <div class="overflow-x-auto">
                 <table class="w-full">
                     <thead>
@@ -284,8 +286,15 @@
                     </tbody>
                 </table>
             </div>
-        </div>
-    @endif
+        @else
+            <div class="text-center py-8">
+                <svg class="w-12 h-12 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <p class="text-gray-500 dark:text-gray-400">Belum ada riwayat pembayaran saat ini.</p>
+            </div>
+        @endif
+    </div>
 </div>
 
 <!-- Unsubscribe Confirmation Modal -->
@@ -304,10 +313,12 @@
             </div>
         </div>
 
-        <!-- CAPTCHA Section -->
+        <!-- CAPTCHA Section (Disabled) -->
+        {{-- 
         <div class="mb-4 flex justify-center">
             <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
         </div>
+        --}}
 
         <!-- Password Confirmation -->
         <div class="mb-4">
@@ -361,7 +372,7 @@
 </div>
 
 @push('scripts')
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{{-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> --}}
 <script>
     // Show/Hide Unsubscribe Modal
     let unsubscribeTimer = null;
@@ -438,11 +449,18 @@
         const btnLoading = document.getElementById('unsubscribe-btn-loading');
         const passwordInput = document.getElementById('unsubscribe-password');
 
-        // Get CAPTCHA token
-        const recaptchaToken = grecaptcha.getResponse();
-        if (!recaptchaToken) {
-            showToast('Silakan centang reCAPTCHA terlebih dahulu', 'error');
-            return;
+        // Get CAPTCHA token (aman jika grecaptcha belum ter-load/terblokir)
+        let recaptchaToken = '';
+        if (typeof grecaptcha !== 'undefined') {
+            try {
+                recaptchaToken = grecaptcha.getResponse();
+                if (!recaptchaToken) {
+                    showToast('Silakan centang reCAPTCHA terlebih dahulu', 'error');
+                    return;
+                }
+            } catch (e) {
+                console.warn('reCAPTCHA error:', e);
+            }
         }
 
         // Validate password
@@ -498,103 +516,4 @@
 </script>
 @endpush
 
-
-{{-- ============================================================ --}}
-{{-- [TEST ONLY] Developer Panel - Hanya tampil di APP_ENV=local  --}}
-{{-- ============================================================ --}}
-@if(app()->isLocal())
-<div id="dev-panel" class="fixed bottom-6 left-6 z-50" x-data="{ open: false }">
-
-    {{-- Toggle Fab Button --}}
-    <button @click="open = !open"
-        class="flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl font-bold text-sm transition-all duration-300 focus:outline-none"
-        :class="open
-            ? 'bg-gray-800 text-amber-400 border-2 border-amber-400'
-            : 'bg-amber-400 text-gray-900 hover:bg-amber-300 border-2 border-amber-500'"
-        title="Developer Testing Panel">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-        </svg>
-        <span x-show="!open">Dev</span>
-        <span x-show="open" style="display:none">✕ Tutup</span>
-    </button>
-
-    {{-- Panel Card --}}
-    <div x-show="open"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 translate-y-4 scale-95"
-         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-         x-transition:leave-end="opacity-0 translate-y-4 scale-95"
-         style="display:none"
-         class="absolute bottom-full mb-3 left-0 w-80 bg-gray-900 border-2 border-amber-400 rounded-2xl shadow-2xl overflow-hidden">
-
-        {{-- Header --}}
-        <div class="bg-amber-400 px-4 py-3 flex items-center gap-2">
-            <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
-            </svg>
-            <span class="font-bold text-gray-900 text-sm">🧪 Zona Developer</span>
-            <span class="ml-auto text-xs bg-gray-900 text-amber-400 px-2 py-0.5 rounded-full font-mono">LOCAL</span>
-        </div>
-
-        {{-- Body --}}
-        <div class="p-4 space-y-4">
-
-            {{-- Status indicator --}}
-            <div class="flex items-center gap-3 bg-gray-800 rounded-xl px-3 py-2.5">
-                <div class="w-2.5 h-2.5 rounded-full flex-shrink-0 {{ $currentSubscription ? 'bg-green-400 animate-pulse' : 'bg-red-400' }}"></div>
-                <div>
-                    <p class="text-xs text-gray-400 font-medium">Status Langganan</p>
-                    @if($currentSubscription)
-                        <p class="text-green-400 text-xs font-mono font-bold">
-                            AKTIF → {{ $currentSubscription->expires_at->format('d M Y') }}
-                        </p>
-                        <p class="text-gray-500 text-xs font-mono">
-                            via {{ $currentSubscription->payment_method }}
-                        </p>
-                    @else
-                        <p class="text-red-400 text-xs font-mono font-bold">TIDAK AKTIF</p>
-                    @endif
-                </div>
-            </div>
-
-            {{-- Toggle Button --}}
-            <form method="POST" action="{{ route('subscriptions.test-activate') }}">
-                @csrf
-                @if($currentSubscription)
-                    <button type="submit"
-                        onclick="return confirm('Nonaktifkan langganan test ini?')"
-                        class="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-400 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                        </svg>
-                        Nonaktifkan Langganan
-                    </button>
-                @else
-                    <button type="submit"
-                        class="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        Aktifkan 30 Hari (Test)
-                    </button>
-                @endif
-            </form>
-
-            {{-- Info --}}
-            <p class="text-gray-500 text-xs text-center leading-relaxed">
-                Panel ini hanya muncul di <code class="text-amber-400 font-mono bg-gray-800 px-1 rounded">APP_ENV=local</code>.<br>
-                Tidak akan tampil di production.
-            </p>
-        </div>
-    </div>
-</div>
-@endif
-
 @endsection
-

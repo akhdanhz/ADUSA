@@ -31,11 +31,11 @@
         <div class="content">
             @if($daysRemaining <= 0)
             <div class="alert-box danger">
-                <strong>Perhatian!</strong> Langganan e-Report Anda telah berakhir. Segera perpanjang untuk melanjutkan akses penuh.
+                <strong>Perhatian!</strong> Langganan ADUSA Anda telah berakhir. Segera perpanjang untuk melanjutkan akses penuh.
             </div>
             @else
             <div class="alert-box">
-                <strong>Pengingat!</strong> Langganan e-Report Anda akan segera berakhir. Perpanjang sekarang untuk menghindari gangguan layanan.
+                <strong>Pengingat!</strong> Langganan ADUSA Anda akan segera berakhir. Perpanjang sekarang untuk menghindari gangguan layanan.
             </div>
             @endif
             
@@ -68,7 +68,7 @@
             </p>
         </div>
         <div class="footer">
-            <p>Email ini dikirim secara otomatis oleh sistem e-Report.</p>
+            <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
             <p>Hubungi support jika Anda memerlukan bantuan.</p>
         </div>
     </div>

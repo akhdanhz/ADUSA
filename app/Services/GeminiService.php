@@ -99,7 +99,7 @@ class GeminiService
                     ]
                 ]
             ],
-            // Memaksa Gemini untuk mengembalikan struktur JSON (Fitur ini sangat stabil di model 1.5+)
+            // Memaksa Gemini untuk mengembalikan struktur JSON
             'generationConfig' => [
                 'responseMimeType' => 'application/json',
             ]

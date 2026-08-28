@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Pengaturan">
+<x-layouts.app title="Pengaturan">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Pengaturan</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">Kelola preferensi dan pengaturan akun Anda</p>
@@ -92,7 +92,7 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400">Gunakan tema gelap untuk mengurangi ketegangan mata</p>
                     </div>
                     <button onclick="toggleTheme()" class="px-4 py-2 text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors">
-                        <span id="theme-toggle-text">Toggle</span>
+                        <span id="theme-toggle-text">Beralih</span>
                     </button>
                 </div>
 
@@ -106,6 +106,7 @@
                         <option value="en">English</option>
                         <option value="ja">Japanese (日本語)</option>
                         <option value="zh-CN">Chinese (中文)</option>
+                        <option value="ms">Malay (Bahasa Melayu)</option>
                         <option value="de">German (Deutsch)</option>
                         <option value="fr">French (Français)</option>
                         <option value="ar">Arabic (العربية)</option>

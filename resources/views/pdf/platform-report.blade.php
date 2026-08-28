@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Laporan Platform E-Report</title>
+    <title>Laporan Platform ADUSA</title>
     <style>
         body {
             font-family: 'DejaVu Sans', sans-serif;
@@ -104,7 +104,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>📊 Laporan Platform E-Report</h1>
+        <h1>📊 Laporan Platform ADUSA</h1>
         <p>Tanggal: {{ date('d F Y') }}</p>
     </div>
 
@@ -185,7 +185,7 @@
     </div>
 
     <div class="footer">
-        <p>Laporan ini digenerate secara otomatis oleh sistem E-Report</p>
+        <p>Laporan ini digenerate secara otomatis oleh sistem ADUSA</p>
         <p>{{ date('d/m/Y H:i') }}</p>
     </div>
 </body>

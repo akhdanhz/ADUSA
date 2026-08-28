@@ -131,7 +131,7 @@
                                 <!-- Merchant Info & Demo URL -->
                                 <div class="bg-white rounded-xl p-4 shadow-sm mb-4">
                                     <div class="text-center md:text-left">
-                                        <p class="text-sm font-semibold text-gray-700 mb-1">{{ auth()->user()->school->name ?? 'E-Report' }}</p>
+                                        <p class="text-sm font-semibold text-gray-700 mb-1">{{ auth()->user()->school->name ?? 'ADUSA' }}</p>
                                         @if(isset($transaction->merchant_id))
                                         <p class="text-xs text-gray-500 mb-2">NMID: {{ $transaction->merchant_id }}</p>
                                         @endif

@@ -184,7 +184,7 @@ function openDB() {
 // Push notification handler
 self.addEventListener('push', (event) => {
     const data = event.data ? event.data.json() : {};
-    const title = data.title || 'e-Report Notification';
+    const title = data.title || 'ADUSA Notification';
     const options = {
         body: data.body || 'Anda memiliki notifikasi baru',
         icon: '/icons/icon-192x192.png',

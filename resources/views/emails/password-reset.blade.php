@@ -47,7 +47,7 @@
             <p class="link-text">{{ $resetUrl }}</p>
         </div>
         <div class="footer">
-            <p>Email ini dikirim secara otomatis oleh sistem e-Report.</p>
+            <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
             <p>Jika Anda tidak melakukan permintaan ini, abaikan email ini.</p>
         </div>
     </div>

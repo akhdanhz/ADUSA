@@ -153,7 +153,7 @@
 <body>
     <div class="header">
         <h1>{{ $school->name }}</h1>
-        <h2>Dashboard Analitik E-Report</h2>
+        <h2>Dashboard Analitik ADUSA</h2>
     </div>
 
     <div class="meeting-info">
@@ -307,7 +307,7 @@
     </div>
 
     <div class="footer">
-        <p>Dokumen ini digenerate secara otomatis oleh sistem E-Report untuk keperluan rapat.</p>
+        <p>Dokumen ini digenerate secara otomatis oleh sistem ADUSA untuk keperluan rapat.</p>
         
         <table class="signature-row">
             <tr>

@@ -56,8 +56,8 @@
             </p>
         </div>
         <div class="footer">
-            <p>Email ini dikirim secara otomatis oleh sistem e-Report.</p>
-            <p>{{ $report->school->name ?? 'e-Report' }}</p>
+            <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
+            <p>{{ $report->school->name ?? 'ADUSA' }}</p>
         </div>
     </div>
 </body>

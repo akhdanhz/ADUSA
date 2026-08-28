@@ -109,12 +109,37 @@ class AnalyticsController extends Controller
      */
     private function getReportsByCategory($schoolId)
     {
-        return Report::where('school_id', $schoolId)
-            ->select('category', DB::raw('count(*) as total'))
-            ->groupBy('category')
-            ->get()
-            ->pluck('total', 'category')
-            ->toArray();
+        $reports = Report::where('school_id', $schoolId)
+            ->select(DB::raw('LOWER(COALESCE(manual_category, ai_category, category)) as final_category'), DB::raw('count(*) as total'))
+            ->groupBy('final_category')
+            ->orderByDesc('total')
+            ->get();
+            
+        $total = $reports->sum('total');
+        if($total == 0) return [];
+
+        $stats = [];
+        $topReports = $reports->take(5);
+        foreach($topReports as $item) {
+            $stats[$item->final_category] = $item->total;
+        }
+
+        $otherCount = $reports->slice(5)->sum('total');
+        if ($otherCount > 0) {
+            if (isset($stats['lainnya'])) {
+                $stats['lainnya'] += $otherCount;
+            } else {
+                $stats['lainnya'] = $otherCount;
+            }
+        }
+
+        if (isset($stats['lainnya'])) {
+            $lainnya = $stats['lainnya'];
+            unset($stats['lainnya']);
+            $stats['lainnya'] = $lainnya;
+        }
+
+        return $stats;
     }
 
     /**

@@ -35,7 +35,7 @@
         </div>
         <div class="content">
             <p>Halo Admin <strong>{{ $school->name }}</strong>,</p>
-            <p>Berikut ringkasan aktivitas e-Report minggu ini:</p>
+            <p>Berikut ringkasan aktivitas ADUSA minggu ini:</p>
             
             <div class="stats-grid">
                 <div class="stat-card">
@@ -81,7 +81,7 @@
         </div>
         <div class="footer">
             <p>Email ini dikirim setiap minggu secara otomatis.</p>
-            <p>{{ $school->name }} • e-Report</p>
+            <p>{{ $school->name }} • ADUSA</p>
         </div>
     </div>
 </body>

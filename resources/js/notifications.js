@@ -36,7 +36,7 @@ class ReportNotificationManager {
     }
 
     showWelcomeNotification() {
-        new Notification('e-Report Notifications Enabled', {
+        new Notification('ADUSA Notifications Enabled', {
             body: 'You will receive alerts for critical reports',
             icon: '/favicon.ico',
             badge: '/favicon.ico'

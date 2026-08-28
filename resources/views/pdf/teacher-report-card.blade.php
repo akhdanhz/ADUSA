@@ -133,7 +133,7 @@
 </head>
 <body>
     <div class="header">
-        <p style="font-size: 10px; color: #6366f1; font-weight: bold; margin-bottom: 5px;">📄 e-Report - Sistem Pelaporan Digital</p>
+        <p style="font-size: 10px; color: #6366f1; font-weight: bold; margin-bottom: 5px;">📄 ADUSA - Sistem Pelaporan Digital</p>
         <h1>{{ $school->name }}</h1>
         <h2>Raport Perilaku Dosen/Staf</h2>
         <p>{{ $school->address ?? 'Alamat Perguruan Tinggi' }}</p>
@@ -223,7 +223,7 @@
     @endif
 
     <div class="footer">
-        <p>Dokumen ini digenerate secara otomatis oleh sistem E-Report pada {{ now()->translatedFormat('d F Y H:i') }}</p>
+        <p>Dokumen ini digenerate secara otomatis oleh sistem ADUSA pada {{ now()->translatedFormat('d F Y H:i') }}</p>
         
         <div class="signature-box">
             <p>{{ now()->translatedFormat('d F Y') }}</p>

@@ -81,7 +81,7 @@
                     <p class="text-sm text-primary-700 dark:text-primary-400 font-medium mb-2">Transfer ke rekening:</p>
                     <p class="text-lg font-bold text-gray-900 dark:text-white">Bank BCA</p>
                     <p class="text-xl font-mono font-bold text-primary-600 dark:text-primary-400">1234 5678 9012</p>
-                    <p class="text-gray-600 dark:text-gray-400">a.n. PT E-Report Indonesia</p>
+                    <p class="text-gray-600 dark:text-gray-400">a.n. PT ADUSA Digital Indonesia</p>
                 </div>
             @elseif($payment->payment_method === 'virtual_account')
                 <div class="bg-primary-50 dark:bg-primary-900/30 rounded-xl p-4 mb-4">

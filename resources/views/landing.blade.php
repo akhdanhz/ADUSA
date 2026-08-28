@@ -14,6 +14,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
+        /* Hide Google Translate top banner */
+        body { top: 0 !important; }
+        .skiptranslate iframe { display: none !important; }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+
         /* Modern Aurora Gradient Background */
         .aurora-bg {
             background: linear-gradient(135deg, #00296b 0%, #003f88 25%, #00509d 50%, #003f88 75%, #00296b 100%);
@@ -364,13 +369,12 @@
                             </div>
                         </div>
                         <div
-                            class="flex-1 rounded-2xl overflow-hidden shadow-2xl relative min-h-[300px] h-full group bg-black">
-                            <iframe class="absolute inset-0 w-full h-full"
-                                src="https://www.youtube.com/embed/_o_LpWK9PYQ?si=xBAbmol_CI_Zql5O&autoplay=1&mute=1&loop=1&playlist=_o_LpWK9PYQ&controls=1&rel=0"
-                                title="App Demo" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen>
-                            </iframe>
+                            class="flex-1 rounded-2xl overflow-hidden shadow-2xl relative min-h-[300px] h-full group bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-500 border border-white/10 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+                            <svg class="w-40 h-40 text-white opacity-90 group-hover:scale-110 group-hover:opacity-100 transition-all duration-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -1185,7 +1189,7 @@
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'id',
-                includedLanguages: 'en,ja,zh-CN,de,fr,ar,ru',
+                includedLanguages: 'en,ja,zh-CN,ms,de,fr,ar,ru',
                 layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
                 autoDisplay: false
             }, 'google_translate_element');

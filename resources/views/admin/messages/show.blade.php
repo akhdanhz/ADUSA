@@ -216,7 +216,7 @@
             <div class="card">
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aksi Cepat</h3>
                 <div class="space-y-3">
-                    <a href="mailto:{{ $message->email }}?subject=Re: {{ urlencode($message->subject ?: 'Pesan Anda ke e-Report') }}" 
+                    <a href="mailto:{{ $message->email }}?subject=Re: {{ urlencode($message->subject ?: 'Pesan Anda ke ADUSA') }}" 
                        class="flex items-center w-full px-4 py-3 bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-400 rounded-xl hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>

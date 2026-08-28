@@ -212,11 +212,7 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::post('/cancel/{orderId}', [\App\Http\Controllers\PaymentController::class, 'cancelTransaction'])->name('subscriptions.cancel');
         Route::post('/unsubscribe', [\App\Http\Controllers\SubscriptionController::class, 'unsubscribe'])->name('subscriptions.unsubscribe');
 
-        // [TEST ONLY] Toggle 30-day activation for local development
-        Route::post('/test-activate', [\App\Http\Controllers\SubscriptionController::class, 'testActivate'])->name('subscriptions.test-activate');
 
-        // [TEST ONLY] Inject/simulate payment bypass Midtrans for local development
-        Route::post('/inject-payment/{package}', [\App\Http\Controllers\SubscriptionController::class, 'injectPayment'])->name('subscriptions.inject-payment');
 
         // Promo validation
         Route::post('/validate-promo', [\App\Http\Controllers\SubscriptionController::class, 'validatePromo'])->name('subscriptions.validate-promo');

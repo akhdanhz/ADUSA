@@ -172,7 +172,7 @@
         </div>
 
         <div class="footer">
-            <p><strong>e-Report System</strong></p>
+            <p><strong>ADUSA</strong></p>
             <p>{{ $report->school->name ?? 'Sistem Pelaporan Perguruan Tinggi' }}</p>
             <p>Email ini dikirim secara otomatis. Mohon tidak membalas email ini.</p>
         </div>

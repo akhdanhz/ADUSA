@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="{{ $report->title }}">
+<x-layouts.app title="{{ $report->title }}">
     <div class="mb-6">
         <a href="{{ route('reports.index') }}"
             class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
@@ -471,6 +471,22 @@
                     </svg>
                     Analisis AI
                 </h4>
+
+                @if($report->ai_summary)
+                <!-- Summary Section -->
+                <div class="mb-4 pb-4 border-b border-gray-100">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Ringkasan AI</p>
+                    <div class="text-sm text-gray-700 bg-purple-50/50 p-3 rounded-lg border border-purple-100/50">
+                        {{ $report->ai_summary }}
+                        @if($report->ai_analysis)
+                        <div class="mt-2 pt-2 border-t border-purple-100/50">
+                            <strong>Detail Analisis:</strong><br>
+                            {!! nl2br(e($report->ai_analysis)) !!}
+                        </div>
+                        @endif
+                    </div>
+                </div>
+                @endif
 
                 <!-- Sentiment Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">

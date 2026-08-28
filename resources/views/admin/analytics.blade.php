@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Analytics Platform">
+<x-layouts.app title="Analytics Platform">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Analytics Platform</h1>
@@ -83,19 +83,8 @@
         <!-- Reports Trend Chart -->
         <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
             <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Tren Laporan (6 Bulan Terakhir)</h3>
-            <div class="flex items-end justify-between h-48 gap-2">
-                @php $maxCount = max(array_column($reportsTrend, 'count')) ?: 1; @endphp
-                @foreach($reportsTrend as $month)
-                <div class="flex-1 flex flex-col items-center">
-                    <div class="w-full bg-primary-100 dark:bg-primary-900/30 rounded-t" 
-                         style="height: {{ ($month['count'] / $maxCount) * 100 }}%">
-                        <div class="w-full h-full bg-primary-500 rounded-t hover:bg-primary-600 transition-colors" 
-                             title="{{ $month['count'] }} laporan"></div>
-                    </div>
-                    <span class="text-xs text-gray-500 dark:text-gray-400 mt-2">{{ $month['label'] }}</span>
-                    <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">{{ $month['count'] }}</span>
-                </div>
-                @endforeach
+            <div class="relative h-48 w-full">
+                <canvas id="adminTrendChart"></canvas>
             </div>
         </div>
 
@@ -188,4 +177,93 @@
             </a>
         </div>
     </div>
+
+    @php
+        $trendLabels = [];
+        $trendData = [];
+        foreach($reportsTrend as $month) {
+            $trendLabels[] = explode(' ', $month['label'])[0]; // Gunakan nama bulan saja agar tidak terlalu panjang
+            $trendData[] = $month['count'];
+        }
+    @endphp
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dark mode check
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#9CA3AF' : '#4B5563';
+            const gridColor = isDark ? '#374151' : '#E5E7EB';
+
+            // Trends Chart
+            const trendsCtx = document.getElementById('adminTrendChart');
+            if (trendsCtx) {
+                new Chart(trendsCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: @json($trendLabels),
+                        datasets: [{
+                            label: 'Jumlah Laporan',
+                            data: @json($trendData),
+                            borderColor: '#10B981', // Primary color
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#10B981',
+                            pointHoverBackgroundColor: '#10B981',
+                            pointHoverBorderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: isDark ? '#1F2937' : '#fff',
+                                titleColor: isDark ? '#F3F4F6' : '#111827',
+                                bodyColor: isDark ? '#D1D5DB' : '#4B5563',
+                                borderColor: gridColor,
+                                borderWidth: 1,
+                                padding: 10,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: gridColor,
+                                    borderDash: [5, 5]
+                                },
+                                ticks: {
+                                    color: textColor,
+                                    stepSize: 1
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    color: textColor
+                                }
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 </x-layouts.app>

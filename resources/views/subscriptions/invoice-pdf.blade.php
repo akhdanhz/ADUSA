@@ -205,9 +205,9 @@
         <div class="billing-info">
             <div class="billing-from">
                 <div class="section-title">Diterbitkan Atas Nama</div>
-                <div class="company-name">E-Report System</div>
+                <div class="company-name">ADUSA System</div>
                 <div class="info-text">Platform Manajemen Laporan Perguruan Tinggi</div>
-                <div class="info-text">support@e-report.com</div>
+                <div class="info-text">support@adusa.systems</div>
             </div>
             <div class="billing-to">
                 <div class="section-title">Untuk</div>
@@ -292,7 +292,7 @@
         <div class="footer">
             <div class="footer-note">
                 Invoice ini sah dan diproses secara otomatis.<br>
-                Silakan hubungi <strong>support@e-report.com</strong> apabila kamu membutuhkan bantuan.
+                Silakan hubungi <strong>support@adusa.systems</strong> apabila kamu membutuhkan bantuan.
             </div>
             @if(in_array($transaction->transaction_status, ['success', 'settlement']))
                 <div class="footer-timestamp">
@@ -300,7 +300,7 @@
                 </div>
             @endif
             <div class="footer-timestamp" style="margin-top: 10px;">
-                &copy; PT. KREASI DIGITAL CREATIVE MINDS INDONESIA all rights reserved
+                &copy; ADUSA all rights reserved
             </div>
         </div>
     </div>

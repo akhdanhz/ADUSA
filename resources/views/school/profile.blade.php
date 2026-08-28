@@ -62,7 +62,7 @@
                         <label class="block text-sm font-medium text-gray-700 mb-2">Website</label>
                         <input type="url" name="website" value="{{ old('website', $school->website) }}"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('website') border-danger-500 @enderror"
-                            placeholder="https://perguruan tinggi.sch.id">
+                            placeholder="https://perguruantinggi.ac.id">
                         @error('website')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
 

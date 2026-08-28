@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Analitik">
+<x-layouts.app title="Analitik">
     <div class="mb-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -98,23 +98,8 @@
         <!-- Reports Trend -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Tren Laporan (6 Bulan)</h3>
-            <div class="h-64" id="trendChart">
-                <div class="flex items-end justify-between h-48 gap-2 px-4">
-                    @php 
-                        $maxCount = max(array_column($reportsTrend, 'count')) ?: 1;
-                    @endphp
-                    @foreach($reportsTrend as $month => $data)
-                    <div class="flex-1 flex flex-col items-center">
-                        <div class="w-full bg-primary-100 rounded-t relative" 
-                             style="height: {{ ($data['count'] / $maxCount) * 100 }}%">
-                            <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-sm font-medium text-gray-900">
-                                {{ $data['count'] }}
-                            </span>
-                        </div>
-                        <span class="text-xs text-gray-500 mt-2">{{ explode(' ', $data['label'])[0] }}</span>
-                    </div>
-                    @endforeach
-                </div>
+            <div class="relative h-64 w-full">
+                <canvas id="analyticsTrendChart"></canvas>
             </div>
         </div>
 
@@ -163,22 +148,30 @@
             <h3 class="font-semibold text-gray-900 mb-4">Laporan per Kategori</h3>
             <div class="space-y-3">
                 @php
-                    $categories = ['perilaku' => 'Perilaku', 'akademik' => 'Akademik', 'kehadiran' => 'Kehadiran', 'bullying' => 'Bullying', 'konseling' => 'Konseling', 'lainnya' => 'Lainnya'];
-                    $categoryColors = ['perilaku' => 'bg-purple-500', 'akademik' => 'bg-primary-500', 'kehadiran' => 'bg-secondary-500', 'bullying' => 'bg-red-500', 'konseling' => 'bg-green-500', 'lainnya' => 'bg-gray-500'];
+                    $categoryColors = ['perilaku' => 'bg-purple-500', 'akademik' => 'bg-primary-500', 'kehadiran' => 'bg-secondary-500', 'bullying' => 'bg-red-500', 'konseling' => 'bg-green-500', 'lainnya' => 'bg-gray-500', 'fasilitas' => 'bg-orange-500', 'keamanan' => 'bg-blue-500', 'kebersihan' => 'bg-teal-500'];
                     $totalCategory = array_sum($reportsByCategory) ?: 1;
+                    $fallbackColors = ['bg-indigo-500', 'bg-pink-500', 'bg-cyan-500'];
+                    $colorIndex = 0;
                 @endphp
-                @foreach($categories as $key => $label)
+                @forelse($reportsByCategory as $key => $count)
+                @php
+                    $label = $key === 'lainnya' ? 'Lainnya' : ucfirst($key);
+                    $color = $categoryColors[$key] ?? $fallbackColors[$colorIndex % count($fallbackColors)];
+                    if (!isset($categoryColors[$key])) $colorIndex++;
+                @endphp
                 <div class="flex items-center">
-                    <span class="w-24 text-sm text-gray-600">{{ $label }}</span>
+                    <span class="w-24 text-sm text-gray-600 truncate" title="{{ $label }}">{{ $label }}</span>
                     <div class="flex-1 mx-3">
                         <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="{{ $categoryColors[$key] }} h-2.5 rounded-full" 
-                                 style="width: {{ (($reportsByCategory[$key] ?? 0) / $totalCategory) * 100 }}%"></div>
+                            <div class="{{ $color }} h-2.5 rounded-full" 
+                                 style="width: {{ ($count / $totalCategory) * 100 }}%"></div>
                         </div>
                     </div>
-                    <span class="text-sm font-semibold text-gray-900 w-8 text-right">{{ $reportsByCategory[$key] ?? 0 }}</span>
+                    <span class="text-sm font-semibold text-gray-900 w-8 text-right">{{ $count }}</span>
                 </div>
-                @endforeach
+                @empty
+                <p class="text-sm text-gray-500 text-center py-4">Belum ada data</p>
+                @endforelse
             </div>
         </div>
 
@@ -229,4 +222,92 @@
         <p class="text-gray-500 text-center py-8">Belum ada data laporan</p>
         @endif
     </div>
+    @php
+        $trendLabels = [];
+        $trendData = [];
+        foreach($reportsTrend as $data) {
+            $trendLabels[] = explode(' ', $data['label'])[0]; // Gunakan nama bulan saja agar tidak terlalu panjang
+            $trendData[] = $data['count'];
+        }
+    @endphp
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dark mode check
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#9CA3AF' : '#4B5563';
+            const gridColor = isDark ? '#374151' : '#E5E7EB';
+
+            // Trends Chart
+            const trendsCtx = document.getElementById('analyticsTrendChart');
+            if (trendsCtx) {
+                new Chart(trendsCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: @json($trendLabels),
+                        datasets: [{
+                            label: 'Jumlah Laporan',
+                            data: @json($trendData),
+                            borderColor: '#10B981', // Primary color
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#10B981',
+                            pointHoverBackgroundColor: '#10B981',
+                            pointHoverBorderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: isDark ? '#1F2937' : '#fff',
+                                titleColor: isDark ? '#F3F4F6' : '#111827',
+                                bodyColor: isDark ? '#D1D5DB' : '#4B5563',
+                                borderColor: gridColor,
+                                borderWidth: 1,
+                                padding: 10,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: gridColor,
+                                    borderDash: [5, 5]
+                                },
+                                ticks: {
+                                    color: textColor,
+                                    stepSize: 1
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    color: textColor
+                                }
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 </x-layouts.app>

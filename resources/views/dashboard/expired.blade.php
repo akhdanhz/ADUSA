@@ -25,7 +25,7 @@
             <!-- Message - Different for admin vs non-admin -->
             @if($isAdmin ?? false)
             <p class="text-gray-600 dark:text-gray-400 mb-6">
-                Paket langganan perguruan tinggi Anda telah berakhir. Silakan beli paket baru untuk melanjutkan menggunakan semua fitur e-Report.
+                Paket langganan perguruan tinggi Anda telah berakhir. Silakan beli paket baru untuk melanjutkan menggunakan semua fitur ADUSA.
             </p>
 
             <!-- Info Box for Admin -->
@@ -61,7 +61,7 @@
 
             @else
             <p class="text-gray-600 dark:text-gray-400 mb-6">
-                Layanan e-Report untuk perguruan tinggi Anda telah berakhir. Silakan hubungi admin perguruan tinggi Anda untuk membeli paket agar dapat melanjutkan menggunakan layanan ini.
+                Layanan ADUSA untuk perguruan tinggi Anda telah berakhir. Silakan hubungi admin perguruan tinggi Anda untuk membeli paket agar dapat melanjutkan menggunakan layanan ini.
             </p>
 
             <!-- Info Box for Non-Admin -->

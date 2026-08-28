@@ -25,6 +25,8 @@ class Report extends Model
         'manual_classification',
         'ai_category',
         'manual_category',
+        'ai_summary',
+        'ai_analysis',
         'status',
         'escalated_at',
         'escalation_level',
