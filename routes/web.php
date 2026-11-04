@@ -154,6 +154,10 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
     });
 
     // Reports
+    Route::get('/reports/export-pdf', [\App\Http\Controllers\ReportController::class, 'exportPdfList'])
+        ->name('reports.export-pdf');
+    Route::get('/reports/{report}/export-pdf', [\App\Http\Controllers\ReportController::class, 'exportPdfDetail'])
+        ->name('reports.detail.export-pdf');
     Route::resource('reports', \App\Http\Controllers\ReportController::class)
         ->except(['edit', 'update']);
     Route::post('/reports/{report}/reanalyze', [\App\Http\Controllers\ReportController::class, 'reanalyze'])

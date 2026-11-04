@@ -806,5 +806,189 @@ class ReportController extends Controller
 
         return back()->with('error', 'Gagal menghubungi Gemini AI. Silakan coba sesaat lagi.');
     }
+
+    /**
+     * Export PDF documentation of reports list (for students/lecturers and campus staff).
+     */
+    public function exportPdfList(Request $request)
+    {
+        $user = auth()->user();
+        $isStaff = $user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || $user->isSuperAdmin();
+
+        $query = Report::with(['user', 'tenant', 'assignedTo', 'comments']);
+
+        if (!$user->isSuperAdmin()) {
+            if ($isStaff) {
+                $query->where('tenant_id', $user->tenant_id);
+
+                if ($user->role === 'staf_kemahasiswaan') {
+                    $query->where(function ($q) {
+                        $q->whereDoesntHave('accusedUsers')
+                            ->orWhere(function ($sub) {
+                                $sub->whereDoesntHave('accusedUsers', function ($accused) {
+                                    $accused->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
+                                });
+                            });
+                    });
+                }
+            } else {
+                $query->where('user_id', $user->id);
+            }
+        }
+
+        $activeFilters = [];
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%");
+            });
+            $activeFilters[] = 'Pencarian: "' . $search . '"';
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+            $activeFilters[] = 'Kategori: ' . ucfirst($request->category);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+            $activeFilters[] = 'Status: ' . ucfirst($request->status);
+        }
+
+        if ($request->filled('urgency')) {
+            $query->where('urgency', $request->urgency);
+            $activeFilters[] = 'Urgensi: ' . strtoupper($request->urgency);
+        }
+
+        if ($request->filled('date_start')) {
+            $query->whereDate('created_at', '>=', $request->date_start);
+            $activeFilters[] = 'Dari: ' . $request->date_start;
+        }
+
+        if ($request->filled('date_end')) {
+            $query->whereDate('created_at', '<=', $request->date_end);
+            $activeFilters[] = 'Sampai: ' . $request->date_end;
+        }
+
+        if ($request->filled('reporter_id') && $isStaff) {
+            $query->where('user_id', $request->reporter_id);
+        }
+
+        $reports = $query->latest()->get();
+
+        $stats = [
+            'total' => $reports->count(),
+            'dikirim' => $reports->where('status', 'dikirim')->count(),
+            'diproses' => $reports->where('status', 'diproses')->count(),
+            'ditindaklanjuti' => $reports->where('status', 'ditindaklanjuti')->count(),
+            'selesai' => $reports->where('status', 'selesai')->count(),
+        ];
+
+        $tenant = $user->tenant;
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.reports-list', compact(
+            'user',
+            'tenant',
+            'reports',
+            'stats',
+            'isStaff',
+            'activeFilters'
+        ))->setPaper('a4', 'landscape');
+
+        $prefix = $isStaff ? 'dokumentasi_laporan_kampus_' : 'dokumentasi_laporan_saya_';
+
+        return $pdf->download($prefix . now()->format('Y-m-d_His') . '.pdf');
+    }
+
+    /**
+     * Export PDF documentation of a single report detail (for reporter and campus staff).
+     */
+    public function exportPdfDetail(Report $report)
+    {
+        $user = auth()->user();
+        $isStaff = $user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || $user->isSuperAdmin();
+
+        if (!$user->isSuperAdmin()) {
+            if ($user->tenant_id !== $report->tenant_id) {
+                abort(403);
+            }
+            if (!$isStaff && $user->id !== $report->user_id) {
+                abort(403);
+            }
+            if ($user->role === 'staf_kemahasiswaan' && $report->hasLecturerAccused()) {
+                abort(403, 'Anda tidak memiliki akses untuk melihat laporan tentang dosen.');
+            }
+        }
+
+        $report->load(['user', 'tenant', 'assignedTo', 'auditLogs', 'comments.user']);
+
+        $statusTimestamps = $report->getStatusTimestamps();
+        $tenant = $report->tenant;
+
+        $comments = $isStaff
+            ? $report->comments->sortBy('created_at')
+            : $report->comments->where('is_private', false)->sortBy('created_at');
+
+        $reportAttachmentBase64 = $this->resolveAttachmentDataUri($report->attachment_path);
+
+        $commentAttachments = [];
+        foreach ($comments as $comment) {
+            if ($comment->attachment_path) {
+                $dataUri = $this->resolveAttachmentDataUri($comment->attachment_path);
+                if ($dataUri) {
+                    $commentAttachments[$comment->id] = $dataUri;
+                }
+            }
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.report-detail', compact(
+            'report',
+            'user',
+            'tenant',
+            'isStaff',
+            'statusTimestamps',
+            'comments',
+            'reportAttachmentBase64',
+            'commentAttachments'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->download('dokumentasi_laporan_' . $report->id . '_' . now()->format('Y-m-d') . '.pdf');
+    }
+
+    /**
+     * Convert an image attachment in public storage to a base64 data URI for DomPDF rendering.
+     */
+    protected function resolveAttachmentDataUri(?string $path): ?string
+    {
+        if (!$path) {
+            return null;
+        }
+
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+            return null;
+        }
+
+        if (!Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
+        $fullPath = Storage::disk('public')->path($path);
+        if (!is_file($fullPath)) {
+            return null;
+        }
+
+        $mime = match ($ext) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            default => 'image/jpeg',
+        };
+
+        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($fullPath));
+    }
 }
 
