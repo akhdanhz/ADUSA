@@ -481,18 +481,12 @@
                     Analisis AI
                 </h4>
 
-                @if($report->ai_summary)
-                <!-- Summary Section -->
+                @if($report->ai_analysis || $report->ai_summary)
+                <!-- Analysis Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Ringkasan AI</p>
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Analisis Kronologi</p>
                     <div class="text-sm text-gray-700 bg-purple-50/50 p-3 rounded-lg border border-purple-100/50">
-                        {{ $report->ai_summary }}
-                        @if($report->ai_analysis)
-                        <div class="mt-2 pt-2 border-t border-purple-100/50">
-                            <strong>Detail Analisis:</strong><br>
-                            {!! nl2br(e($report->ai_analysis)) !!}
-                        </div>
-                        @endif
+                        {!! nl2br(e($report->ai_analysis ?? $report->ai_summary)) !!}
                     </div>
                 </div>
                 @endif

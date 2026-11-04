@@ -66,7 +66,7 @@ class GeminiService
     }
 
     /**
-     * Analisis laporan pengaduan untuk mendapatkan sentimen, kategori, ringkasan, dan analisis AI.
+     * Analisis laporan pengaduan untuk mendapatkan sentimen, kategori, urgensi, dan analisis AI.
      * 
      * @param string $title
      * @param string $description
@@ -93,8 +93,7 @@ class GeminiService
                 . '  "sentimen": "Pilih salah satu persis: positif, netral, atau negatif",'."\n"
                 . '  "kategori": "Pilih SALAH SATU kata persis berikut huruf kecil semua: fasilitas, akademik, sosial, keamanan, administrasi, atau aspirasi",'."\n"
                 . '  "urgensi": "Pilih salah satu persis: normal, high, atau critical. Aturan: \'normal\' untuk keluhan umum/kerusakan ringan/masalah sehari-hari (contoh: air keruh, kran bocor, lampu mati, AC kurang dingin, kursi patah, wifi lambat, sampah berserakan, keluhan kantin, parkir penuh, suara bising), \'high\' untuk mendesak/mengganggu aktivitas secara luas/risiko sedang (contoh: bullying verbal, pelecehan ringan, fasilitas utama rusak parah, mati listrik satu gedung, server down, perkelahian tanpa senjata, kecurian barang, atap bocor parah), \'critical\' HANYA untuk darurat mengancam nyawa/bencana/kriminal berat (contoh: kebakaran besar, kecelakaan parah berdarah, ada senjata tajam, pelecehan seksual berat, percobaan bunuh diri, ledakan, keracunan massal)",'."\n"
-                . '  "ringkasan": "Ringkasan singkat AI dari laporan (maksimal 2 kalimat)",'."\n"
-                . '  "analisis": "Hasil analisis AI secara mendalam. Sertakan waktu kejadian berdasarkan keterangan laporan atau waktu pengiriman apabila tidak ada keterangan waktu."'."\n"
+                . '  "analisis": "Hasil analisis kronologi kejadian secara ringkas dan jelas. Sertakan waktu kejadian berdasarkan keterangan laporan atau waktu pengiriman apabila tidak ada keterangan waktu."'."\n"
                 . "}";
 
         // Coba model yang dikonfigurasi (misal gemini-3.8-flash), dengan fallback ke versi stabil lain jika terjadi 503 spike

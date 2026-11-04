@@ -250,8 +250,8 @@ class ReportController extends Controller
             $aiSentiment = strtolower($aiResult['sentimen'] ?? 'netral');
             $aiCategory = strtolower($aiResult['kategori'] ?? 'aspirasi');
             $aiUrgency = strtolower($aiResult['urgensi'] ?? 'normal');
-            $aiSummary = $aiResult['ringkasan'] ?? null;
-            $aiAnalysis = $aiResult['analisis'] ?? null;
+            $aiAnalysis = $aiResult['analisis'] ?? $aiResult['ringkasan'] ?? null;
+            $aiSummary = $aiResult['ringkasan'] ?? $aiAnalysis;
         } else {
             // Fallback to legacy sentimentService
             $fallback = $this->sentimentService->analyzeReportFull($content);
@@ -770,7 +770,7 @@ class ReportController extends Controller
             $report->update([
                 'ai_sentiment' => strtolower($result['sentimen'] ?? $report->ai_sentiment),
                 'ai_category' => strtolower($result['kategori'] ?? $report->ai_category),
-                'ai_summary' => $result['ringkasan'] ?? $report->ai_summary,
+                'ai_summary' => $result['ringkasan'] ?? $result['analisis'] ?? $report->ai_summary,
                 'ai_analysis' => $result['analisis'] ?? $report->ai_analysis,
                 'ai_urgency' => strtolower($result['urgensi'] ?? $report->ai_urgency ?? $report->urgency),
                 'urgency' => strtolower($result['urgensi'] ?? $report->urgency),
