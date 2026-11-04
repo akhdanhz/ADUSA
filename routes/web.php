@@ -32,6 +32,17 @@ Route::get('/terms', [\App\Http\Controllers\PageController::class, 'terms'])->na
 Route::get('/about', [\App\Http\Controllers\PageController::class, 'about'])->name('about');
 Route::get('/blog', [\App\Http\Controllers\PageController::class, 'blog'])->name('blog');
 
+// Legacy URL redirects (301) - old school-era URLs -> new tenant URLs
+Route::redirect('/school/profile', '/tenant/profile', 301);
+Route::redirect('/admin/schools', '/admin/tenants', 301);
+Route::redirect('/admin/schools/{school}', '/admin/tenants/{school}', 301);
+Route::redirect('/dashboard/admin-sekolah', '/dashboard/admin-tenant', 301);
+Route::redirect('/dashboard/manajemen-sekolah', '/dashboard/pimpinan', 301);
+Route::redirect('/dashboard/staf-kesiswaan', '/dashboard/staf-kemahasiswaan', 301);
+Route::redirect('/dashboard/guru', '/dashboard/dosen', 301);
+Route::redirect('/dashboard/siswa', '/dashboard/mahasiswa', 301);
+Route::redirect('/pdf/teacher/{user}', '/pdf/lecturer/{user}', 301);
+
 // Authentication Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -236,6 +247,8 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::get('/student/{student}/profile', [\App\Http\Controllers\StudentCaseController::class, 'studentProfile'])->name('student-cases.student-profile');
     });
 
+    // HIDDEN: lecturer-cases feature is disabled for now (code retained). Remove the block comment to re-enable.
+    /*
     // Lecturer Cases - Pimpinan and Admin only
     Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan')->prefix('lecturer-cases')->group(function () {
         Route::get('/', [\App\Http\Controllers\LecturerCaseController::class, 'index'])->name('lecturer-cases.index');
@@ -249,6 +262,7 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::get('/lecturer/{lecturer}/profile', [\App\Http\Controllers\LecturerCaseController::class, 'lecturerProfile'])->name('lecturer-cases.lecturer-profile');
     });
 
+    */
     // Notifications
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'all'])->name('notifications.index');
     Route::post('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
