@@ -326,13 +326,64 @@
             <!-- Status Card -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <h4 class="font-medium text-gray-900 mb-4">Status Laporan</h4>
-                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
-                    @if($report->status === 'selesai') bg-green-100 text-green-700
-                    @elseif($report->status === 'ditindaklanjuti') bg-primary-100 text-primary-700
-                    @elseif($report->status === 'diproses') bg-secondary-100 text-secondary-700
-                    @else bg-gray-100 text-gray-700 @endif">
-                    {{ ucfirst($report->status) }}
-                </span>
+                @php
+                    $statusSteps = [
+                        1 => ['key' => 'dikirim', 'label' => 'Dikirim'],
+                        2 => ['key' => 'diproses', 'label' => 'Diproses'],
+                        3 => ['key' => 'ditindaklanjuti', 'label' => 'Ditindaklanjuti'],
+                        4 => ['key' => 'selesai', 'label' => 'Selesai'],
+                    ];
+                    $currentStep = collect($statusSteps)->search(fn ($s) => $s['key'] === $report->status) ?: 1;
+                    $progressPercent = (($currentStep - 1) / (count($statusSteps) - 1)) * 100;
+                @endphp
+
+                <div class="pt-11 pb-2 select-none">
+                    <div class="relative grid grid-cols-4 items-start">
+                        <!-- Connecting Track Background -->
+                        <div style="position: absolute; left: 12.5%; right: 12.5%; top: 14px; height: 8px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 9999px; z-index: 1; overflow: hidden;">
+                            <!-- Filled Teal Track -->
+                            <div style="width: {{ $progressPercent }}%; height: 100%; background-color: #14b8a6; border-radius: 9999px; transition: width 0.35s ease;"></div>
+                        </div>
+
+                        @foreach($statusSteps as $stepNumber => $step)
+                            @php
+                                $isReached = $stepNumber <= $currentStep;
+                                $isCurrent = $stepNumber === $currentStep;
+                            @endphp
+                            <div class="relative flex flex-col items-center" style="z-index: 2;">
+                                <!-- Step Circle + Callout Wrapper -->
+                                <div class="relative flex items-center justify-center">
+                                    <!-- Callout Tooltip Above Current Step -->
+                                    @if($isCurrent)
+                                        <div style="position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background-color: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                                            <span style="display: block; font-size: 12px; font-weight: 700; color: #334155; line-height: 1.2;">
+                                                {{ $step['label'] }}
+                                            </span>
+                                            <span style="position: absolute; bottom: -5px; left: 50%; width: 8px; height: 8px; background-color: #ffffff; border-right: 1.5px solid #cbd5e1; border-bottom: 1.5px solid #cbd5e1; transform: translateX(-50%) rotate(45deg);"></span>
+                                        </div>
+                                    @endif
+
+                                    <!-- Step Circle -->
+                                    <div class="flex items-center justify-center text-xs transition-all"
+                                        style="width: 36px; height: 36px; border-radius: 9999px; font-weight: 700;
+                                        @if($isReached)
+                                            background-color: #14b8a6; color: #0f172a; border: 3px solid #2dd4bf; box-shadow: 0 0 0 1.5px #0d9488;
+                                        @else
+                                            background-color: #f1f5f9; color: #94a3b8; border: 2px solid #e2e8f0;
+                                        @endif">
+                                        {{ $stepNumber }}
+                                    </div>
+                                </div>
+
+                                <!-- Step Label Below -->
+                                <span class="mt-2.5 text-center"
+                                    style="font-size: 11px; line-height: 1.2; font-weight: {{ $isCurrent ? '700' : ($isReached ? '600' : '500') }}; color: {{ $isReached ? '#0d9488' : '#94a3b8' }};">
+                                    {{ $step['label'] }}
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
 
                 @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.status', $report) }}" class="mt-4">
