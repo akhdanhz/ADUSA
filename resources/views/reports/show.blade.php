@@ -656,52 +656,6 @@
                     @endif
                 </div>
             </div>
-
-            <!-- Accused Persons (Multi-accused support) -->
-            @php
-                $accusedUsers = $report->accusedUsers;
-            @endphp
-            @if($accusedUsers->count() > 0)
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                    <h4 class="font-medium text-gray-900 mb-4">
-                        Orang yang Dilaporkan
-                        <span class="text-xs font-normal text-gray-500">({{ $accusedUsers->count() }} orang)</span>
-                    </h4>
-                    <div class="space-y-3">
-                        @foreach($accusedUsers as $accused)
-                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                <div class="flex items-center">
-                                    <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3">
-                                        <span
-                                            class="text-red-700 text-sm font-semibold">{{ strtoupper(substr($accused->name, 0, 1)) }}</span>
-                                    </div>
-                                    <div>
-                                        <p class="font-medium text-gray-900 text-sm">{{ $accused->name }}</p>
-                                        <p class="text-xs text-gray-500">{{ $accused->getRoleDisplayName() }}</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <div class="flex items-center gap-1 text-xs">
-                                        <span
-                                            class="px-1.5 py-0.5 bg-green-100 text-green-700 rounded">+{{ $accused->positive_index }}</span>
-                                        <span
-                                            class="px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">{{ $accused->neutral_index }}</span>
-                                        <span
-                                            class="px-1.5 py-0.5 bg-red-100 text-red-700 rounded">-{{ $accused->negative_index }}</span>
-                                    </div>
-                                    <p class="text-xs text-gray-400 mt-1">Indeks</p>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @else
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                    <h4 class="font-medium text-gray-900 mb-4">Orang yang Dilaporkan</h4>
-                    <p class="text-sm text-gray-500">Laporan umum (tidak ada individu spesifik yang dilaporkan)</p>
-                    <p class="text-xs text-gray-400 mt-2">Laporan ini tidak mempengaruhi indeks siapapun.</p>
-                </div>
-            @endif
         </div>
     </div>
 

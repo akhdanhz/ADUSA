@@ -119,22 +119,7 @@ class ReportController extends Controller
      */
     public function create()
     {
-        $user = auth()->user();
-
-        // Get reportable users based on the reporter's role
-        // Student: can report other students, lecturers, staf_kemahasiswaan
-        // Lecturer/Staf: can report other lecturers, students, staf_kemahasiswaan
-        $reportableUsers = collect();
-
-        // Get all reportable users from the same tenant
-        $reportableUsers = User::where('tenant_id', $user->tenant_id)
-            ->where('id', '!=', $user->id) // Cannot report self
-            ->whereIn('role', ['mahasiswa', 'dosen', 'staf_kemahasiswaan'])
-            ->orderByRaw("CASE role WHEN 'mahasiswa' THEN 1 WHEN 'dosen' THEN 2 WHEN 'staf_kemahasiswaan' THEN 3 ELSE 4 END")
-            ->orderBy('name')
-            ->get(['id', 'name', 'role']);
-
-        return view('reports.create', compact('reportableUsers'));
+        return view('reports.create');
     }
 
     /**
