@@ -206,9 +206,20 @@ class StudentCaseController extends Controller
             'type' => ['required', Rule::in(array_keys(CaseFollowUp::TYPES))],
             'notes' => ['required', 'string', 'min:10', 'max:1000'],
             'action_taken' => ['nullable', 'string', 'max:500'],
+            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
             'next_steps' => ['nullable', 'string', 'max:500'],
             'next_follow_up_date' => ['nullable', 'date', 'after:follow_up_date'],
+        ], [
+            'attachment.mimes' => 'Lampiran bukti harus berformat JPG, PNG, WEBP, atau PDF.',
+            'attachment.max' => 'Ukuran lampiran maksimal 10MB.',
         ]);
+
+        $attachmentPath = null;
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $folder = 'case_follow_ups/' . ($studentCase->tenant_id ?? 'global');
+            $attachmentPath = $file->store($folder, 'public');
+        }
 
         $studentCase->followUps()->create([
             'user_id' => $user->id,
@@ -216,6 +227,7 @@ class StudentCaseController extends Controller
             'type' => $validated['type'],
             'notes' => $validated['notes'],
             'action_taken' => $validated['action_taken'],
+            'attachment_path' => $attachmentPath,
             'next_steps' => $validated['next_steps'],
             'next_follow_up_date' => $validated['next_follow_up_date'],
         ]);

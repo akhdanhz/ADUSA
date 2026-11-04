@@ -639,15 +639,40 @@ class ReportController extends Controller
             $contentField => ['required', 'string', 'min:5', 'max:1000'],
             'type' => ['required', 'in:comment,follow_up,counseling_note,action_taken'],
             'is_private' => ['nullable', 'boolean'],
+            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
         ], [
             $contentField . '.required' => 'Komentar tidak boleh kosong.',
             $contentField . '.min' => 'Komentar minimal 5 karakter.',
             $contentField . '.max' => 'Komentar maksimal 1000 karakter.',
+            'attachment.mimes' => 'Lampiran bukti harus berformat JPG, PNG, WEBP, atau PDF.',
+            'attachment.max' => 'Ukuran lampiran maksimal 10MB.',
         ]);
+
+        $attachmentPath = null;
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $mime = $file->getMimeType();
+            $folder = 'report_comments/' . ($report->tenant_id ?? 'global');
+
+            if (Str::startsWith($mime, 'image/') && class_exists(ImageCompressionService::class)) {
+                try {
+                    $attachmentPath = app(ImageCompressionService::class)
+                        ->compressAndSaveImage($file, $folder, 1280, 1280, 80);
+                } catch (\Throwable $e) {
+                    $attachmentPath = $file->store($folder, 'public');
+                }
+            } else {
+                if ($file->getSize() > 5120 * 1024) {
+                    return back()->withErrors(['attachment' => 'Ukuran file PDF maksimal 5MB.'])->withInput();
+                }
+                $attachmentPath = $file->store($folder, 'public');
+            }
+        }
 
         $comment = $report->comments()->create([
             'user_id' => $user->id,
             'content' => $validated[$contentField],
+            'attachment_path' => $attachmentPath,
             'type' => $validated['type'],
             'is_private' => $isPrivate,
         ]);

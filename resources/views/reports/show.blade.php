@@ -105,27 +105,51 @@
 
                 <!-- Comment Form (Staff Only - Public Comments) -->
                 @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
-                    <form method="POST" action="{{ route('reports.comments.store', $report) }}" class="mb-6">
+                    <form method="POST" action="{{ route('reports.comments.store', $report) }}" enctype="multipart/form-data" class="mb-6">
                         @csrf
                         <input type="hidden" name="is_private" value="0">
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Tipe Komentar</label>
-                                <select name="type"
+                                <select name="type" id="comment_type_select" onchange="toggleFollowUpAttachmentLabel(this.value)"
                                     class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
-                                    <option value="comment">Komentar</option>
-                                    <option value="follow_up">Tindak Lanjut</option>
-                                    <option value="action_taken">Aksi/Resolusi</option>
+                                    <option value="comment" {{ old('type') === 'comment' ? 'selected' : '' }}>Komentar</option>
+                                    <option value="follow_up" {{ old('type') === 'follow_up' ? 'selected' : '' }}>Tindak Lanjut</option>
+                                    <option value="action_taken" {{ old('type') === 'action_taken' ? 'selected' : '' }}>Aksi/Resolusi</option>
                                 </select>
                             </div>
                             <div>
                                 <textarea name="content" rows="3"
-                                    placeholder="Tulis komentar atau tindak lanjut yang akan dilihat pelapor..."
+                                    placeholder="Tulis komentar, tindak lanjut, atau aksi/resolusi yang akan dilihat pelapor..."
                                     class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 resize-none @error('content') border-red-500 @enderror">{{ old('content') }}</textarea>
                                 @error('content')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
+
+                            <!-- Attachment Upload for Follow-Up / Action Taken Proof -->
+                            <div id="followUpAttachmentWrapper" class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 transition-colors hover:border-primary-400">
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5" id="followUpAttachmentLabel">
+                                    Lampiran Bukti Tindak Lanjut / Aksi & Resolusi <span class="text-xs font-normal text-gray-500">(Opsional)</span>
+                                </label>
+                                <div class="flex items-center justify-between gap-3 flex-wrap">
+                                    <label for="comment_attachment" class="inline-flex items-center px-3.5 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-700 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 cursor-pointer transition-colors shadow-xs">
+                                        <svg class="w-4 h-4 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                                        </svg>
+                                        Pilih File Bukti (Foto / PDF)
+                                    </label>
+                                    <input type="file" name="attachment" id="comment_attachment" accept=".jpg,.jpeg,.png,.webp,.pdf" class="hidden"
+                                        onchange="document.getElementById('commentAttachmentFileName').textContent = this.files[0] ? this.files[0].name : 'Belum ada file dipilih (JPG, PNG, WEBP, atau PDF maks. 5MB)'">
+                                    <span id="commentAttachmentFileName" class="text-xs text-gray-500 truncate flex-1">
+                                        Belum ada file dipilih (JPG, PNG, WEBP, atau PDF maks. 5MB)
+                                    </span>
+                                </div>
+                                @error('attachment')
+                                    <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                                @enderror
+                            </div>
+
                             <div class="flex justify-end">
                                 <button type="submit" class="btn-primary text-sm py-2 px-4">
                                     <svg class="w-4 h-4 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,6 +161,26 @@
                             </div>
                         </div>
                     </form>
+                    <script>
+                        function toggleFollowUpAttachmentLabel(type) {
+                            const label = document.getElementById('followUpAttachmentLabel');
+                            const wrapper = document.getElementById('followUpAttachmentWrapper');
+                            if (!label || !wrapper) return;
+                            if (type === 'action_taken') {
+                                label.innerHTML = 'Unggah Bukti Aksi / Solusi Penyelesaian <span class="text-xs font-normal text-green-700">(Disarankan untuk penyelesaian laporan)</span>';
+                                wrapper.style.backgroundColor = '#f0fdf4';
+                                wrapper.style.borderColor = '#86efac';
+                            } else if (type === 'follow_up') {
+                                label.innerHTML = 'Unggah Bukti Tindak Lanjut <span class="text-xs font-normal text-primary-600">(Foto / dokumen pendukung)</span>';
+                                wrapper.style.backgroundColor = '#ebf4ff';
+                                wrapper.style.borderColor = '#75adff';
+                            } else {
+                                label.innerHTML = 'Lampiran Bukti Tindak Lanjut / Aksi & Resolusi <span class="text-xs font-normal text-gray-500">(Opsional)</span>';
+                                wrapper.style.backgroundColor = '';
+                                wrapper.style.borderColor = '';
+                            }
+                        }
+                    </script>
                 @endif
 
                 <!-- Public Comments Timeline -->
@@ -163,6 +207,41 @@
                                         <span class="text-xs text-gray-500">{{ $comment->created_at->diffForHumans() }}</span>
                                     </div>
                                     <p class="text-gray-700 text-sm whitespace-pre-wrap">{{ $comment->content }}</p>
+
+                                    @if($comment->attachment_path)
+                                        @php
+                                            $commentExt = strtolower(pathinfo($comment->attachment_path, PATHINFO_EXTENSION));
+                                            $commentIsImage = in_array($commentExt, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+                                            $commentAttachmentUrl = Storage::url($comment->attachment_path);
+                                        @endphp
+                                        <div class="mt-2.5">
+                                            @if($commentIsImage)
+                                                <div class="inline-block space-y-1.5">
+                                                    <div class="relative group cursor-pointer inline-block" onclick="openImageModal('{{ $commentAttachmentUrl }}')">
+                                                        <img src="{{ $commentAttachmentUrl }}" alt="Bukti {{ $comment->type_label }}"
+                                                            class="max-h-44 rounded-lg border border-gray-200 shadow-xs hover:shadow-md transition-shadow object-contain">
+                                                    </div>
+                                                    <div>
+                                                        <a href="{{ $commentAttachmentUrl }}" target="_blank" download
+                                                            class="inline-flex items-center text-xs text-primary-600 hover:text-primary-700 font-medium">
+                                                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                                            </svg>
+                                                            Unduh Bukti Gambar
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            @else
+                                                <a href="{{ $commentAttachmentUrl }}" target="_blank"
+                                                    class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg text-xs text-gray-700 font-medium transition-colors">
+                                                    <svg class="w-4 h-4 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                                    </svg>
+                                                    Lihat / Unduh Dokumen Bukti
+                                                </a>
+                                            @endif
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         @endforeach

@@ -14,6 +14,7 @@ class CaseFollowUp extends Model
         'type',
         'notes',
         'action_taken',
+        'attachment_path',
         'next_steps',
         'next_follow_up_date',
     ];

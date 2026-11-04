@@ -87,6 +87,24 @@
                                 @if($event['data']->action_taken)
                                 <p class="text-xs text-gray-500 mt-1"><strong>Aksi:</strong> {{ $event['data']->action_taken }}</p>
                                 @endif
+                                @if($event['data']->attachment_path)
+                                    @php
+                                        $fuExt = strtolower(pathinfo($event['data']->attachment_path, PATHINFO_EXTENSION));
+                                        $fuIsImage = in_array($fuExt, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+                                        $fuUrl = Storage::url($event['data']->attachment_path);
+                                    @endphp
+                                    <div class="mt-2">
+                                        @if($fuIsImage)
+                                            <a href="{{ $fuUrl }}" target="_blank" class="inline-block">
+                                                <img src="{{ $fuUrl }}" alt="Bukti Tindak Lanjut" class="max-h-40 rounded-lg border border-gray-200 shadow-xs object-contain">
+                                            </a>
+                                        @else
+                                            <a href="{{ $fuUrl }}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg text-xs text-primary-600 font-medium">
+                                                Lihat Dokumen Bukti Tindak Lanjut
+                                            </a>
+                                        @endif
+                                    </div>
+                                @endif
                                 @if($event['data']->next_steps)
                                 <p class="text-xs text-gray-500"><strong>Langkah Selanjutnya:</strong> {{ $event['data']->next_steps }}</p>
                                 @endif
@@ -291,7 +309,7 @@
                     </button>
                 </div>
             </div>
-            <form method="POST" action="{{ route('student-cases.follow-ups.store', $studentCase) }}" class="p-6 space-y-4">
+            <form method="POST" action="{{ route('student-cases.follow-ups.store', $studentCase) }}" enctype="multipart/form-data" class="p-6 space-y-4">
                 @csrf
                 <div class="grid grid-cols-2 gap-4">
                     <div>
@@ -314,9 +332,15 @@
                         class="w-full px-4 py-2 border border-gray-200 rounded-lg"></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Aksi yang Diambil</label>
-                    <textarea name="action_taken" rows="2" placeholder="Tindakan yang sudah dilakukan..."
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Aksi / Solusi yang Diambil</label>
+                    <textarea name="action_taken" rows="2" placeholder="Tindakan atau solusi yang sudah dilakukan..."
                         class="w-full px-4 py-2 border border-gray-200 rounded-lg"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Lampiran Bukti Tindak Lanjut / Aksi (Opsional)</label>
+                    <input type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf"
+                        class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100">
+                    <p class="text-xs text-gray-500 mt-1">Format JPG, PNG, WEBP, atau PDF (maks. 5MB)</p>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Langkah Selanjutnya</label>

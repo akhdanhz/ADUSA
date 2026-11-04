@@ -11,6 +11,7 @@ class ReportComment extends Model
         'report_id',
         'user_id',
         'content',
+        'attachment_path',
         'type',
         'is_private',
     ];
