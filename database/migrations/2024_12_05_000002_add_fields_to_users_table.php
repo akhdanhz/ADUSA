@@ -18,7 +18,7 @@ return new class extends Migration
                 'super_admin',
                 'admin_tenant', 
                 'pimpinan',
-                'konselor',
+                'staf_kemahasiswaan',
                 'dosen',
                 'mahasiswa'
             ])->default('mahasiswa')->after('username');

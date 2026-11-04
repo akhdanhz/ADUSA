@@ -11,7 +11,7 @@ return new class extends Migration
      * Run the migrations.
      * 
      * 1. Change role column from ENUM to VARCHAR first
-     * 2. Rename roles: konselor -> staf_kemahasiswaan, pimpinan -> pimpinan
+     * 2. (Role names already use the new values; nothing to rename)
      * 3. Create lecturer_cases table
      * 4. Create case_lecturer_reports pivot table
      * 5. Create case_lecturer_follow_ups table
@@ -24,9 +24,7 @@ return new class extends Migration
             DB::statement("ALTER TABLE users MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'mahasiswa'");
         }
 
-        // Step 2: Update existing user roles
-        DB::statement("UPDATE users SET role = 'staf_kemahasiswaan' WHERE role = 'konselor'");
-        DB::statement("UPDATE users SET role = 'pimpinan' WHERE role = 'pimpinan'");
+        // Step 2: Roles are already created with the new names (staf_kemahasiswaan, pimpinan); no legacy role data to update.
 
         // Step 3: Create lecturer_cases table (without foreign keys first to avoid MySQL 8 errno:168)
         Schema::create('lecturer_cases', function (Blueprint $table) {
@@ -102,8 +100,5 @@ return new class extends Migration
         Schema::dropIfExists('case_lecturer_reports');
         Schema::dropIfExists('lecturer_cases');
 
-        // Revert role names
-        DB::statement("UPDATE users SET role = 'konselor' WHERE role = 'staf_kemahasiswaan'");
-        DB::statement("UPDATE users SET role = 'pimpinan' WHERE role = 'pimpinan'");
     }
 };
