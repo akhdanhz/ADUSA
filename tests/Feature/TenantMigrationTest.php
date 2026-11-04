@@ -188,3 +188,4 @@ class TenantMigrationTest extends TestCase
         $this->get('/dashboard/siswa')->assertStatus(301)->assertRedirect('/dashboard/mahasiswa');
     }
 }
+
