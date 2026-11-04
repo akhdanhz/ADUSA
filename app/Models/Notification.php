@@ -66,7 +66,7 @@ class Notification extends Model
      */
     public static function notifyReportSubmitted(Report $report): void
     {
-        // Notify tenant admins and BK lecturers
+        // Notify tenant admins and staf_kemahasiswaan
         $users = User::where('tenant_id', $report->tenant_id)
             ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
             ->where('id', '!=', $report->user_id)

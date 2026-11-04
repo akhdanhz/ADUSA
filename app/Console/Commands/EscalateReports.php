@@ -42,7 +42,7 @@ class EscalateReports extends Command
             ->get();
 
         foreach ($pendingReports as $report) {
-            $hoursElapsed = now()->diffInHours($report->created_at);
+            $hoursElapsed = (int) $report->created_at->diffInHours(now()); // Carbon 3: signed result, so measure created_at -> now
             $currentLevel = $report->escalation_level;
 
             // Check if report should be escalated to next level
@@ -92,7 +92,7 @@ class EscalateReports extends Command
         }
 
         // Send email notification for escalated report
-        $hoursPending = now()->diffInHours($report->created_at);
+        $hoursPending = (int) $report->created_at->diffInHours(now());
         \App\Services\EmailService::notifyReportEscalated($report, $hoursPending);
 
         Log::warning("Report escalated", [
@@ -114,7 +114,7 @@ class EscalateReports extends Command
             // Level 1: Notify all staf_kemahasiswaan and admin_tenant
             $query->whereIn('role', ['staf_kemahasiswaan', 'admin_tenant']);
         } else {
-            // Level 2: Notify pimpinan (Pimpinan) and admin_tenant
+            // Level 2: Notify pimpinan and admin_tenant
             $query->whereIn('role', ['pimpinan', 'admin_tenant']);
         }
 
@@ -138,7 +138,7 @@ class EscalateReports extends Command
      */
     protected function getEscalationMessage(Report $report, int $level): string
     {
-        $hours = now()->diffInHours($report->created_at);
+        $hours = (int) $report->created_at->diffInHours(now());
         
         return match ($level) {
             1 => "Laporan \"{$report->title}\" sudah menunggu {$hours} jam tanpa penanganan. Mohon segera ditindaklanjuti.",

@@ -298,6 +298,6 @@ class Report extends Model
      */
     public function getHoursPendingAttribute(): int
     {
-        return (int) now()->diffInHours($this->created_at);
+        return (int) $this->created_at->diffInHours(now());
     }
 }

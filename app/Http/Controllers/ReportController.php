@@ -385,7 +385,7 @@ class ReportController extends Controller
             }
         }
 
-        // Send notifications to tenant admins and BK lecturers
+        // Send notifications to tenant admins and staf_kemahasiswaan
         Notification::notifyReportSubmitted($report);
 
         // Send email notifications

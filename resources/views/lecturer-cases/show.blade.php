@@ -265,13 +265,13 @@
                                         ->orderBy('name')
                                         ->get();
                                 @endphp
-                                <option value="">-- Pilih Handler --</option>
+                                <option value="">-- Pilih Penangan --</option>
                                 @foreach($handlers as $handler)
                                     <option value="{{ $handler->id }}">{{ $handler->name }} ({{ $handler->getRoleDisplayName() }})</option>
                                 @endforeach
                             </select>
                             <button type="submit" class="w-full px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-200 transition-colors">
-                                Ubah Handler
+                                Ubah Penangan
                             </button>
                         </div>
                     </form>
