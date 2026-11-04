@@ -11,7 +11,7 @@ class CategoryAssignment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'category',
         'assigned_user_id',
         'is_active',
@@ -22,11 +22,11 @@ class CategoryAssignment extends Model
     ];
 
     /**
-     * Get the school.
+     * Get the tenant.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -38,11 +38,11 @@ class CategoryAssignment extends Model
     }
 
     /**
-     * Get auto-assignment for a category in a school.
+     * Get auto-assignment for a category in a tenant.
      */
-    public static function getAssignedUser(int $schoolId, string $category): ?User
+    public static function getAssignedUser(int $tenantId, string $category): ?User
     {
-        $assignment = self::where('school_id', $schoolId)
+        $assignment = self::where('tenant_id', $tenantId)
             ->where('category', $category)
             ->where('is_active', true)
             ->first();
@@ -53,11 +53,11 @@ class CategoryAssignment extends Model
     /**
      * Set or update auto-assignment for a category.
      */
-    public static function setAssignment(int $schoolId, string $category, ?int $userId): self
+    public static function setAssignment(int $tenantId, string $category, ?int $userId): self
     {
         return self::updateOrCreate(
             [
-                'school_id' => $schoolId,
+                'tenant_id' => $tenantId,
                 'category' => $category,
             ],
             [

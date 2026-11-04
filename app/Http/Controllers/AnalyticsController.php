@@ -16,25 +16,25 @@ class AnalyticsController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $schoolId = $user->school_id;
+        $tenantId = $user->tenant_id;
 
         // Get basic stats
-        $stats = $this->getBasicStats($schoolId);
+        $stats = $this->getBasicStats($tenantId);
         
         // Get reports by category
-        $reportsByCategory = $this->getReportsByCategory($schoolId);
+        $reportsByCategory = $this->getReportsByCategory($tenantId);
         
         // Get reports by status
-        $reportsByStatus = $this->getReportsByStatus($schoolId);
+        $reportsByStatus = $this->getReportsByStatus($tenantId);
         
         // Get reports trend (last 6 months)
-        $reportsTrend = $this->getReportsTrend($schoolId);
+        $reportsTrend = $this->getReportsTrend($tenantId);
         
         // Get classification distribution
-        $classificationStats = $this->getClassificationStats($schoolId);
+        $classificationStats = $this->getClassificationStats($tenantId);
         
         // Get top reporters
-        $topReporters = $this->getTopReporters($schoolId);
+        $topReporters = $this->getTopReporters($tenantId);
 
         return view('analytics.index', compact(
             'stats',
@@ -49,30 +49,30 @@ class AnalyticsController extends Controller
     /**
      * Get basic statistics.
      */
-    private function getBasicStats($schoolId)
+    private function getBasicStats($tenantId)
     {
         $now = Carbon::now();
         $startOfMonth = $now->copy()->startOfMonth();
         $startOfLastMonth = $now->copy()->subMonth()->startOfMonth();
         $endOfLastMonth = $now->copy()->subMonth()->endOfMonth();
 
-        $totalReports = Report::where('school_id', $schoolId)->count();
-        $thisMonthReports = Report::where('school_id', $schoolId)
+        $totalReports = Report::where('tenant_id', $tenantId)->count();
+        $thisMonthReports = Report::where('tenant_id', $tenantId)
             ->where('created_at', '>=', $startOfMonth)
             ->count();
-        $lastMonthReports = Report::where('school_id', $schoolId)
+        $lastMonthReports = Report::where('tenant_id', $tenantId)
             ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
             ->count();
 
-        $pendingReports = Report::where('school_id', $schoolId)
+        $pendingReports = Report::where('tenant_id', $tenantId)
             ->whereIn('status', ['dikirim', 'diproses'])
             ->count();
 
-        $completedReports = Report::where('school_id', $schoolId)
+        $completedReports = Report::where('tenant_id', $tenantId)
             ->where('status', 'selesai')
             ->count();
 
-        $totalUsers = User::where('school_id', $schoolId)->count();
+        $totalUsers = User::where('tenant_id', $tenantId)->count();
         
         $driver = DB::connection()->getDriverName();
         if ($driver === 'sqlite') {
@@ -83,7 +83,7 @@ class AnalyticsController extends Controller
             $avgQuery = 'AVG(DATEDIFF(updated_at, created_at)) as avg_days';
         }
 
-        $avgResolutionDays = Report::where('school_id', $schoolId)
+        $avgResolutionDays = Report::where('tenant_id', $tenantId)
             ->where('status', 'selesai')
             ->whereNotNull('updated_at')
             ->selectRaw($avgQuery)
@@ -107,9 +107,9 @@ class AnalyticsController extends Controller
     /**
      * Get reports grouped by category.
      */
-    private function getReportsByCategory($schoolId)
+    private function getReportsByCategory($tenantId)
     {
-        $reports = Report::where('school_id', $schoolId)
+        $reports = Report::where('tenant_id', $tenantId)
             ->select(DB::raw('LOWER(COALESCE(manual_category, ai_category, category)) as final_category'), DB::raw('count(*) as total'))
             ->groupBy('final_category')
             ->orderByDesc('total')
@@ -145,9 +145,9 @@ class AnalyticsController extends Controller
     /**
      * Get reports grouped by status.
      */
-    private function getReportsByStatus($schoolId)
+    private function getReportsByStatus($tenantId)
     {
-        return Report::where('school_id', $schoolId)
+        return Report::where('tenant_id', $tenantId)
             ->select('status', DB::raw('count(*) as total'))
             ->groupBy('status')
             ->get()
@@ -158,7 +158,7 @@ class AnalyticsController extends Controller
     /**
      * Get reports trend for last 6 months.
      */
-    private function getReportsTrend($schoolId)
+    private function getReportsTrend($tenantId)
     {
         $months = [];
         for ($i = 5; $i >= 0; $i--) {
@@ -178,7 +178,7 @@ class AnalyticsController extends Controller
             $selectMonth = "DATE_FORMAT(created_at, '%Y-%m') as month";
         }
 
-        $reports = Report::where('school_id', $schoolId)
+        $reports = Report::where('tenant_id', $tenantId)
             ->where('created_at', '>=', Carbon::now()->subMonths(6))
             ->select(DB::raw($selectMonth), DB::raw('count(*) as total'))
             ->groupBy('month')
@@ -196,11 +196,11 @@ class AnalyticsController extends Controller
     /**
      * Get classification statistics.
      */
-    private function getClassificationStats($schoolId)
+    private function getClassificationStats($tenantId)
     {
-        $classifications = Report::where('school_id', $schoolId)
+        $classifications = Report::where('tenant_id', $tenantId)
             ->select(
-                DB::raw('COALESCE(manual_classification, ai_classification, "netral") as classification'),
+                DB::raw('COALESCE(manual_sentiment, ai_sentiment, "netral") as classification'),
                 DB::raw('count(*) as total')
             )
             ->groupBy('classification')
@@ -218,9 +218,9 @@ class AnalyticsController extends Controller
     /**
      * Get top reporters (users with most reports).
      */
-    private function getTopReporters($schoolId)
+    private function getTopReporters($tenantId)
     {
-        return Report::where('reports.school_id', $schoolId)
+        return Report::where('reports.tenant_id', $tenantId)
             ->join('users', 'reports.user_id', '=', 'users.id')
             ->select('users.name', 'users.role', DB::raw('count(*) as total'))
             ->groupBy('users.id', 'users.name', 'users.role')
@@ -235,10 +235,10 @@ class AnalyticsController extends Controller
     public function export(Request $request)
     {
         $user = auth()->user();
-        $schoolId = $user->school_id;
+        $tenantId = $user->tenant_id;
         
         $reports = Report::with('user')
-            ->where('school_id', $schoolId)
+            ->where('tenant_id', $tenantId)
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -263,8 +263,8 @@ class AnalyticsController extends Controller
                     $report->title,
                     $report->category,
                     $report->status,
-                    $report->ai_classification,
-                    $report->manual_classification,
+                    $report->ai_sentiment,
+                    $report->manual_sentiment,
                     $report->user->name,
                     $report->created_at->format('d/m/Y H:i'),
                 ]);

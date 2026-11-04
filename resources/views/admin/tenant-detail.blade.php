@@ -1,6 +1,6 @@
-﻿<x-layouts.app title="{{ $school->name }}">
+<x-layouts.app title="{{ $tenant->name }}">
     <div class="mb-6">
-        <a href="{{ route('admin.schools') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
+        <a href="{{ route('admin.tenants') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -8,10 +8,10 @@
         </a>
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $school->name }}</h1>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $tenant->name }}</h1>
                 <p class="text-gray-600 dark:text-gray-400 mt-1">Detail informasi perguruan tinggi</p>
             </div>
-            @if($school->subscription_status === 'suspended')
+            @if($tenant->subscription_status === 'suspended')
             <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-red-100 text-red-700">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
@@ -25,29 +25,29 @@
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Main Info -->
         <div class="lg:col-span-2 space-y-6">
-            <!-- School Info -->
+            <!-- Tenant Info -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Informasi Perguruan Tinggi</h3>
                 <dl class="grid grid-cols-2 gap-4">
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Email</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $school->email }}</dd>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->email }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-gray-500 dark:text-gray-400">NPSN</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $school->npsn ?? '-' }}</dd>
+                        <dt class="text-sm text-gray-500 dark:text-gray-400">Kode PT</dt>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->institution_code ?? '-' }}</dd>
                     </div>
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Telepon</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $school->phone ?? '-' }}</dd>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->phone ?? '-' }}</dd>
                     </div>
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Kota</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $school->city ?? '-' }}, {{ $school->province ?? '-' }}</dd>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->city ?? '-' }}, {{ $tenant->province ?? '-' }}</dd>
                     </div>
                     <div class="col-span-2">
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Alamat</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $school->address ?? '-' }}</dd>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->address ?? '-' }}</dd>
                     </div>
                 </dl>
             </div>
@@ -99,16 +99,16 @@
                 <!-- Manual Update Subscription -->
                 <div class="border-t border-gray-100 dark:border-gray-700 pt-4 mt-4">
                     <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Update Manual</h4>
-                    <form method="POST" action="{{ route('admin.school.update-subscription', $school) }}" class="flex flex-wrap gap-3">
+                    <form method="POST" action="{{ route('admin.tenant.update-subscription', $tenant) }}" class="flex flex-wrap gap-3">
                         @csrf
                         @method('PUT')
                         <select name="subscription_status" class="px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm">
-                            <option value="trial" {{ $school->subscription_status === 'trial' ? 'selected' : '' }}>Trial</option>
-                            <option value="active" {{ $school->subscription_status === 'active' ? 'selected' : '' }}>Active</option>
-                            <option value="expired" {{ $school->subscription_status === 'expired' ? 'selected' : '' }}>Expired</option>
-                            <option value="suspended" {{ $school->subscription_status === 'suspended' ? 'selected' : '' }}>Suspended</option>
+                            <option value="trial" {{ $tenant->subscription_status === 'trial' ? 'selected' : '' }}>Trial</option>
+                            <option value="active" {{ $tenant->subscription_status === 'active' ? 'selected' : '' }}>Active</option>
+                            <option value="expired" {{ $tenant->subscription_status === 'expired' ? 'selected' : '' }}>Expired</option>
+                            <option value="suspended" {{ $tenant->subscription_status === 'suspended' ? 'selected' : '' }}>Suspended</option>
                         </select>
-                        <input type="date" name="trial_ends_at" value="{{ $school->trial_ends_at?->format('Y-m-d') }}" 
+                        <input type="date" name="trial_ends_at" value="{{ $tenant->trial_ends_at?->format('Y-m-d') }}" 
                             class="px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm" placeholder="Trial End Date">
                         <button type="submit" class="btn-secondary text-sm">Update Status</button>
                     </form>
@@ -142,9 +142,9 @@
 
             <!-- Users -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Pengguna ({{ $school->users->count() }})</h3>
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Pengguna ({{ $tenant->users->count() }})</h3>
                 <div class="space-y-3">
-                    @foreach($school->users->take(10) as $user)
+                    @foreach($tenant->users->take(10) as $user)
                     <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
                         <div class="flex items-center">
                             <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-3">
@@ -160,8 +160,8 @@
                         </span>
                     </div>
                     @endforeach
-                    @if($school->users->count() > 10)
-                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center pt-2">... dan {{ $school->users->count() - 10 }} pengguna lainnya</p>
+                    @if($tenant->users->count() > 10)
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center pt-2">... dan {{ $tenant->users->count() - 10 }} pengguna lainnya</p>
                     @endif
                 </div>
             </div>
@@ -190,23 +190,23 @@
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Status Akun</h3>
                 <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
-                    @if($school->subscription_status === 'active') bg-green-100 text-green-700
-                    @elseif($school->subscription_status === 'trial') bg-secondary-100 text-secondary-700
-                    @elseif($school->subscription_status === 'suspended') bg-red-100 text-red-700
+                    @if($tenant->subscription_status === 'active') bg-green-100 text-green-700
+                    @elseif($tenant->subscription_status === 'trial') bg-secondary-100 text-secondary-700
+                    @elseif($tenant->subscription_status === 'suspended') bg-red-100 text-red-700
                     @else bg-gray-100 text-gray-700 @endif">
-                    {{ ucfirst($school->subscription_status) }}
+                    {{ ucfirst($tenant->subscription_status) }}
                 </span>
-                @if($school->trial_ends_at && $school->subscription_status === 'trial')
-                <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Trial berakhir: {{ $school->trial_ends_at->format('d/m/Y') }}</p>
+                @if($tenant->trial_ends_at && $tenant->subscription_status === 'trial')
+                <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Trial berakhir: {{ $tenant->trial_ends_at->format('d/m/Y') }}</p>
                 @endif
                 
-                @if($school->subscription_status === 'suspended' && isset($school->settings['suspended_at']))
+                @if($tenant->subscription_status === 'suspended' && isset($tenant->settings['suspended_at']))
                 <div class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
                     <p class="text-sm text-red-700 dark:text-red-300">
-                        <strong>Dinonaktifkan:</strong> {{ \Carbon\Carbon::parse($school->settings['suspended_at'])->format('d/m/Y H:i') }}
+                        <strong>Dinonaktifkan:</strong> {{ \Carbon\Carbon::parse($tenant->settings['suspended_at'])->format('d/m/Y H:i') }}
                     </p>
-                    @if(isset($school->settings['suspended_reason']))
-                    <p class="text-sm text-red-600 dark:text-red-400 mt-1">{{ $school->settings['suspended_reason'] }}</p>
+                    @if(isset($tenant->settings['suspended_reason']))
+                    <p class="text-sm text-red-600 dark:text-red-400 mt-1">{{ $tenant->settings['suspended_reason'] }}</p>
                     @endif
                 </div>
                 @endif
@@ -218,7 +218,7 @@
                 <div class="space-y-3">
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Total Pengguna</span>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $school->users->count() }}</span>
+                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->users->count() }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Total Laporan</span>
@@ -226,11 +226,11 @@
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Langganan</span>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $school->subscriptions->count() }}</span>
+                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->subscriptions->count() }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Terdaftar</span>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $school->created_at->format('d/m/Y') }}</span>
+                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->created_at->format('d/m/Y') }}</span>
                     </div>
                 </div>
             </div>
@@ -239,8 +239,8 @@
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aksi</h3>
                 
-                @if($school->subscription_status === 'suspended')
-                <form method="POST" action="{{ route('admin.school.toggle-status', $school) }}" class="mb-3">
+                @if($tenant->subscription_status === 'suspended')
+                <form method="POST" action="{{ route('admin.tenant.toggle-status', $tenant) }}" class="mb-3">
                     @csrf
                     <input type="hidden" name="action" value="activate">
                     <button type="submit" class="w-full btn-primary flex items-center justify-center">
@@ -268,7 +268,7 @@
             <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Nonaktifkan Perguruan Tinggi</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">Perguruan Tinggi ini tidak akan dapat mengakses sistem selama dinonaktifkan.</p>
             
-            <form method="POST" action="{{ route('admin.school.toggle-status', $school) }}">
+            <form method="POST" action="{{ route('admin.tenant.toggle-status', $tenant) }}">
                 @csrf
                 <input type="hidden" name="action" value="suspend">
                 

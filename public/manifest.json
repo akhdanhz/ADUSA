@@ -1,7 +1,7 @@
 {
     "name": "ADUSA - Pengaduan dan Sampaikan Aspirasi",
     "short_name": "ADUSA",
-    "description": "Platform pelaporan digital untuk sekolah dengan AI-powered sentiment analysis",
+    "description": "Platform pelaporan digital untuk kampus dengan AI-powered sentiment analysis",
     "start_url": "/dashboard",
     "display": "standalone",
     "background_color": "#ffffff",

@@ -32,14 +32,14 @@ class CheckSubscription
         }
 
         // Check subscription status
-        if ($user && $user->school) {
-            $school = $user->school;
+        if ($user && $user->tenant) {
+            $tenant = $user->tenant;
             $isExpired = false;
             $reason = '';
             
             // Check if trial is still active
-            if ($school->subscription_status === 'trial') {
-                if ($school->trial_ends_at && $school->trial_ends_at->isFuture()) {
+            if ($tenant->subscription_status === 'trial') {
+                if ($tenant->trial_ends_at && $tenant->trial_ends_at->isFuture()) {
                     session()->forget(['subscription_expired', 'subscription_expired_reason']);
                     return $next($request);
                 }
@@ -47,7 +47,7 @@ class CheckSubscription
                 $reason = 'trial_expired';
             } else {
                 // Check if has active subscription
-                $activeSubscription = $school->subscriptions()
+                $activeSubscription = $tenant->subscriptions()
                     ->where('status', 'active')
                     ->where('expires_at', '>', now())
                     ->first();
@@ -62,7 +62,7 @@ class CheckSubscription
             
             // Handle expired subscription based on user role
             if ($isExpired) {
-                $isAdmin = $user->role === 'admin_sekolah';
+                $isAdmin = $user->role === 'admin_tenant';
                 
                 // Admin users: Allow full access but set expired flag for dashboard message
                 if ($isAdmin) {
@@ -82,7 +82,7 @@ class CheckSubscription
                 session(['subscription_expired' => true, 'subscription_expired_reason' => $reason]);
                 return redirect()
                     ->route('dashboard')
-                    ->with('error', 'Paket langganan telah berakhir. Hubungi admin sekolah Anda untuk membeli paket.');
+                    ->with('error', 'Paket langganan telah berakhir. Hubungi admin kampus Anda untuk membeli paket.');
             }
         }
 

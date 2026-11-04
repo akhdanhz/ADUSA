@@ -3,16 +3,16 @@
 namespace App\Console\Commands;
 
 use App\Models\Report;
-use App\Models\School;
-use App\Models\SchoolStatistic;
+use App\Models\Tenant;
+use App\Models\TenantStatistic;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
-class AggregateSchoolStatistics extends Command
+class AggregateTenantStatistics extends Command
 {
     protected $signature = 'statistics:aggregate {--period= : Period in YYYY-MM format, defaults to last month}';
 
-    protected $description = 'Aggregate monthly statistics for all schools';
+    protected $description = 'Aggregate monthly statistics for all tenants';
 
     public function handle()
     {
@@ -20,11 +20,11 @@ class AggregateSchoolStatistics extends Command
         
         $this->info("Aggregating statistics for period: {$period}");
 
-        $schools = School::whereIn('subscription_status', ['active', 'trial'])->get();
-        $bar = $this->output->createProgressBar($schools->count());
+        $tenants = Tenant::whereIn('subscription_status', ['active', 'trial'])->get();
+        $bar = $this->output->createProgressBar($tenants->count());
 
-        foreach ($schools as $school) {
-            $this->aggregateForSchool($school, $period);
+        foreach ($tenants as $tenant) {
+            $this->aggregateForTenant($tenant, $period);
             $bar->advance();
         }
 
@@ -35,12 +35,12 @@ class AggregateSchoolStatistics extends Command
         return Command::SUCCESS;
     }
 
-    protected function aggregateForSchool(School $school, string $period): void
+    protected function aggregateForTenant(Tenant $tenant, string $period): void
     {
         $startDate = "{$period}-01";
         $endDate = date('Y-m-t', strtotime($startDate)); // Last day of month
 
-        $reports = Report::where('school_id', $school->id)
+        $reports = Report::where('tenant_id', $tenant->id)
             ->whereBetween('created_at', [$startDate, "{$endDate} 23:59:59"])
             ->get();
 
@@ -50,7 +50,7 @@ class AggregateSchoolStatistics extends Command
         $anonymousReports = $reports->where('is_anonymous', true)->count();
 
         // Calculate average resolution time
-        $avgResolutionHours = Report::where('school_id', $school->id)
+        $avgResolutionHours = Report::where('tenant_id', $tenant->id)
             ->where('status', 'selesai')
             ->whereBetween('created_at', [$startDate, "{$endDate} 23:59:59"])
             ->selectRaw('AVG(TIMESTAMPDIFF(HOUR, created_at, updated_at)) as avg_hours')
@@ -58,12 +58,12 @@ class AggregateSchoolStatistics extends Command
 
         // Count sentiments
         $sentiments = $reports->groupBy(function ($report) {
-            return $report->manual_classification ?? $report->ai_classification ?? 'netral';
+            return $report->manual_sentiment ?? $report->ai_sentiment ?? 'netral';
         });
 
-        SchoolStatistic::updateOrCreate(
+        TenantStatistic::updateOrCreate(
             [
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'period' => $period,
             ],
             [

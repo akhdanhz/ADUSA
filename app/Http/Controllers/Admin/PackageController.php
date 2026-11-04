@@ -419,7 +419,7 @@ class PackageController extends Controller
         $validated = $request->validate([
             'code' => 'required|string',
             'package_id' => 'required|exists:subscription_packages,id',
-            'school_id' => 'required|exists:schools,id',
+            'tenant_id' => 'required|exists:tenants,id',
         ]);
 
         $promotion = Promotion::where('code', strtoupper($validated['code']))->first();
@@ -432,7 +432,7 @@ class PackageController extends Controller
             return response()->json(['valid' => false, 'message' => 'Kode promo sudah tidak berlaku.']);
         }
 
-        if (!$promotion->canBeUsedBy($validated['school_id'])) {
+        if (!$promotion->canBeUsedBy($validated['tenant_id'])) {
             return response()->json(['valid' => false, 'message' => 'Anda sudah menggunakan kode promo ini.']);
         }
 

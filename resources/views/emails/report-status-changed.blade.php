@@ -59,7 +59,7 @@
         </div>
         <div class="footer">
             <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
-            <p>{{ $report->school->name ?? 'ADUSA' }}</p>
+            <p>{{ $report->tenant->name ?? 'ADUSA' }}</p>
         </div>
     </div>
 </body>

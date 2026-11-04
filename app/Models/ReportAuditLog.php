@@ -13,7 +13,7 @@ class ReportAuditLog extends Model
     protected $fillable = [
         'report_id',
         'user_id',
-        'school_id',
+        'tenant_id',
         'action',
         'description',
         'metadata',
@@ -43,11 +43,11 @@ class ReportAuditLog extends Model
     }
 
     /**
-     * Get the school.
+     * Get the tenant.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -63,7 +63,7 @@ class ReportAuditLog extends Model
         return self::create([
             'report_id' => $report->id,
             'user_id' => $user->id,
-            'school_id' => $report->school_id,
+            'tenant_id' => $report->tenant_id,
             'action' => $action,
             'description' => $description,
             'metadata' => $metadata,

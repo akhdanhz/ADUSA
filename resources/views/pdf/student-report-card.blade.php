@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -134,9 +134,9 @@
 <body>
     <div class="header">
         <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">ADUSA - Sistem Pelaporan Digital</p>
-        <h1>{{ $school->name }}</h1>
+        <h1>{{ $tenant->name }}</h1>
         <h2>Raport Perilaku Mahasiswa</h2>
-        <p>{{ $school->address ?? 'Alamat Perguruan Tinggi' }}</p>
+        <p>{{ $tenant->address ?? 'Alamat Perguruan Tinggi' }}</p>
     </div>
 
     <div class="section">
@@ -148,7 +148,7 @@
             </div>
             <div class="info-row">
                 <div class="info-label">NIM</div>
-                <div class="info-value">: {{ $user->nip_nisn ?? '-' }}</div>
+                <div class="info-value">: {{ $user->identity_number ?? '-' }}</div>
             </div>
             <div class="info-row">
                 <div class="info-label">Email</div>
@@ -227,7 +227,7 @@
         
         <div class="signature-box">
             <p>{{ now()->translatedFormat('d F Y') }}</p>
-            <p>Dosen BK / Wali Kelas</p>
+            <p>Dosen BK / Dosen Wali</p>
             <div class="signature-line"></div>
             <p>(_______________________)</p>
         </div>

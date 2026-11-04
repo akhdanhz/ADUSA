@@ -80,7 +80,7 @@ class EscalateReports extends Command
         foreach ($recipients as $recipient) {
             \App\Models\Notification::create([
                 'user_id' => $recipient->id,
-                'school_id' => $report->school_id,
+                'tenant_id' => $report->tenant_id,
                 'title' => $this->getEscalationTitle($level),
                 'message' => $this->getEscalationMessage($report, $level),
                 'type' => 'escalation',
@@ -97,7 +97,7 @@ class EscalateReports extends Command
 
         Log::warning("Report escalated", [
             'report_id' => $report->id,
-            'school_id' => $report->school_id,
+            'tenant_id' => $report->tenant_id,
             'level' => $level,
             'hours_pending' => $hoursPending,
         ]);
@@ -108,14 +108,14 @@ class EscalateReports extends Command
      */
     protected function getEscalationRecipients(Report $report, int $level): \Illuminate\Support\Collection
     {
-        $query = User::where('school_id', $report->school_id);
+        $query = User::where('tenant_id', $report->tenant_id);
 
         if ($level === 1) {
-            // Level 1: Notify all staf_kesiswaan and admin_sekolah
-            $query->whereIn('role', ['staf_kesiswaan', 'admin_sekolah']);
+            // Level 1: Notify all staf_kemahasiswaan and admin_tenant
+            $query->whereIn('role', ['staf_kemahasiswaan', 'admin_tenant']);
         } else {
-            // Level 2: Notify manajemen_sekolah (Kepala Sekolah) and admin_sekolah
-            $query->whereIn('role', ['manajemen_sekolah', 'admin_sekolah']);
+            // Level 2: Notify pimpinan (Pimpinan) and admin_tenant
+            $query->whereIn('role', ['pimpinan', 'admin_tenant']);
         }
 
         return $query->get();
@@ -142,7 +142,7 @@ class EscalateReports extends Command
         
         return match ($level) {
             1 => "Laporan \"{$report->title}\" sudah menunggu {$hours} jam tanpa penanganan. Mohon segera ditindaklanjuti.",
-            2 => "PENTING: Laporan \"{$report->title}\" sudah {$hours} jam belum ada tindak lanjut. Eskalasi ke Kepala Sekolah.",
+            2 => "PENTING: Laporan \"{$report->title}\" sudah {$hours} jam belum ada tindak lanjut. Eskalasi ke Pimpinan.",
             default => "Report #{$report->id} has been escalated.",
         };
     }

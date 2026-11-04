@@ -27,7 +27,7 @@ return new class extends Migration
 
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('package_id')->constrained('subscription_packages');
             $table->enum('status', ['pending', 'active', 'expired', 'cancelled'])->default('pending');
             $table->timestamp('starts_at')->nullable();
@@ -40,7 +40,7 @@ return new class extends Migration
 
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('subscription_id')->nullable()->constrained()->onDelete('set null');
             $table->string('invoice_number')->unique();
             $table->decimal('amount', 10, 2);

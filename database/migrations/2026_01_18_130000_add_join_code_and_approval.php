@@ -13,19 +13,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('schools', function (Blueprint $table) {
-            $table->string('join_code', 10)->nullable()->unique()->after('npsn');
+        Schema::table('tenants', function (Blueprint $table) {
+            $table->string('join_code', 10)->nullable()->unique()->after('institution_code');
         });
 
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('is_approved')->default(true)->after('role');
         });
 
-        // Generate join codes for existing schools
-        $schools = DB::table('schools')->get();
-        foreach ($schools as $school) {
+        // Generate join codes for existing tenants
+        $tenants = DB::table('tenants')->get();
+        foreach ($tenants as $tenant) {
             $code = $this->generateUniqueCode();
-            DB::table('schools')->where('id', $school->id)->update(['join_code' => $code]);
+            DB::table('tenants')->where('id', $tenant->id)->update(['join_code' => $code]);
         }
     }
 
@@ -33,7 +33,7 @@ return new class extends Migration
     {
         do {
             $code = strtoupper(Str::random(6));
-        } while (DB::table('schools')->where('join_code', $code)->exists());
+        } while (DB::table('tenants')->where('join_code', $code)->exists());
         
         return $code;
     }
@@ -43,7 +43,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('schools', function (Blueprint $table) {
+        Schema::table('tenants', function (Blueprint $table) {
             $table->dropColumn('join_code');
         });
 

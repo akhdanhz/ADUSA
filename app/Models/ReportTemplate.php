@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ReportTemplate extends Model
 {
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'name',
         'category',
         'title_template',
@@ -26,11 +26,11 @@ class ReportTemplate extends Model
     ];
 
     /**
-     * Get the school that owns this template.
+     * Get the tenant that owns this template.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -50,13 +50,13 @@ class ReportTemplate extends Model
     }
 
     /**
-     * Get templates available for a specific school.
+     * Get templates available for a specific tenant.
      */
-    public static function forSchool($schoolId)
+    public static function forTenant($tenantId)
     {
         return static::active()
-            ->where(function ($q) use ($schoolId) {
-                $q->where('school_id', $schoolId)
+            ->where(function ($q) use ($tenantId) {
+                $q->where('tenant_id', $tenantId)
                   ->orWhere('is_global', true);
             })
             ->orderBy('category')

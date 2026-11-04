@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('package_id')->constrained('subscription_packages')->onDelete('cascade');
             $table->string('order_id')->unique();
             $table->string('snap_token')->nullable();
@@ -32,7 +32,7 @@ return new class extends Migration
             
             $table->index('order_id');
             $table->index('transaction_status');
-            $table->index(['school_id', 'transaction_status']);
+            $table->index(['tenant_id', 'transaction_status']);
         });
     }
 

@@ -146,17 +146,17 @@
                     <p class="text-gray-500 dark:text-gray-400 mb-1">Login Terakhir</p>
                     <p class="font-medium text-gray-900 dark:text-gray-100">{{ now()->translatedFormat('d F Y H:i') }}</p>
                 </div>
-                @if($user->school)
+                @if($user->tenant)
                 <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg md:col-span-2">
                     <p class="text-gray-500 dark:text-gray-400 mb-1">Perguruan Tinggi</p>
-                    <p class="font-medium text-gray-900 dark:text-gray-100">{{ $user->school->name }}</p>
+                    <p class="font-medium text-gray-900 dark:text-gray-100">{{ $user->tenant->name }}</p>
                 </div>
                 @endif
             </div>
         </div>
 
         <!-- Admin-Only Settings -->
-        @if(auth()->user()->hasAnyRole(['admin_sekolah', 'super_admin']))
+        @if(auth()->user()->hasAnyRole(['admin_tenant', 'super_admin']))
         <div class="mt-6">
             <div class="bg-secondary-50 dark:bg-secondary-900/20 border border-secondary-200 dark:border-secondary-700 rounded-xl p-6">
                 <h3 class="text-lg font-semibold text-secondary-800 dark:text-secondary-200 mb-2 flex items-center">
@@ -170,8 +170,8 @@
                     Pengaturan tambahan hanya tersedia untuk administrator.
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    @if(auth()->user()->isAdminSekolah())
-                    <a href="{{ route('school.profile') }}" class="inline-flex items-center px-4 py-2 bg-secondary-600 text-white rounded-lg hover:bg-secondary-700 transition-colors text-sm font-medium">
+                    @if(auth()->user()->isAdminTenant())
+                    <a href="{{ route('tenant.profile') }}" class="inline-flex items-center px-4 py-2 bg-secondary-600 text-white rounded-lg hover:bg-secondary-700 transition-colors text-sm font-medium">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>

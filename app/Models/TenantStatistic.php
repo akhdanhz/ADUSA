@@ -6,12 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class SchoolStatistic extends Model
+class TenantStatistic extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'period',
         'total_reports',
         'resolved_reports',
@@ -34,9 +34,9 @@ class SchoolStatistic extends Model
         'anonymous_reports' => 'integer',
     ];
 
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**

@@ -104,7 +104,7 @@
                 </h4>
 
                 <!-- Comment Form (Staff Only - Public Comments) -->
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.comments.store', $report) }}" class="mb-6">
                         @csrf
                         <input type="hidden" name="is_private" value="0">
@@ -180,7 +180,7 @@
             </div>
 
             <!-- Private Notes Section (Staff Only) -->
-            @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+            @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                 <div class="bg-amber-50 rounded-xl shadow-sm border border-amber-200 p-6">
                     <h4 class="font-medium text-amber-900 mb-4 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -334,7 +334,7 @@
                     {{ ucfirst($report->status) }}
                 </span>
 
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.status', $report) }}" class="mt-4">
                         @csrf
                         @method('PATCH')
@@ -352,7 +352,7 @@
             </div>
 
             <!-- Audit Trail Button (Admin/Manajemen Only) -->
-            @if(in_array($report->urgency, ['critical', 'high']) && (auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah']) || auth()->user()->isSuperAdmin()))
+            @if(in_array($report->urgency, ['critical', 'high']) && (auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']) || auth()->user()->isSuperAdmin()))
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="font-medium text-gray-900">Audit Trail</h4>
@@ -372,7 +372,7 @@
             @endif
 
             <!-- Assignment Card (Staff Only) -->
-            @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+            @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <h4 class="font-medium text-gray-900 mb-4 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -406,8 +406,8 @@
                                 <select name="assigned_to"
                                     class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                     @php
-                                        $staffMembers = \App\Models\User::where('school_id', auth()->user()->school_id)
-                                            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+                                        $staffMembers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
+                                            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
                                             ->where('id', '!=', $report->assigned_to)
                                             ->orderBy('name')
                                             ->get();
@@ -445,8 +445,8 @@
                                     <select name="assigned_to" required
                                         class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                         @php
-                                            $staffMembers = \App\Models\User::where('school_id', auth()->user()->school_id)
-                                                ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+                                            $staffMembers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
+                                                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
                                                 ->orderBy('name')
                                                 ->get();
                                         @endphp
@@ -524,25 +524,25 @@
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-sm text-gray-600">AI Deteksi:</span>
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
-                            @if($report->ai_classification === 'positif') bg-green-100 text-green-700
-                            @elseif($report->ai_classification === 'negatif') bg-red-100 text-red-700
+                            @if($report->ai_sentiment === 'positif') bg-green-100 text-green-700
+                            @elseif($report->ai_sentiment === 'negatif') bg-red-100 text-red-700
                             @else bg-gray-100 text-gray-700 @endif">
-                            {{ ucfirst($report->ai_classification ?? 'Netral') }}
+                            {{ ucfirst($report->ai_sentiment ?? 'Netral') }}
                         </span>
                     </div>
 
-                    @if($report->manual_classification)
+                    @if($report->manual_sentiment)
                         <div class="flex items-center justify-between">
                             <span class="text-sm text-gray-600">Koreksi Manual:</span>
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
-                                @if($report->manual_classification === 'positif') bg-green-100 text-green-700
-                                @elseif($report->manual_classification === 'negatif') bg-red-100 text-red-700
+                                @if($report->manual_sentiment === 'positif') bg-green-100 text-green-700
+                                @elseif($report->manual_sentiment === 'negatif') bg-red-100 text-red-700
                                 @else bg-gray-100 text-gray-700 @endif">
                                 <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
                                 </svg>
-                                {{ ucfirst($report->manual_classification) }}
+                                {{ ucfirst($report->manual_sentiment) }}
                             </span>
                         </div>
                     @endif
@@ -574,7 +574,7 @@
                     @endif
                 </div>
 
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.classification', $report) }}"
                         class="mt-4 pt-4 border-t border-gray-100 space-y-3">
                         @csrf
@@ -583,14 +583,14 @@
 
                         <div>
                             <label class="block text-sm text-gray-600 mb-1">Sentimen:</label>
-                            <select name="manual_classification"
+                            <select name="manual_sentiment"
                                 class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                 <option value="">-- Biarkan --</option>
-                                <option value="positif" {{ $report->manual_classification === 'positif' ? 'selected' : '' }}>
+                                <option value="positif" {{ $report->manual_sentiment === 'positif' ? 'selected' : '' }}>
                                     Positif</option>
-                                <option value="negatif" {{ $report->manual_classification === 'negatif' ? 'selected' : '' }}>
+                                <option value="negatif" {{ $report->manual_sentiment === 'negatif' ? 'selected' : '' }}>
                                     Negatif</option>
-                                <option value="netral" {{ $report->manual_classification === 'netral' ? 'selected' : '' }}>
+                                <option value="netral" {{ $report->manual_sentiment === 'netral' ? 'selected' : '' }}>
                                     Netral</option>
                             </select>
                         </div>
@@ -630,7 +630,7 @@
                                 <option value="transportasi" {{ $report->manual_category === 'transportasi' ? 'selected' : '' }}>Transportasi</option>
                                 <option value="teknologi" {{ $report->manual_category === 'teknologi' ? 'selected' : '' }}>
                                     Teknologi</option>
-                                <option value="guru" {{ $report->manual_category === 'guru' ? 'selected' : '' }}>Dosen</option>
+                                <option value="dosen" {{ $report->manual_category === 'dosen' ? 'selected' : '' }}>Dosen</option>
                                 <option value="kurikulum" {{ $report->manual_category === 'kurikulum' ? 'selected' : '' }}>
                                     Kurikulum</option>
                                 <option value="perpustakaan" {{ $report->manual_category === 'perpustakaan' ? 'selected' : '' }}>Perpustakaan</option>

@@ -13,7 +13,7 @@ class Report extends Model
     use HasFactory;
 
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'user_id',
         'reported_user_id',
         'assigned_to',
@@ -21,8 +21,8 @@ class Report extends Model
         'content',
         'category',
         'attachment_path',
-        'ai_classification',
-        'manual_classification',
+        'ai_sentiment',
+        'manual_sentiment',
         'ai_category',
         'manual_category',
         'ai_summary',
@@ -44,11 +44,11 @@ class Report extends Model
     ];
 
     /**
-     * Get the school this report belongs to.
+     * Get the tenant this report belongs to.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -109,11 +109,11 @@ class Report extends Model
     }
 
     /**
-     * Get linked teacher cases.
+     * Get linked lecturer cases.
      */
-    public function teacherCases(): BelongsToMany
+    public function lecturerCases(): BelongsToMany
     {
-        return $this->belongsToMany(TeacherCase::class, 'case_teacher_reports')
+        return $this->belongsToMany(LecturerCase::class, 'case_lecturer_reports')
             ->withTimestamps();
     }
 
@@ -130,7 +130,7 @@ class Report extends Model
      */
     public function getClassification(): ?string
     {
-        return $this->manual_classification ?? $this->ai_classification;
+        return $this->manual_sentiment ?? $this->ai_sentiment;
     }
 
     /**
@@ -146,7 +146,7 @@ class Report extends Model
      */
     public function isClassificationCorrected(): bool
     {
-        return $this->manual_classification !== null;
+        return $this->manual_sentiment !== null;
     }
 
     /**
@@ -217,7 +217,7 @@ class Report extends Model
         }
 
         // Get classification (manual takes precedence over AI)
-        $classification = $this->manual_classification ?? $this->ai_classification ?? 'netral';
+        $classification = $this->manual_sentiment ?? $this->ai_sentiment ?? 'netral';
 
         // Update each accused user's index
         foreach ($this->accusedUsers as $accusedUser) {
@@ -230,12 +230,12 @@ class Report extends Model
     }
 
     /**
-     * Check if any accused is a teacher (for visibility filtering).
+     * Check if any accused is a lecturer (for visibility filtering).
      */
-    public function hasTeacherAccused(): bool
+    public function hasLecturerAccused(): bool
     {
         return $this->accusedUsers()
-            ->whereIn('role', ['guru', 'staf_kesiswaan'])
+            ->whereIn('role', ['dosen', 'staf_kemahasiswaan'])
             ->exists();
     }
 
@@ -245,7 +245,7 @@ class Report extends Model
     public function hasStudentAccused(): bool
     {
         return $this->accusedUsers()
-            ->where('role', 'siswa')
+            ->where('role', 'mahasiswa')
             ->exists();
     }
 
@@ -280,8 +280,8 @@ class Report extends Model
     {
         return match ($this->escalation_level) {
             0 => null,
-            1 => 'Eskalasi ke Staf Kesiswaan',
-            2 => 'Eskalasi ke Kepala Sekolah',
+            1 => 'Eskalasi ke Staf Kemahasiswaan',
+            2 => 'Eskalasi ke Pimpinan',
             default => null,
         };
     }

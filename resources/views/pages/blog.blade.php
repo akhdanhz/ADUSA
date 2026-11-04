@@ -92,7 +92,7 @@
                 <div class="grid md:grid-cols-2 gap-8 p-8">
                     <div class="rounded-2xl overflow-hidden h-64 md:h-auto relative">
                         <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop" 
-                             alt="Modern School Reporting" 
+                             alt="Modern Tenant Reporting" 
                              class="absolute inset-0 w-full h-full object-cover">
                     </div>
                     <div class="flex flex-col justify-center">
@@ -208,7 +208,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">ï¿½ {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

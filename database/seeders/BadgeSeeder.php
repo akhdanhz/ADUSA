@@ -32,8 +32,8 @@ class BadgeSeeder extends Seeder
                 'criteria_value' => 5,
             ],
             [
-                'name' => 'Detektif Sekolah',
-                'slug' => 'school-detective',
+                'name' => 'Detektif Kampus',
+                'slug' => 'tenant-detective',
                 'description' => 'Mengirim 20 laporan',
                 'icon' => '🔍',
                 'color' => 'purple',

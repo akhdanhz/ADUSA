@@ -138,12 +138,12 @@ class SentimentAnalysisService
     protected function buildFullPrompt(string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di sekolah Indonesia.
+Anda adalah sistem AI untuk menganalisis laporan di kampus Indonesia.
 
 Analisis laporan berikut dan berikan:
 1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti laporan. Jangan awali dengan "Laporan" atau "Tentang".
 2. **Sentimen**: positif/negatif/netral
-3. **Kategori**: Pilih SATU dari: [perilaku, akademik, kehadiran, bullying, konseling, kesehatan, fasilitas, prestasi, keamanan, ekstrakurikuler, sosial, keuangan, kebersihan, kantin, transportasi, teknologi, guru, kurikulum, perpustakaan, laboratorium, olahraga, keagamaan, saran, lainnya]
+3. **Kategori**: Pilih SATU dari: [perilaku, akademik, kehadiran, bullying, konseling, kesehatan, fasilitas, prestasi, keamanan, ekstrakurikuler, sosial, keuangan, kebersihan, kantin, transportasi, teknologi, dosen, kurikulum, perpustakaan, laboratorium, olahraga, keagamaan, saran, lainnya]
 4. **Urgency**: Tentukan tingkat urgensi:
    - **critical**: JIKA mengandung ancaman nyawa, bunuh diri, senjata tajam, narkoba, kebakaran, kekerasan fisik berat, pelecehan seksual.
    - **high**: JIKA mengandung bullying verbal parah, pencurian, perkelahian, merokok, bolos massal, kerusakan fasilitas berbahaya.
@@ -195,7 +195,7 @@ PROMPT;
                 'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
                 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
                 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium',
+                'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium',
                 'olahraga', 'keagamaan', 'saran', 'lainnya'
             ];
             $category = strtolower($parsed['category'] ?? 'lainnya');
@@ -244,7 +244,7 @@ PROMPT;
     protected function buildPrompt(string $title, string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di sekolah Indonesia.
+Anda adalah sistem AI untuk menganalisis laporan di kampus Indonesia.
 
 Analisis laporan berikut dan tentukan:
 1. **Sentimen**: Apakah laporan ini bersifat positif, negatif, atau netral?
@@ -259,23 +259,23 @@ Analisis laporan berikut dan tentukan:
    - bullying: Terkait perundungan, intimidasi, kekerasan fisik/verbal
    - konseling: Terkait masalah psikologis, butuh bimbingan, curhat
    - kesehatan: Terkait kesehatan fisik/mental, sakit, izin sakit, P3K
-   - fasilitas: Terkait fasilitas sekolah, kerusakan, saran perbaikan
+   - fasilitas: Terkait fasilitas kampus, kerusakan, saran perbaikan
    - prestasi: Terkait pencapaian, penghargaan, lomba, kejuaraan
-   - keamanan: Terkait keamanan sekolah, kehilangan barang, pencurian
-   - ekstrakurikuler: Terkait kegiatan ekskul, klub, organisasi siswa
-   - sosial: Terkait hubungan sosial, konflik antar siswa, pertemanan
+   - keamanan: Terkait keamanan kampus, kehilangan barang, pencurian
+   - ekstrakurikuler: Terkait kegiatan ekskul, klub, organisasi mahasiswa
+   - sosial: Terkait hubungan sosial, konflik antar mahasiswa, pertemanan
    - keuangan: Terkait SPP, beasiswa, bantuan keuangan, pembayaran
    - kebersihan: Terkait kebersihan lingkungan, sanitasi, sampah
    - kantin: Terkait makanan, harga, kebersihan kantin, jajanan
-   - transportasi: Terkait bus sekolah, antar-jemput, parkir, kendaraan
+   - transportasi: Terkait bus kampus, antar-jemput, parkir, kendaraan
    - teknologi: Terkait internet, komputer, lab IT, e-learning, gadget
-   - guru: Terkait feedback/laporan tentang pengajar, metode mengajar
+   - dosen: Terkait feedback/laporan tentang pengajar, metode mengajar
    - kurikulum: Terkait materi pelajaran, jadwal, ujian, PR
    - perpustakaan: Terkait koleksi buku, layanan perpustakaan, peminjaman
    - laboratorium: Terkait lab IPA, kimia, fisika, komputer, peralatan lab
    - olahraga: Terkait kegiatan olahraga, lapangan, peralatan, cedera
    - keagamaan: Terkait kegiatan rohani, tempat ibadah, toleransi
-   - saran: Saran umum untuk perbaikan sekolah, ide, masukan
+   - saran: Saran umum untuk perbaikan kampus, ide, masukan
    - lainnya: Tidak termasuk kategori di atas
 
 ---
@@ -286,7 +286,7 @@ ISI LAPORAN:
 ---
 
 Berikan jawaban dalam format JSON berikut (HANYA JSON, tanpa teks lain):
-{"sentiment": "positif|negatif|netral", "category": "perilaku|akademik|kehadiran|bullying|konseling|kesehatan|fasilitas|prestasi|keamanan|ekstrakurikuler|sosial|keuangan|kebersihan|kantin|transportasi|teknologi|guru|kurikulum|perpustakaan|laboratorium|olahraga|keagamaan|saran|lainnya", "confidence": 0.0-1.0}
+{"sentiment": "positif|negatif|netral", "category": "perilaku|akademik|kehadiran|bullying|konseling|kesehatan|fasilitas|prestasi|keamanan|ekstrakurikuler|sosial|keuangan|kebersihan|kantin|transportasi|teknologi|dosen|kurikulum|perpustakaan|laboratorium|olahraga|keagamaan|saran|lainnya", "confidence": 0.0-1.0}
 PROMPT;
     }
 
@@ -325,7 +325,7 @@ PROMPT;
                 'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
                 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
                 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium',
+                'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium',
                 'olahraga', 'keagamaan', 'saran', 'lainnya'
             ];
             $category = strtolower($parsed['category'] ?? 'lainnya');
@@ -385,7 +385,7 @@ PROMPT;
 
         try {
             $prompt = <<<PROMPT
-Anda adalah asisten admin sekolah.
+Anda adalah asisten admin kampus.
 Buatlah JUDUL SANGAT SINGKAT (maksimal 5-7 kata) yang merangkum isi laporan berikut.
 Judul harus formal, objektif, dan langsung pada inti masalah.
 Jangan gunakan kata "Laporan" atau "Tentang" di awal.

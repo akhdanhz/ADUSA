@@ -14,9 +14,9 @@ return new class extends Migration
         // Student cases - grouping reports about a specific student
         Schema::create('student_cases', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('student_id')->constrained('users')->onDelete('cascade'); // The student being tracked
-            $table->foreignId('counselor_id')->nullable()->constrained('users')->onDelete('set null'); // Assigned BK teacher
+            $table->foreignId('handler_id')->nullable()->constrained('users')->onDelete('set null'); // Assigned BK lecturer
             $table->string('case_number')->unique(); // e.g., CASE-2024-0001
             $table->string('title');
             $table->text('summary')->nullable();
@@ -27,8 +27,8 @@ return new class extends Migration
             $table->timestamp('resolved_at')->nullable();
             $table->timestamps();
             
-            $table->index(['school_id', 'student_id']);
-            $table->index(['school_id', 'status']);
+            $table->index(['tenant_id', 'student_id']);
+            $table->index(['tenant_id', 'status']);
         });
 
         // Case follow-ups - detailed tracking records
@@ -37,7 +37,7 @@ return new class extends Migration
             $table->foreignId('student_case_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Who created the follow-up
             $table->date('follow_up_date');
-            $table->enum('type', ['meeting', 'phone_call', 'home_visit', 'counseling', 'observation', 'referral', 'other'])->default('meeting');
+            $table->enum('type', ['meeting', 'phone_call', 'field_visit', 'counseling', 'observation', 'referral', 'other'])->default('meeting');
             $table->text('notes');
             $table->text('action_taken')->nullable();
             $table->text('next_steps')->nullable();

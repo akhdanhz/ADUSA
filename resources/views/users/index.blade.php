@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Kelola Pengguna">
+<x-layouts.app title="Kelola Pengguna">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Kelola Pengguna</h1>
@@ -31,10 +31,10 @@
             <div class="sm:w-48">
                 <select name="role" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Peran</option>
-                    <option value="manajemen_sekolah" {{ request('role') == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
-                    <option value="staf_kesiswaan" {{ request('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
-                    <option value="guru" {{ request('role') == 'guru' ? 'selected' : '' }}>Dosen</option>
-                    <option value="siswa" {{ request('role') == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
+                    <option value="pimpinan" {{ request('role') == 'pimpinan' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
+                    <option value="staf_kemahasiswaan" {{ request('role') == 'staf_kemahasiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
+                    <option value="dosen" {{ request('role') == 'dosen' ? 'selected' : '' }}>Dosen</option>
+                    <option value="mahasiswa" {{ request('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
             </div>
             <button type="submit" class="btn-secondary py-2">
@@ -137,9 +137,9 @@
                         </div>
                     </div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ml-2
-                        @if($user->role === 'manajemen_sekolah') bg-purple-100 text-purple-700
-                        @elseif($user->role === 'staf_kesiswaan') bg-primary-100 text-primary-700
-                        @elseif($user->role === 'guru') bg-green-100 text-green-700
+                        @if($user->role === 'pimpinan') bg-purple-100 text-purple-700
+                        @elseif($user->role === 'staf_kemahasiswaan') bg-primary-100 text-primary-700
+                        @elseif($user->role === 'dosen') bg-green-100 text-green-700
                         @else bg-secondary-100 text-secondary-700 @endif">
                         {{ $user->getRoleDisplayName() }}
                     </span>
@@ -147,9 +147,9 @@
                 <div class="flex items-center justify-between text-sm">
                     <div class="text-gray-500">
                         <span class="font-mono">{{ $user->username }}</span>
-                        @if($user->nip_nisn)
+                        @if($user->identity_number)
                             <span class="mx-1">•</span>
-                            <span>{{ $user->nip_nisn }}</span>
+                            <span>{{ $user->identity_number }}</span>
                         @endif
                     </div>
                     <div class="flex items-center gap-1">
@@ -217,9 +217,9 @@
                         </td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                @if($user->role === 'manajemen_sekolah') bg-purple-100 text-purple-700
-                                @elseif($user->role === 'staf_kesiswaan') bg-primary-100 text-primary-700
-                                @elseif($user->role === 'guru') bg-green-100 text-green-700
+                                @if($user->role === 'pimpinan') bg-purple-100 text-purple-700
+                                @elseif($user->role === 'staf_kemahasiswaan') bg-primary-100 text-primary-700
+                                @elseif($user->role === 'dosen') bg-green-100 text-green-700
                                 @else bg-secondary-100 text-secondary-700 @endif">
                                 {{ $user->getRoleDisplayName() }}
                             </span>
@@ -238,7 +238,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4 text-gray-600">
-                            {{ $user->nip_nisn ?? '-' }}
+                            {{ $user->identity_number ?? '-' }}
                         </td>
                         <td class="px-6 py-4 text-right">
                             <div class="flex items-center justify-end space-x-2">

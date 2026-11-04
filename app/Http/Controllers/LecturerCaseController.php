@@ -3,24 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Report;
-use App\Models\TeacherCase;
-use App\Models\CaseTeacherFollowUp;
+use App\Models\LecturerCase;
+use App\Models\CaseLecturerFollowUp;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class TeacherCaseController extends Controller
+class LecturerCaseController extends Controller
 {
     /**
-     * Display a listing of teacher cases.
-     * Access: manajemen_sekolah, admin_sekolah only
+     * Display a listing of lecturer cases.
+     * Access: pimpinan, admin_tenant only
      */
     public function index(Request $request)
     {
         $user = auth()->user();
         
-        $query = TeacherCase::with(['teacher', 'handler', 'school'])
-            ->where('school_id', $user->school_id)
+        $query = LecturerCase::with(['lecturer', 'handler', 'tenant'])
+            ->where('tenant_id', $user->tenant_id)
             ->latest();
 
         // Filter by status
@@ -39,7 +39,7 @@ class TeacherCaseController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                   ->orWhere('case_number', 'like', "%{$search}%")
-                  ->orWhereHas('teacher', function ($q) use ($search) {
+                  ->orWhereHas('lecturer', function ($q) use ($search) {
                       $q->where('name', 'like', "%{$search}%");
                   });
             });
@@ -47,23 +47,23 @@ class TeacherCaseController extends Controller
 
         $cases = $query->paginate(15);
         
-        // Get available reports for creating case (teacher reports - has teacher accused)
-        $availableReports = Report::where('school_id', $user->school_id)
+        // Get available reports for creating case (lecturer reports - has lecturer accused)
+        $availableReports = Report::where('tenant_id', $user->tenant_id)
             ->where('status', '!=', 'selesai')
             ->whereHas('accusedUsers', function ($q) {
-                // Reports about teachers
-                $q->whereIn('role', ['guru', 'staf_kesiswaan']);
+                // Reports about lecturers
+                $q->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
             })
-            ->whereDoesntHave('teacherCases') // Not already in a case
+            ->whereDoesntHave('lecturerCases') // Not already in a case
             ->with('user')
             ->latest()
             ->get();
 
-        return view('teacher-cases.index', compact('cases', 'availableReports'));
+        return view('lecturer-cases.index', compact('cases', 'availableReports'));
     }
 
     /**
-     * Store a newly created teacher case.
+     * Store a newly created lecturer case.
      */
     public function store(Request $request)
     {
@@ -77,9 +77,9 @@ class TeacherCaseController extends Controller
             'report_ids.*' => ['exists:reports,id'],
         ]);
 
-        $case = TeacherCase::create([
-            'school_id' => $user->school_id,
-            'teacher_id' => null, // No longer required
+        $case = LecturerCase::create([
+            'tenant_id' => $user->tenant_id,
+            'lecturer_id' => null, // No longer required
             'handler_id' => $user->id,
             'title' => $validated['title'],
             'summary' => $validated['summary'],
@@ -90,7 +90,7 @@ class TeacherCaseController extends Controller
         // Link selected reports and update their status
         if (!empty($validated['report_ids'])) {
             $reports = Report::whereIn('id', $validated['report_ids'])
-                ->where('school_id', $user->school_id)
+                ->where('tenant_id', $user->tenant_id)
                 ->get();
             
             foreach ($reports as $report) {
@@ -102,43 +102,43 @@ class TeacherCaseController extends Controller
             }
         }
 
-        return redirect()->route('teacher-cases.show', $case)
-            ->with('success', 'Kasus guru baru berhasil dibuat.');
+        return redirect()->route('lecturer-cases.show', $case)
+            ->with('success', 'Kasus dosen baru berhasil dibuat.');
     }
 
     /**
-     * Display the specified teacher case.
+     * Display the specified lecturer case.
      */
-    public function show(TeacherCase $teacherCase)
+    public function show(LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        $teacherCase->load(['teacher', 'handler', 'reports.user', 'followUps.conductor']);
+        $lecturerCase->load(['lecturer', 'handler', 'reports.user', 'followUps.conductor']);
 
         // Get unlinked reports (not yet linked to this case)
-        $availableReports = Report::where('school_id', $user->school_id)
-            ->whereDoesntHave('teacherCases', function ($query) use ($teacherCase) {
-                $query->where('teacher_case_id', $teacherCase->id);
+        $availableReports = Report::where('tenant_id', $user->tenant_id)
+            ->whereDoesntHave('lecturerCases', function ($query) use ($lecturerCase) {
+                $query->where('lecturer_case_id', $lecturerCase->id);
             })
             ->latest()
             ->limit(20)
             ->get();
 
-        return view('teacher-cases.show', compact('teacherCase', 'availableReports'));
+        return view('lecturer-cases.show', compact('lecturerCase', 'availableReports'));
     }
 
     /**
-     * Update the specified teacher case.
+     * Update the specified lecturer case.
      */
-    public function update(Request $request, TeacherCase $teacherCase)
+    public function update(Request $request, LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -151,33 +151,33 @@ class TeacherCaseController extends Controller
 
         // Don't allow changing status to resolved without resolution notes
         if (isset($validated['status']) && in_array($validated['status'], ['resolved', 'closed'])) {
-            if (empty($teacherCase->resolution_notes)) {
+            if (empty($lecturerCase->resolution_notes)) {
                 return back()->with('error', 'Mohon lengkapi catatan penyelesaian terlebih dahulu.');
             }
         }
 
-        $teacherCase->update($validated);
+        $lecturerCase->update($validated);
 
         return back()->with('success', 'Kasus berhasil diperbarui.');
     }
 
     /**
-     * Resolve a teacher case.
+     * Resolve a lecturer case.
      */
-    public function resolve(Request $request, TeacherCase $teacherCase)
+    public function resolve(Request $request, LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
         $validated = $request->validate([
             'resolution_notes' => ['required', 'string', 'max:2000'],
-            'resolution_outcome' => ['required', Rule::in(array_keys(TeacherCase::OUTCOMES))],
+            'resolution_outcome' => ['required', Rule::in(array_keys(LecturerCase::OUTCOMES))],
         ]);
 
-        $teacherCase->update([
+        $lecturerCase->update([
             'resolution_notes' => $validated['resolution_notes'],
             'resolution_outcome' => $validated['resolution_outcome'],
             'status' => 'resolved',
@@ -185,7 +185,7 @@ class TeacherCaseController extends Controller
         ]);
 
         // Auto-complete all linked reports and update indexes
-        foreach ($teacherCase->reports as $report) {
+        foreach ($lecturerCase->reports as $report) {
             if ($report->status !== 'selesai') {
                 $report->update(['status' => 'selesai']);
                 // Update accused indexes when report is completed
@@ -197,18 +197,18 @@ class TeacherCaseController extends Controller
     }
 
     /**
-     * Add a follow-up to a teacher case.
+     * Add a follow-up to a lecturer case.
      */
-    public function addFollowUp(Request $request, TeacherCase $teacherCase)
+    public function addFollowUp(Request $request, LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
         $validated = $request->validate([
-            'type' => ['required', Rule::in(array_keys(CaseTeacherFollowUp::TYPES))],
+            'type' => ['required', Rule::in(array_keys(CaseLecturerFollowUp::TYPES))],
             'follow_up_date' => ['required', 'date'],
             'notes' => ['required', 'string', 'max:2000'],
             'outcome' => ['nullable', 'string', 'max:500'],
@@ -216,27 +216,27 @@ class TeacherCaseController extends Controller
             'next_follow_up_date' => ['nullable', 'date', 'after:today'],
         ]);
 
-        $teacherCase->followUps()->create([
+        $lecturerCase->followUps()->create([
             'conducted_by' => $user->id,
             ...$validated,
         ]);
 
         // Update case status to in_progress if it was open
-        if ($teacherCase->status === 'open') {
-            $teacherCase->update(['status' => 'in_progress']);
+        if ($lecturerCase->status === 'open') {
+            $lecturerCase->update(['status' => 'in_progress']);
         }
 
         return back()->with('success', 'Catatan tindak lanjut berhasil ditambahkan.');
     }
 
     /**
-     * Link a report to a teacher case.
+     * Link a report to a lecturer case.
      */
-    public function linkReport(Request $request, TeacherCase $teacherCase)
+    public function linkReport(Request $request, LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -244,12 +244,12 @@ class TeacherCaseController extends Controller
             'report_id' => ['required', 'exists:reports,id'],
         ]);
 
-        // Verify report belongs to same school
+        // Verify report belongs to same tenant
         $report = Report::where('id', $validated['report_id'])
-            ->where('school_id', $user->school_id)
+            ->where('tenant_id', $user->tenant_id)
             ->firstOrFail();
 
-        $teacherCase->reports()->syncWithoutDetaching([$report->id]);
+        $lecturerCase->reports()->syncWithoutDetaching([$report->id]);
 
         // Auto-update report status to 'diproses' when linked
         if ($report->status === 'dikirim') {
@@ -260,29 +260,29 @@ class TeacherCaseController extends Controller
     }
 
     /**
-     * Teacher profile with all their cases and reports.
+     * Lecturer profile with all their cases and reports.
      */
-    public function teacherProfile(User $teacher)
+    public function lecturerProfile(User $lecturer)
     {
         $user = auth()->user();
 
-        if ($teacher->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturer->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        // Only allow viewing profiles of teachers/staff
-        if (!in_array($teacher->role, ['guru', 'staf_kesiswaan'])) {
+        // Only allow viewing profiles of lecturers/staff
+        if (!in_array($lecturer->role, ['dosen', 'staf_kemahasiswaan'])) {
             abort(404);
         }
 
-        $cases = TeacherCase::where('teacher_id', $teacher->id)
+        $cases = LecturerCase::where('lecturer_id', $lecturer->id)
             ->with(['handler', 'followUps'])
             ->latest()
             ->get();
 
-        // Get reports where teacher is accused
-        $reports = Report::whereHas('accusedUsers', function ($q) use ($teacher) {
-            $q->where('users.id', $teacher->id);
+        // Get reports where lecturer is accused
+        $reports = Report::whereHas('accusedUsers', function ($q) use ($lecturer) {
+            $q->where('users.id', $lecturer->id);
         })
             ->latest()
             ->get();
@@ -296,22 +296,22 @@ class TeacherCaseController extends Controller
             'negative_reports' => $reports->filter(fn($r) => $r->getClassification() === 'negatif')->count(),
         ];
 
-        return view('teacher-cases.profile', compact('teacher', 'cases', 'reports', 'stats'));
+        return view('lecturer-cases.profile', compact('lecturer', 'cases', 'reports', 'stats'));
     }
 
     /**
      * Reassign case to a different handler.
      */
-    public function reassignCase(Request $request, TeacherCase $teacherCase)
+    public function reassignCase(Request $request, LecturerCase $lecturerCase)
     {
         $user = auth()->user();
 
         // Only admin and manajemen can reassign
-        if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        if ($teacherCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($lecturerCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -319,27 +319,27 @@ class TeacherCaseController extends Controller
             'handler_id' => ['required', 'exists:users,id'],
         ]);
 
-        // Verify new handler is from same school and has appropriate role
+        // Verify new handler is from same tenant and has appropriate role
         $newHandler = User::where('id', $validated['handler_id'])
-            ->where('school_id', $teacherCase->school_id)
-            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah'])
+            ->where('tenant_id', $lecturerCase->tenant_id)
+            ->whereIn('role', ['admin_tenant', 'pimpinan'])
             ->first();
 
         if (!$newHandler) {
             return back()->withErrors(['handler_id' => 'Handler tidak valid atau tidak memiliki akses.']);
         }
 
-        $oldHandlerId = $teacherCase->handler_id;
-        $teacherCase->update(['handler_id' => $validated['handler_id']]);
+        $oldHandlerId = $lecturerCase->handler_id;
+        $lecturerCase->update(['handler_id' => $validated['handler_id']]);
 
         // Notify new handler
         \App\Models\Notification::create([
             'user_id' => $validated['handler_id'],
-            'school_id' => $teacherCase->school_id,
+            'tenant_id' => $lecturerCase->tenant_id,
             'type' => 'case_assigned',
-            'title' => 'Kasus Guru Ditugaskan',
-            'message' => "Anda ditugaskan untuk menangani kasus guru '{$teacherCase->title}'",
-            'data' => ['case_id' => $teacherCase->id],
+            'title' => 'Kasus Dosen Ditugaskan',
+            'message' => "Anda ditugaskan untuk menangani kasus dosen '{$lecturerCase->title}'",
+            'data' => ['case_id' => $lecturerCase->id],
         ]);
 
         return back()->with('success', 'Kasus berhasil ditugaskan ulang ke ' . $newHandler->name);

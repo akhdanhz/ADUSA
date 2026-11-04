@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -113,15 +113,15 @@
         <div class="stats-grid">
             <div class="stats-row">
                 <div class="stat-box">
-                    <div class="value">{{ $stats['total_schools'] }}</div>
+                    <div class="value">{{ $stats['total_tenants'] }}</div>
                     <div class="label">Total Perguruan Tinggi</div>
                 </div>
                 <div class="stat-box">
-                    <div class="value">{{ $stats['active_schools'] }}</div>
+                    <div class="value">{{ $stats['active_tenants'] }}</div>
                     <div class="label">Perguruan Tinggi Aktif</div>
                 </div>
                 <div class="stat-box">
-                    <div class="value">{{ $stats['trial_schools'] }}</div>
+                    <div class="value">{{ $stats['trial_tenants'] }}</div>
                     <div class="label">Trial</div>
                 </div>
                 <div class="stat-box">
@@ -163,21 +163,21 @@
                 <tr>
                     <th>No</th>
                     <th>Nama Perguruan Tinggi</th>
-                    <th>NPSN</th>
+                    <th>Kode PT</th>
                     <th>Jumlah User</th>
                     <th>Jumlah Laporan</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($topSchools as $index => $school)
+                @foreach($topTenants as $index => $tenant)
                 <tr>
                     <td>{{ $index + 1 }}</td>
-                    <td>{{ $school->name }}</td>
-                    <td>{{ $school->npsn ?? '-' }}</td>
-                    <td>{{ $school->users_count }}</td>
-                    <td>{{ $school->reports_count }}</td>
-                    <td>{{ ucfirst($school->subscription_status) }}</td>
+                    <td>{{ $tenant->name }}</td>
+                    <td>{{ $tenant->institution_code ?? '-' }}</td>
+                    <td>{{ $tenant->users_count }}</td>
+                    <td>{{ $tenant->reports_count }}</td>
+                    <td>{{ ucfirst($tenant->subscription_status) }}</td>
                 </tr>
                 @endforeach
             </tbody>

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\School;
+use App\Models\Tenant;
 use App\Models\Subscription;
 use App\Models\SubscriptionPackage;
 use App\Models\User;
@@ -13,40 +13,40 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-class SchoolController extends Controller
+class TenantController extends Controller
 {
     /**
-     * Show school registration form.
+     * Show tenant registration form.
      */
     public function showRegistrationForm()
     {
-        return view('auth.register-school');
+        return view('auth.register-tenant');
     }
 
     /**
-     * Handle school registration.
+     * Handle tenant registration.
      */
     public function register(Request $request)
     {
         $validated = $request->validate([
-            // School info
-            'school_name' => [
+            // Tenant info
+            'tenant_name' => [
                 'required',
                 'string',
                 'max:100',
             ],
-            'school_email' => [
+            'tenant_email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('schools', 'email'),
+                Rule::unique('tenants', 'email'),
             ],
-            'npsn' => [
+            'institution_code' => [
                 'nullable',
                 'string',
                 'max:20',
                 'regex:/^[0-9]+$/',
-                Rule::unique('schools', 'npsn'),
+                Rule::unique('tenants', 'institution_code'),
             ],
             'phone' => [
                 'nullable',
@@ -99,10 +99,10 @@ class SchoolController extends Controller
                     ->symbols(),
             ],
         ], [
-            'school_name.required' => 'Nama sekolah wajib diisi.',
-            'school_email.unique' => 'Email sekolah sudah terdaftar.',
-            'npsn.regex' => 'NPSN hanya boleh angka.',
-            'npsn.unique' => 'NPSN sudah terdaftar.',
+            'tenant_name.required' => 'Nama kampus wajib diisi.',
+            'tenant_email.unique' => 'Email kampus sudah terdaftar.',
+            'institution_code.regex' => 'Kode PT hanya boleh angka.',
+            'institution_code.unique' => 'Kode PT sudah terdaftar.',
             'phone.regex' => 'Format telepon tidak valid. Contoh: 08123456789 atau +628123456789',
             'admin_name.regex' => 'Nama hanya boleh huruf dan spasi.',
             'admin_username.regex' => 'Username hanya boleh huruf kecil dan angka.',
@@ -120,12 +120,12 @@ class SchoolController extends Controller
             // Get or create trial package
             $trialPackage = SubscriptionPackage::where('is_trial', true)->first();
             
-            // Create school with 7-day trial
+            // Create tenant with 7-day trial
             $trialEndsAt = now()->addDays(7);
-            $school = School::create([
-                'name' => $validated['school_name'],
-                'email' => $validated['school_email'],
-                'npsn' => $validated['npsn'] ?? null,
+            $tenant = Tenant::create([
+                'name' => $validated['tenant_name'],
+                'email' => $validated['tenant_email'],
+                'institution_code' => $validated['institution_code'] ?? null,
                 'phone' => $this->normalizePhone($validated['phone'] ?? null),
                 'address' => $validated['address'] ?? null,
                 'province' => $validated['province'] ?? null,
@@ -138,7 +138,7 @@ class SchoolController extends Controller
             // Create trial subscription record
             if ($trialPackage) {
                 Subscription::create([
-                    'school_id' => $school->id,
+                    'tenant_id' => $tenant->id,
                     'package_id' => $trialPackage->id,
                     'status' => 'active',
                     'starts_at' => now(),
@@ -151,19 +151,19 @@ class SchoolController extends Controller
 
             // Create admin user
             $admin = User::create([
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'name' => $validated['admin_name'],
                 'email' => $validated['admin_email'],
                 'username' => $validated['admin_username'],
                 'password' => Hash::make($validated['admin_password']),
-                'role' => 'admin_sekolah',
+                'role' => 'admin_tenant',
                 'email_verified_at' => now(),
             ]);
 
             DB::commit();
 
             // TODO: Send confirmation email
-            // Mail::to($school->email)->send(new SchoolRegistered($school, $admin));
+            // Mail::to($tenant->email)->send(new TenantRegistered($tenant, $admin));
 
             return redirect()->route('login')
                 ->with('success', 'Pendaftaran berhasil! Silakan login dengan akun admin Anda. Masa percobaan 7 hari dimulai.');
@@ -176,25 +176,25 @@ class SchoolController extends Controller
     }
 
     /**
-     * Show school profile (for admin_sekolah).
+     * Show tenant profile (for admin_tenant).
      */
     public function profile()
     {
-        $school = auth()->user()->school;
-        return view('school.profile', compact('school'));
+        $tenant = auth()->user()->tenant;
+        return view('tenant.profile', compact('tenant'));
     }
 
     /**
-     * Update school profile.
+     * Update tenant profile.
      */
     public function updateProfile(Request $request)
     {
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => ['required', 'email', Rule::unique('schools')->ignore($school->id)],
-            'npsn' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/', Rule::unique('schools')->ignore($school->id)],
+            'email' => ['required', 'email', Rule::unique('tenants')->ignore($tenant->id)],
+            'institution_code' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/', Rule::unique('tenants')->ignore($tenant->id)],
             'phone' => ['nullable', 'string', 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/'],
             'address' => 'nullable|string|max:500',
             'province' => 'nullable|string|max:50',
@@ -209,9 +209,9 @@ class SchoolController extends Controller
             $validated['phone'] = $this->normalizePhone($validated['phone']);
         }
 
-        $school->update($validated);
+        $tenant->update($validated);
 
-        return back()->with('success', 'Profil sekolah berhasil diperbarui.');
+        return back()->with('success', 'Profil kampus berhasil diperbarui.');
     }
 
     /**

@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Backup & Keamanan">
+<x-layouts.app title="Backup & Keamanan">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Backup & Keamanan</h1>
         <p class="text-gray-600 mt-1">Kelola backup data dan pengaturan keamanan</p>
@@ -11,7 +11,7 @@
             <div class="space-y-4">
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                     <span class="text-gray-600">Total Perguruan Tinggi</span>
-                    <span class="font-bold text-gray-900">{{ $stats['total_schools'] }}</span>
+                    <span class="font-bold text-gray-900">{{ $stats['total_tenants'] }}</span>
                 </div>
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                     <span class="text-gray-600">Total Pengguna</span>

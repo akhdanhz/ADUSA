@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('schools', function (Blueprint $table) {
+        Schema::create('tenants', function (Blueprint $table) {
             $table->id();
             $table->string('name', 100);
             $table->string('email')->unique();
-            $table->string('npsn', 20)->unique()->nullable(); // Nomor Pokok Sekolah Nasional
+            $table->string('institution_code', 20)->unique()->nullable(); // Nomor Pokok Kampus Nasional
             $table->string('phone', 20)->nullable();
             $table->text('address')->nullable();
             $table->string('province', 50)->nullable();
@@ -34,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('schools');
+        Schema::dropIfExists('tenants');
     }
 };

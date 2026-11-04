@@ -8,7 +8,7 @@ class AuditLog extends Model
 {
     protected $fillable = [
         'user_id',
-        'school_id',
+        'tenant_id',
         'action',
         'model_type',
         'model_id',
@@ -29,9 +29,9 @@ class AuditLog extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function school()
+    public function tenant()
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -78,7 +78,7 @@ class AuditLog extends Model
         
         return self::create([
             'user_id' => $user?->id,
-            'school_id' => $user?->school_id,
+            'tenant_id' => $user?->tenant_id,
             'action' => $action,
             'model_type' => $model ? get_class($model) : null,
             'model_id' => $model?->id,

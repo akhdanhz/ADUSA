@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\School;
+use App\Models\Tenant;
 use App\Models\SubscriptionPackage;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         // Seed report templates first (global templates)
         // $this->call(ReportTemplateSeeder::class);
-        // Create Super Admin (no school)
+        // Create Super Admin (no tenant)
         User::create([
             'name' => 'Super Admin',
             'email' => 'superadmin@ereport.systems',
@@ -27,11 +27,11 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
 
-        // Create a demo school
-        $school = School::create([
+        // Create a demo tenant
+        $tenant = Tenant::create([
             'name' => 'SMA Negeri 1 Demo',
             'email' => 'admin@sman1demo.sch.id',
-            'npsn' => '12345678',
+            'institution_code' => '12345678',
             'phone' => '+6221123456',
             'address' => 'Jl. Pendidikan No. 1',
             'province' => 'DKI Jakarta',
@@ -39,58 +39,58 @@ class DatabaseSeeder extends Seeder
             'subscription_status' => 'active',
         ]);
 
-        // Create school users
+        // Create tenant users
         User::create([
-            'school_id' => $school->id,
-            'name' => 'Admin Sekolah',
+            'tenant_id' => $tenant->id,
+            'name' => 'Admin Kampus',
             'email' => 'admin@sman1demo.sch.id',
             'username' => 'adminsekolah',
             'password' => Hash::make('Password123!'),
-            'role' => 'admin_sekolah',
+            'role' => 'admin_tenant',
             'email_verified_at' => now(),
         ]);
 
         User::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'name' => 'Dr. Budi Santoso',
             'email' => 'kepsek@sman1demo.sch.id',
             'username' => 'kepalasekolah',
             'password' => Hash::make('Password123!'),
-            'role' => 'manajemen_sekolah',
-            'nip_nisn' => '198501012010011001',
+            'role' => 'pimpinan',
+            'identity_number' => '198501012010011001',
             'email_verified_at' => now(),
         ]);
 
         User::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'name' => 'Ibu Siti Aminah',
             'email' => 'gurubk@sman1demo.sch.id',
             'username' => 'gurubkdemo',
             'password' => Hash::make('Password123!'),
-            'role' => 'staf_kesiswaan',
-            'nip_nisn' => '199001012015012001',
+            'role' => 'staf_kemahasiswaan',
+            'identity_number' => '199001012015012001',
             'email_verified_at' => now(),
         ]);
 
         User::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'name' => 'Pak Ahmad Hidayat',
-            'email' => 'guru@sman1demo.sch.id',
+            'email' => 'dosen@sman1demo.sch.id',
             'username' => 'gurudemo1',
             'password' => Hash::make('Password123!'),
-            'role' => 'guru',
-            'nip_nisn' => '199201012018011001',
+            'role' => 'dosen',
+            'identity_number' => '199201012018011001',
             'email_verified_at' => now(),
         ]);
 
         User::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'name' => 'Andi Pratama',
-            'email' => 'siswa@sman1demo.sch.id',
-            'username' => 'siswademo1',
+            'email' => 'mahasiswa@sman1demo.sch.id',
+            'username' => 'mahasiswademo1',
             'password' => Hash::make('Password123!'),
-            'role' => 'siswa',
-            'nip_nisn' => '0012345678',
+            'role' => 'mahasiswa',
+            'identity_number' => '0012345678',
             'email_verified_at' => now(),
         ]);
 
@@ -113,7 +113,7 @@ class DatabaseSeeder extends Seeder
         SubscriptionPackage::create([
             'name' => 'Starter',
             'slug' => 'starter',
-            'description' => 'Untuk sekolah kecil',
+            'description' => 'Untuk kampus kecil',
             'price' => 99000,
             'duration_days' => 30,
             'max_users' => 25,
@@ -126,7 +126,7 @@ class DatabaseSeeder extends Seeder
         SubscriptionPackage::create([
             'name' => 'Professional',
             'slug' => 'professional',
-            'description' => 'Untuk sekolah menengah',
+            'description' => 'Untuk kampus menengah',
             'price' => 249000,
             'duration_days' => 30,
             'max_users' => 100,
@@ -139,7 +139,7 @@ class DatabaseSeeder extends Seeder
         SubscriptionPackage::create([
             'name' => 'Enterprise',
             'slug' => 'enterprise',
-            'description' => 'Untuk sekolah besar',
+            'description' => 'Untuk kampus besar',
             'price' => 499000,
             'duration_days' => 30,
             'max_users' => 500,

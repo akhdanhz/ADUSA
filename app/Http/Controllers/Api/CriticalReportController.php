@@ -16,7 +16,7 @@ class CriticalReportController extends Controller
         $user = auth()->user();
         
         // Only admins can access this endpoint
-        if (!$user->hasAnyRole(['super_admin', 'admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])) {
+        if (!$user->hasAnyRole(['super_admin', 'admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
             return response()->json(['hasNew' => false, 'reports' => []]);
         }
 
@@ -25,11 +25,11 @@ class CriticalReportController extends Controller
 
         $query = Report::where('urgency', 'critical')
             ->where('created_at', '>', $lastCheck)
-            ->with(['user', 'school']);
+            ->with(['user', 'tenant']);
 
-        // Filter by school for non-super admins
+        // Filter by tenant for non-super admins
         if (!$user->isSuperAdmin()) {
-            $query->where('school_id', $user->school_id);
+            $query->where('tenant_id', $user->tenant_id);
         }
 
         $criticalReports = $query->latest()->get();

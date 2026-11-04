@@ -9,7 +9,7 @@ class PromotionUsage extends Model
 {
     protected $fillable = [
         'promotion_id',
-        'school_id',
+        'tenant_id',
         'subscription_id',
         'discount_amount',
     ];
@@ -23,9 +23,9 @@ class PromotionUsage extends Model
         return $this->belongsTo(Promotion::class);
     }
 
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     public function subscription(): BelongsTo

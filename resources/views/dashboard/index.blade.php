@@ -8,13 +8,13 @@
     @php
         $criticalReports = \App\Models\Report::where('urgency', 'critical')
             ->whereIn('status', ['dikirim', 'diproses', 'ditindaklanjuti'])
-            ->when(!auth()->user()->isSuperAdmin() && auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']), function($q) {
-                return $q->where('school_id', auth()->user()->school_id);
+            ->when(!auth()->user()->isSuperAdmin() && auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']), function($q) {
+                return $q->where('tenant_id', auth()->user()->tenant_id);
             })
             ->get();
     @endphp
 
-    @if($criticalReports->count() > 0 && auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']))
+    @if($criticalReports->count() > 0 && auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']))
     <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-lg animate-pulse">
         <div class="flex">
             <div class="flex-shrink-0">
@@ -174,7 +174,7 @@
             </div>
 
             <!-- Users / Students (Admin Only) -->
-            @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+            @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -375,7 +375,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Aksi Cepat</h2>
             <div class="space-y-3">
-                @if(auth()->user()->hasAnyRole(['guru', 'siswa', 'staf_kesiswaan']))
+                @if(auth()->user()->hasAnyRole(['dosen', 'mahasiswa', 'staf_kemahasiswaan']))
                 <a href="{{ route('reports.create') }}" class="flex items-center p-3 bg-primary-50 dark:bg-primary-900/30 hover:bg-primary-100 dark:hover:bg-primary-900/50 rounded-lg transition-colors">
                     <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -401,7 +401,7 @@
                     </div>
                 </a>
 
-                @if(auth()->user()->isAdminSekolah())
+                @if(auth()->user()->isAdminTenant())
                 <a href="{{ route('users.create') }}" class="flex items-center p-3 bg-purple-50 dark:bg-purple-900/30 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-lg transition-colors">
                     <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

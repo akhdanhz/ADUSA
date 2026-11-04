@@ -1,16 +1,16 @@
-﻿<x-layouts.app title="Laporan">
+<x-layouts.app title="Laporan">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Laporan</h1>
             <p class="text-gray-600 mt-1">
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                     Semua laporan perguruan tinggi
                 @else
                     Laporan yang telah Anda kirim
                 @endif
             </p>
         </div>
-        @if(auth()->user()->hasAnyRole(['guru', 'siswa', 'staf_kesiswaan']))
+        @if(auth()->user()->hasAnyRole(['dosen', 'mahasiswa', 'staf_kemahasiswaan']))
         <a href="{{ route('reports.create') }}" class="btn-primary inline-flex items-center">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -87,7 +87,7 @@
                 </div>
 
                 <!-- Reporter Filter (Admin Only) -->
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
                 <div>
                     <label class="block text-xs font-medium text-gray-500 mb-1">Pelapor</label>
                     <select name="reporter_id" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
@@ -170,13 +170,13 @@
                         </div>
                     </div>
                     <div class="flex flex-col items-end gap-2 shrink-0">
-                        @php $classification = $report->manual_classification ?? $report->ai_classification; @endphp
+                        @php $classification = $report->manual_sentiment ?? $report->ai_sentiment; @endphp
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
                             @if($classification === 'positif') bg-green-100 text-green-700
                             @elseif($classification === 'negatif') bg-red-100 text-red-700
                             @else bg-gray-100 text-gray-700 @endif">
                             {{ ucfirst($classification ?? 'Netral') }}
-                            @if($report->manual_classification)
+                            @if($report->manual_sentiment)
                                 <svg class="w-3 h-3 ml-1" fill="currentColor" viewBox="0 0 20 20" title="Dikoreksi manual">
                                     <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
                                 </svg>
@@ -214,7 +214,7 @@
                             </span>
                         @endif
 
-                        @php $classification = $report->manual_classification ?? $report->ai_classification; @endphp
+                        @php $classification = $report->manual_sentiment ?? $report->ai_sentiment; @endphp
                         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
                             @if($classification === 'positif') bg-green-100 text-green-700
                             @elseif($classification === 'negatif') bg-red-100 text-red-700

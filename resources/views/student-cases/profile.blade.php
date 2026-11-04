@@ -19,7 +19,7 @@
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $student->name }}</h1>
                     <p class="text-gray-500 dark:text-gray-400">{{ $student->username }} • {{ $student->email }}</p>
                     <div class="flex items-center gap-4 mt-2 text-sm">
-                        <span class="text-gray-600 dark:text-gray-400">NIM: {{ $student->nip_nisn ?? '-' }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">NIM: {{ $student->identity_number ?? '-' }}</span>
                         <span class="text-gray-600 dark:text-gray-400">{{ $student->phone ?? '-' }}</span>
                     </div>
                 </div>

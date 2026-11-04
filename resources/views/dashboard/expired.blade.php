@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Langganan Berakhir')
 
@@ -99,10 +99,10 @@
             </div>
             @endif
 
-            <!-- School Info -->
-            @if(auth()->user()->school)
+            <!-- Tenant Info -->
+            @if(auth()->user()->tenant)
             <div class="text-sm text-gray-500 dark:text-gray-400 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
-                <p>Perguruan Tinggi: <span class="font-medium text-gray-700 dark:text-gray-300">{{ auth()->user()->school->name }}</span></p>
+                <p>Perguruan Tinggi: <span class="font-medium text-gray-700 dark:text-gray-300">{{ auth()->user()->tenant->name }}</span></p>
             </div>
             @endif
         </div>

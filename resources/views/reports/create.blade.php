@@ -53,9 +53,9 @@
                         @php
                             $groupedUsers = $reportableUsers->groupBy(function ($user) {
                                 return match ($user->role) {
-                                    'siswa' => 'Mahasiswa',
-                                    'guru' => 'Dosen',
-                                    'staf_kesiswaan' => 'Staf Kemahasiswaan',
+                                    'mahasiswa' => 'Mahasiswa',
+                                    'dosen' => 'Dosen',
+                                    'staf_kemahasiswaan' => 'Staf Kemahasiswaan',
                                     default => 'Lainnya'
                                 };
                             });
@@ -116,7 +116,7 @@
                             <option value="kehadiran"     {{ old('category') == 'kehadiran'     ? 'selected' : '' }}>Kehadiran</option>
                             <option value="prestasi"      {{ old('category') == 'prestasi'      ? 'selected' : '' }}>Prestasi</option>
                             <option value="kurikulum"     {{ old('category') == 'kurikulum'     ? 'selected' : '' }}>Kurikulum</option>
-                            <option value="guru"          {{ old('category') == 'guru'          ? 'selected' : '' }}>Dosen / Tenaga Pengajar</option>
+                            <option value="dosen"          {{ old('category') == 'dosen'          ? 'selected' : '' }}>Dosen / Tenaga Pengajar</option>
                             <option value="laboratorium"  {{ old('category') == 'laboratorium'  ? 'selected' : '' }}>Laboratorium</option>
                             <option value="perpustakaan"  {{ old('category') == 'perpustakaan'  ? 'selected' : '' }}>Perpustakaan</option>
                         </optgroup>

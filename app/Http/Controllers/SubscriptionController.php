@@ -18,7 +18,7 @@ class SubscriptionController extends Controller
      */
     public function index()
     {
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
 
         // Get active packages ordered by sort_order then price
         // Hide trial packages from users who are not eligible
@@ -26,10 +26,10 @@ class SubscriptionController extends Controller
             ->orderBy('sort_order')
             ->orderBy('price')
             ->get()
-            ->filter(function ($package) use ($school) {
+            ->filter(function ($package) use ($tenant) {
                 // Hide trial packages from users who are not eligible
                 $isTrial = $package->is_trial || $package->price == 0;
-                if ($isTrial && !$school->isEligibleForTrial()) {
+                if ($isTrial && !$tenant->isEligibleForTrial()) {
                     return false; // Filter out this package
                 }
                 return true;
@@ -37,7 +37,7 @@ class SubscriptionController extends Controller
             ->values(); // Reset array keys after filter
 
         // Get current active subscription - get the LATEST one to show upgrades correctly
-        $currentSubscription = Subscription::where('school_id', $school->id)
+        $currentSubscription = Subscription::where('tenant_id', $tenant->id)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->with([
@@ -69,27 +69,27 @@ class SubscriptionController extends Controller
 
         // Trial eligibility info
         $trialEligibility = [
-            'is_eligible' => $school->isEligibleForTrial(),
-            'has_used' => $school->hasUsedTrial(),
-            'days_remaining' => $school->getTrialEligibilityDaysRemaining(),
+            'is_eligible' => $tenant->isEligibleForTrial(),
+            'has_used' => $tenant->hasUsedTrial(),
+            'days_remaining' => $tenant->getTrialEligibilityDaysRemaining(),
         ];
 
         // Subscription history
-        $subscriptionHistory = Subscription::where('school_id', $school->id)
+        $subscriptionHistory = Subscription::where('tenant_id', $tenant->id)
             ->with('package')
             ->orderByDesc('created_at')
             ->take(5)
             ->get();
 
         // Payment history - using Transaction model to show recent transactions
-        $paymentHistory = \App\Models\Transaction::where('school_id', $school->id)
+        $paymentHistory = \App\Models\Transaction::where('tenant_id', $tenant->id)
             ->with('package')
             ->orderByDesc('created_at')
             ->take(5)
             ->get();
 
         return view('subscriptions.index', compact(
-            'school',
+            'tenant',
             'packages',
             'currentSubscription',
             'subscriptionInfo',
@@ -104,10 +104,10 @@ class SubscriptionController extends Controller
      */
     public function selectPackage()
     {
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
 
         // Get current active subscription
-        $currentSubscription = Subscription::where('school_id', $school->id)
+        $currentSubscription = Subscription::where('tenant_id', $tenant->id)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->with('package')
@@ -119,15 +119,15 @@ class SubscriptionController extends Controller
             ->orderBy('sort_order')
             ->orderBy('price')
             ->get()
-            ->filter(function ($package) use ($school) {
+            ->filter(function ($package) use ($tenant) {
                 // Hide trial packages from users who are not eligible
                 $isTrial = $package->is_trial || $package->price == 0;
-                if ($isTrial && !$school->isEligibleForTrial()) {
+                if ($isTrial && !$tenant->isEligibleForTrial()) {
                     return false; // Filter out this package
                 }
                 return true;
             })
-            ->map(function ($package) use ($school, $currentSubscription) {
+            ->map(function ($package) use ($tenant, $currentSubscription) {
                 // Check downgrade status
                 $isDowngrade = $currentSubscription && $currentSubscription->isDowngrade($package);
                 $canDowngrade = $currentSubscription ? $currentSubscription->canDowngradeTo($package) : true;
@@ -154,9 +154,9 @@ class SubscriptionController extends Controller
 
         // Trial eligibility info
         $trialEligibility = [
-            'is_eligible' => $school->isEligibleForTrial(),
-            'has_used' => $school->hasUsedTrial(),
-            'days_remaining' => $school->getTrialEligibilityDaysRemaining(),
+            'is_eligible' => $tenant->isEligibleForTrial(),
+            'has_used' => $tenant->hasUsedTrial(),
+            'days_remaining' => $tenant->getTrialEligibilityDaysRemaining(),
         ];
 
         return view('subscriptions.packages', compact('packages', 'currentSubscription', 'trialEligibility'));
@@ -172,7 +172,7 @@ class SubscriptionController extends Controller
                 ->with('error', 'Paket ini tidak tersedia.');
         }
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         $promoDiscount = 0;
         $promoCode = null;
         $appliedPromo = null;
@@ -181,7 +181,7 @@ class SubscriptionController extends Controller
         if ($request->has('promo_code')) {
             $promo = Promotion::where('code', strtoupper($request->promo_code))->first();
 
-            if ($promo && $promo->isValid() && $promo->canBeUsedBy($school->id) && $promo->appliesToPackage($package->id)) {
+            if ($promo && $promo->isValid() && $promo->canBeUsedBy($tenant->id) && $promo->appliesToPackage($package->id)) {
                 $promoDiscount = $promo->calculateDiscount($package->price);
                 $promoCode = $promo->code;
                 $appliedPromo = $promo;
@@ -192,7 +192,7 @@ class SubscriptionController extends Controller
 
         return view('subscriptions.checkout', compact(
             'package',
-            'school',
+            'tenant',
             'promoDiscount',
             'promoCode',
             'appliedPromo',
@@ -210,7 +210,7 @@ class SubscriptionController extends Controller
             'package_id' => 'required|exists:subscription_packages,id',
         ]);
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         $promo = Promotion::where('code', strtoupper($validated['code']))->first();
 
         if (!$promo) {
@@ -227,7 +227,7 @@ class SubscriptionController extends Controller
             ]);
         }
 
-        if (!$promo->canBeUsedBy($school->id)) {
+        if (!$promo->canBeUsedBy($tenant->id)) {
             return response()->json([
                 'valid' => false,
                 'message' => 'Anda sudah menggunakan kode promo ini sebelumnya.',
@@ -275,7 +275,7 @@ class SubscriptionController extends Controller
      */
     public function paymentInstructions(Payment $payment, SubscriptionPackage $package)
     {
-        if ($payment->school_id !== auth()->user()->school_id) {
+        if ($payment->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
@@ -291,11 +291,11 @@ class SubscriptionController extends Controller
             return back()->with('error', 'Pembayaran tidak valid.');
         }
 
-        if ($payment->school_id !== auth()->user()->school_id) {
+        if ($payment->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         $package = SubscriptionPackage::find($request->package_id);
 
         if (!$package) {
@@ -306,7 +306,7 @@ class SubscriptionController extends Controller
         try {
             // Create subscription
             $subscription = Subscription::create([
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'package_id' => $package->id,
                 'status' => 'active',
                 'starts_at' => now(),
@@ -329,13 +329,13 @@ class SubscriptionController extends Controller
             if ($promoData) {
                 $promo = Promotion::find($promoData['promo_id']);
                 if ($promo) {
-                    $promo->recordUsage($school->id, $subscription->id, $promoData['discount']);
+                    $promo->recordUsage($tenant->id, $subscription->id, $promoData['discount']);
                 }
                 session()->forget('pending_promo_' . $payment->id);
             }
 
-            // Update school subscription status
-            $school->update([
+            // Update tenant subscription status
+            $tenant->update([
                 'subscription_status' => 'active',
                 'trial_ends_at' => null,
             ]);
@@ -367,7 +367,7 @@ class SubscriptionController extends Controller
      */
     public function paymentHistory()
     {
-        $transactions = \App\Models\Transaction::where('school_id', auth()->user()->school_id)
+        $transactions = \App\Models\Transaction::where('tenant_id', auth()->user()->tenant_id)
             ->with('package')
             ->orderByDesc('created_at')
             ->paginate(15);
@@ -381,8 +381,8 @@ class SubscriptionController extends Controller
     public function viewInvoice($orderId)
     {
         $transaction = \App\Models\Transaction::where('order_id', $orderId)
-            ->where('school_id', auth()->user()->school_id)
-            ->with(['package', 'school'])
+            ->where('tenant_id', auth()->user()->tenant_id)
+            ->with(['package', 'tenant'])
             ->firstOrFail();
 
         return view('subscriptions.invoice-detail', compact('transaction'));
@@ -394,8 +394,8 @@ class SubscriptionController extends Controller
     public function downloadInvoicePdf($orderId)
     {
         $transaction = \App\Models\Transaction::where('order_id', $orderId)
-            ->where('school_id', auth()->user()->school_id)
-            ->with(['package', 'school'])
+            ->where('tenant_id', auth()->user()->tenant_id)
+            ->with(['package', 'tenant'])
             ->firstOrFail();
 
         // Generate PDF using DomPDF
@@ -413,7 +413,7 @@ class SubscriptionController extends Controller
      */
     public function downloadInvoice(Payment $payment)
     {
-        if ($payment->school_id !== auth()->user()->school_id) {
+        if ($payment->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
@@ -449,11 +449,11 @@ class SubscriptionController extends Controller
         }
 
         try {
-            $school = auth()->user()->school;
+            $tenant = auth()->user()->tenant;
 
             // Find active subscription with package relationship
             $subscription = Subscription::with('package')
-                ->where('school_id', $school->id)
+                ->where('tenant_id', $tenant->id)
                 ->where('status', 'active')
                 ->where('expires_at', '>', now())
                 ->first();
@@ -468,7 +468,7 @@ class SubscriptionController extends Controller
             // Log before update
             \Log::info('Unsubscribe - Before Update', [
                 'subscription_id' => $subscription->id,
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'old_status' => $subscription->status,
                 'old_expires_at' => $subscription->expires_at->toDateTimeString(),
                 'now' => now()->toDateTimeString()
@@ -491,8 +491,8 @@ class SubscriptionController extends Controller
                 'is_future' => $subscription->expires_at->isFuture() ? 'YES' : 'NO'
             ]);
 
-            // Update school subscription status
-            $school->update([
+            // Update tenant subscription status
+            $tenant->update([
                 'subscription_status' => 'expired'
             ]);
 
@@ -536,10 +536,10 @@ class SubscriptionController extends Controller
             abort(403, 'Fitur ini hanya tersedia di environment local.');
         }
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
 
         // Check if there's already an active subscription
-        $activeSubscription = Subscription::where('school_id', $school->id)
+        $activeSubscription = Subscription::where('tenant_id', $tenant->id)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->first();
@@ -551,7 +551,7 @@ class SubscriptionController extends Controller
                 'expires_at' => now(),
             ]);
 
-            $school->update(['subscription_status' => 'expired']);
+            $tenant->update(['subscription_status' => 'expired']);
 
             return redirect()->route('subscriptions.index')
                 ->with('success', '[TEST] Langganan berhasil dinonaktifkan.');
@@ -568,7 +568,7 @@ class SubscriptionController extends Controller
             }
 
             Subscription::create([
-                'school_id'         => $school->id,
+                'tenant_id'         => $tenant->id,
                 'package_id'        => $package->id,
                 'status'            => 'active',
                 'starts_at'         => now(),
@@ -578,7 +578,7 @@ class SubscriptionController extends Controller
                 'payment_reference' => 'TEST-' . strtoupper(uniqid()),
             ]);
 
-            $school->update(['subscription_status' => 'active']);
+            $tenant->update(['subscription_status' => 'active']);
 
             return redirect()->route('subscriptions.index')
                 ->with('success', '[TEST] Langganan 30 hari berhasil diaktifkan menggunakan paket "' . $package->name . '".');
@@ -602,19 +602,19 @@ class SubscriptionController extends Controller
                 ->with('error', '[TEST] Paket tidak aktif.');
         }
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
 
         DB::beginTransaction();
         try {
             // Cancel any existing active subscription first
-            Subscription::where('school_id', $school->id)
+            Subscription::where('tenant_id', $tenant->id)
                 ->where('status', 'active')
                 ->where('expires_at', '>', now())
                 ->update(['status' => 'cancelled', 'expires_at' => now()]);
 
             // Create the new subscription
             $subscription = Subscription::create([
-                'school_id'         => $school->id,
+                'tenant_id'         => $tenant->id,
                 'package_id'        => $package->id,
                 'status'            => 'active',
                 'starts_at'         => now(),
@@ -624,8 +624,8 @@ class SubscriptionController extends Controller
                 'payment_reference' => 'INJECT-' . strtoupper(uniqid()),
             ]);
 
-            // Update school subscription status
-            $school->update(['subscription_status' => 'active']);
+            // Update tenant subscription status
+            $tenant->update(['subscription_status' => 'active']);
 
             // Log the action
             AuditLog::create([

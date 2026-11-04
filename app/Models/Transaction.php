@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'package_id',
         'subscription_id',
         'order_id',
@@ -34,9 +34,9 @@ class Transaction extends Model
         'expiry_time' => 'datetime',
     ];
 
-    public function school()
+    public function tenant()
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     public function package()

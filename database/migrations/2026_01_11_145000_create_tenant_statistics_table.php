@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('school_statistics', function (Blueprint $table) {
+        Schema::create('tenant_statistics', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->string('period', 7)->comment('Format: YYYY-MM');
             $table->unsignedInteger('total_reports')->default(0);
             $table->unsignedInteger('resolved_reports')->default(0);
@@ -25,11 +25,11 @@ return new class extends Migration
             $table->unsignedInteger('anonymous_reports')->default(0);
             $table->timestamps();
 
-            $table->unique(['school_id', 'period']);
+            $table->unique(['tenant_id', 'period']);
         });
 
-        // Add benchmarking opt-in column to schools
-        Schema::table('schools', function (Blueprint $table) {
+        // Add benchmarking opt-in column to tenants
+        Schema::table('tenants', function (Blueprint $table) {
             $table->boolean('allow_benchmarking')->default(false)->after('subscription_status');
         });
     }
@@ -39,9 +39,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('school_statistics');
+        Schema::dropIfExists('tenant_statistics');
 
-        Schema::table('schools', function (Blueprint $table) {
+        Schema::table('tenants', function (Blueprint $table) {
             $table->dropColumn('allow_benchmarking');
         });
     }

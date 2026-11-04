@@ -45,7 +45,7 @@
                 </p>
                 <p><span class="label">Waktu:</span> {{ $report->created_at->format('d/m/Y H:i') }}</p>
                 <p><span class="label">Klasifikasi AI:</span> 
-                    <span class="badge badge-{{ $report->ai_classification ?? 'netral' }}">{{ ucfirst($report->ai_classification ?? 'Netral') }}</span>
+                    <span class="badge badge-{{ $report->ai_sentiment ?? 'netral' }}">{{ ucfirst($report->ai_sentiment ?? 'Netral') }}</span>
                 </p>
                 <p style="margin-top: 15px;"><span class="label">Isi Laporan:</span></p>
                 <p style="background: #fff; padding: 15px; border-radius: 4px; border: 1px solid #e5e7eb;">{{ Str::limit($report->content, 300) }}</p>
@@ -57,7 +57,7 @@
         </div>
         <div class="footer">
             <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
-            <p>{{ $report->school->name ?? 'ADUSA' }}</p>
+            <p>{{ $report->tenant->name ?? 'ADUSA' }}</p>
         </div>
     </div>
 </body>

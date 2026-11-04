@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Report;
-use App\Models\School;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -20,7 +20,7 @@ class DashboardController extends Controller
         if (session('subscription_expired')) {
             return view('dashboard.expired', [
                 'reason' => session('subscription_expired_reason', 'subscription_expired'),
-                'isAdmin' => $user->role === 'admin_sekolah',
+                'isAdmin' => $user->role === 'admin_tenant',
             ]);
         }
         
@@ -32,13 +32,13 @@ class DashboardController extends Controller
         $categoryStats = [];
         $pendingUsersCount = 0;
 
-        if ($user->hasAnyRole(['super_admin', 'admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])) {
+        if ($user->hasAnyRole(['super_admin', 'admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
             $reportTrends = $this->getReportTrends($user);
             $categoryStats = $this->getCategoryStats($user);
         }
 
-        if ($user->hasAnyRole(['admin_sekolah'])) {
-            $pendingUsersCount = User::where('school_id', $user->school_id)
+        if ($user->hasAnyRole(['admin_tenant'])) {
+            $pendingUsersCount = User::where('tenant_id', $user->tenant_id)
                 ->where('is_approved', false)
                 ->count();
         }
@@ -57,26 +57,26 @@ class DashboardController extends Controller
                 'new_reports' => Report::where('created_at', '>=', now()->startOfMonth())->count(),
                 'pending_reports' => Report::where('status', 'dikirim')->count(),
                 'completed_reports' => Report::where('status', 'selesai')->count(),
-                'total_users' => School::count(),
+                'total_users' => Tenant::count(),
             ];
         }
 
-        $schoolId = $user->school_id;
+        $tenantId = $user->tenant_id;
 
-        if ($user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])) {
+        if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
             return [
-                'total_reports' => Report::where('school_id', $schoolId)->count(),
-                'new_reports' => Report::where('school_id', $schoolId)
+                'total_reports' => Report::where('tenant_id', $tenantId)->count(),
+                'new_reports' => Report::where('tenant_id', $tenantId)
                     ->where('created_at', '>=', now()->startOfWeek())->count(),
-                'pending_reports' => Report::where('school_id', $schoolId)
+                'pending_reports' => Report::where('tenant_id', $tenantId)
                     ->where('status', 'dikirim')->count(),
-                'completed_reports' => Report::where('school_id', $schoolId)
+                'completed_reports' => Report::where('tenant_id', $tenantId)
                     ->where('status', 'selesai')->count(),
-                'total_users' => User::where('school_id', $schoolId)->count(),
+                'total_users' => User::where('tenant_id', $tenantId)->count(),
             ];
         }
 
-        // For teachers and students - show their own reports
+        // For lecturers and students - show their own reports
         return [
             'total_reports' => Report::where('user_id', $user->id)->count(),
             'new_reports' => Report::where('user_id', $user->id)
@@ -99,9 +99,9 @@ class DashboardController extends Controller
         // Filter based on role
         if ($user->isSuperAdmin()) {
             // SuperAdmin sees all
-        } elseif ($user->school_id) {
-            // All school users (Admin, Staff, Teacher, Student) see School-Wide Trends
-            $query->where('school_id', $user->school_id);
+        } elseif ($user->tenant_id) {
+            // All tenant users (Admin, Staff, Lecturer, Student) see Tenant-Wide Trends
+            $query->where('tenant_id', $user->tenant_id);
         } else {
             // Fallback
             $query->where('user_id', $user->id);
@@ -146,11 +146,11 @@ class DashboardController extends Controller
         // Filter based on role
         if ($user->isSuperAdmin()) {
             // SuperAdmin sees all
-        } elseif ($user->school_id) {
-            // All school users (Admin, Staff, Teacher, Student) see School-Wide Stats
-            $query->where('school_id', $user->school_id);
+        } elseif ($user->tenant_id) {
+            // All tenant users (Admin, Staff, Lecturer, Student) see Tenant-Wide Stats
+            $query->where('tenant_id', $user->tenant_id);
         } else {
-            // Fallback for users without school (shouldn't happen)
+            // Fallback for users without tenant (shouldn't happen)
             $query->where('user_id', $user->id);
         }
 
@@ -208,8 +208,8 @@ class DashboardController extends Controller
             return $query->get();
         }
 
-        if ($user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])) {
-            return $query->where('school_id', $user->school_id)->get();
+        if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
+            return $query->where('tenant_id', $user->tenant_id)->get();
         }
 
         return $query->where('user_id', $user->id)->get();
@@ -223,27 +223,27 @@ class DashboardController extends Controller
         return $this->index();
     }
 
-    public function adminSekolah()
+    public function adminTenant()
     {
         return $this->index();
     }
 
-    public function manajemenSekolah()
+    public function pimpinan()
     {
         return $this->index();
     }
 
-    public function stafKesiswaan()
+    public function stafKemahasiswaan()
     {
         return $this->index();
     }
 
-    public function guru()
+    public function dosen()
     {
         return $this->index();
     }
 
-    public function siswa()
+    public function mahasiswa()
     {
         return $this->index();
     }

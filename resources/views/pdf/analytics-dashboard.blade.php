@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -152,7 +152,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>{{ $school->name }}</h1>
+        <h1>{{ $tenant->name }}</h1>
         <h2>Dashboard Analitik ADUSA</h2>
     </div>
 

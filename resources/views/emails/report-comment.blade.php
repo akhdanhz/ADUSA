@@ -134,7 +134,7 @@
     
     <div class="footer">
         <p>Email otomatis dari ADUSA<br>
-        {{ $report->school->name }}</p>
+        {{ $report->tenant->name }}</p>
     </div>
 </body>
 </html>

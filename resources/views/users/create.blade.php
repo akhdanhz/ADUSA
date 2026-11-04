@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Tambah Pengguna">
+<x-layouts.app title="Tambah Pengguna">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Tambah Pengguna Baru</h1>
         <p class="text-gray-600 mt-1">Tambahkan dosen atau mahasiswa ke perguruan tinggi Anda</p>
@@ -58,10 +58,10 @@
                 <select id="role" name="role" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('role') border-danger-500 @enderror">
                     <option value="">Pilih peran pengguna</option>
-                    <option value="manajemen_sekolah" {{ old('role') == 'manajemen_sekolah' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
-                    <option value="staf_kesiswaan" {{ old('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
-                    <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>Dosen</option>
-                    <option value="siswa" {{ old('role') == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
+                    <option value="pimpinan" {{ old('role') == 'pimpinan' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
+                    <option value="staf_kemahasiswaan" {{ old('role') == 'staf_kemahasiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
+                    <option value="dosen" {{ old('role') == 'dosen' ? 'selected' : '' }}>Dosen</option>
+                    <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
                 @error('role')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
@@ -70,15 +70,15 @@
 
             <!-- NIK/NIM -->
             <div>
-                <label for="nip_nisn" class="block text-sm font-medium text-gray-700 mb-2">
+                <label for="identity_number" class="block text-sm font-medium text-gray-700 mb-2">
                     NIK/NIM
                 </label>
-                <input type="text" id="nip_nisn" name="nip_nisn" value="{{ old('nip_nisn') }}" 
+                <input type="text" id="identity_number" name="identity_number" value="{{ old('identity_number') }}" 
                     maxlength="20" pattern="[0-9]*"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('nip_nisn') border-danger-500 @enderror"
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('identity_number') border-danger-500 @enderror"
                     placeholder="Masukkan NIK (dosen) atau NIM (mahasiswa)">
                 <p class="mt-1 text-sm text-gray-500">Angka saja, maksimal 20 digit</p>
-                @error('nip_nisn')
+                @error('identity_number')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
                 @enderror
             </div>

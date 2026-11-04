@@ -13,13 +13,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'name',
         'email',
         'username',
         'password',
         'role',
-        'nip_nisn',
+        'identity_number',
         'phone',
         'email_preferences',
         'total_points',
@@ -87,11 +87,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the school this user belongs to.
+     * Get the tenant this user belongs to.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -119,19 +119,19 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is a school admin.
+     * Check if user is a tenant admin.
      */
-    public function isAdminSekolah(): bool
+    public function isAdminTenant(): bool
     {
-        return $this->role === 'admin_sekolah';
+        return $this->role === 'admin_tenant';
     }
 
     /**
-     * Check if user is kepala sekolah.
+     * Check if user is pimpinan.
      */
-    public function isManajemenSekolah(): bool
+    public function isPimpinan(): bool
     {
-        return $this->role === 'manajemen_sekolah';
+        return $this->role === 'pimpinan';
     }
 
 
@@ -139,27 +139,27 @@ class User extends Authenticatable
     /**
      * Check if user is student affairs staff.
      */
-    public function isStafKesiswaan(): bool
+    public function isStafKemahasiswaan(): bool
     {
-        return $this->role === 'staf_kesiswaan';
+        return $this->role === 'staf_kemahasiswaan';
     }
 
 
 
     /**
-     * Check if user is a teacher (guru or staf_kesiswaan).
+     * Check if user is a lecturer (dosen or staf_kemahasiswaan).
      */
-    public function isTeacher(): bool
+    public function isLecturer(): bool
     {
-        return in_array($this->role, ['guru', 'staf_kesiswaan']);
+        return in_array($this->role, ['dosen', 'staf_kemahasiswaan']);
     }
 
     /**
      * Check if user is a student.
      */
-    public function isSiswa(): bool
+    public function isMahasiswa(): bool
     {
-        return $this->role === 'siswa';
+        return $this->role === 'mahasiswa';
     }
 
     /**
@@ -202,11 +202,11 @@ class User extends Authenticatable
     {
         return match($this->role) {
             'super_admin' => 'Super Admin',
-            'admin_sekolah' => 'Admin Perguruan Tinggi',
-            'manajemen_sekolah' => 'Manajemen Perguruan Tinggi',
-            'staf_kesiswaan' => 'Staf Kemahasiswaan',
-            'guru' => 'Dosen',
-            'siswa' => 'Mahasiswa',
+            'admin_tenant' => 'Admin Perguruan Tinggi',
+            'pimpinan' => 'Manajemen Perguruan Tinggi',
+            'staf_kemahasiswaan' => 'Staf Kemahasiswaan',
+            'dosen' => 'Dosen',
+            'mahasiswa' => 'Mahasiswa',
             default => 'Unknown',
         };
     }

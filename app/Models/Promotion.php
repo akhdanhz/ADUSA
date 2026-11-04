@@ -64,15 +64,15 @@ class Promotion extends Model
     }
 
     /**
-     * Check if promotion can be used by a school.
+     * Check if promotion can be used by a tenant.
      */
-    public function canBeUsedBy($schoolId): bool
+    public function canBeUsedBy($tenantId): bool
     {
         if (!$this->isValid()) return false;
         
         // Check per-user limit
-        $schoolUsage = $this->usages()->where('school_id', $schoolId)->count();
-        if ($schoolUsage >= $this->usage_per_user) return false;
+        $tenantUsage = $this->usages()->where('tenant_id', $tenantId)->count();
+        if ($tenantUsage >= $this->usage_per_user) return false;
         
         return true;
     }
@@ -107,10 +107,10 @@ class Promotion extends Model
     /**
      * Record usage of this promotion.
      */
-    public function recordUsage($schoolId, $subscriptionId, $discountAmount): void
+    public function recordUsage($tenantId, $subscriptionId, $discountAmount): void
     {
         $this->usages()->create([
-            'school_id' => $schoolId,
+            'tenant_id' => $tenantId,
             'subscription_id' => $subscriptionId,
             'discount_amount' => $discountAmount,
         ]);

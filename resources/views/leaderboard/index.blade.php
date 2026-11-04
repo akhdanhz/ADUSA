@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Papan Peringkat">
+<x-layouts.app title="Papan Peringkat">
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Papan Peringkat Perguruan Tinggi</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">Siapa mahasiswa paling aktif berkontribusi untuk perguruan tinggi?</p>
@@ -77,7 +77,7 @@
             </div>
         </div>
 
-        @if(auth()->user()->role === 'siswa')
+        @if(auth()->user()->role === 'mahasiswa')
         <!-- My Stats -->
         <div class="lg:col-span-1 space-y-6">
             <!-- Points Card -->

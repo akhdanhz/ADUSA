@@ -12,7 +12,7 @@ class QrCode extends Model
     use HasFactory;
 
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'code',
         'location_name',
         'description',
@@ -29,11 +29,11 @@ class QrCode extends Model
     ];
 
     /**
-     * Get the school.
+     * Get the tenant.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     public function creator(): BelongsTo
@@ -42,17 +42,17 @@ class QrCode extends Model
     }
 
     /**
-     * Generate a new QR code for a school.
+     * Generate a new QR code for a tenant.
      */
     public static function generate(
-        int $schoolId,
+        int $tenantId,
         string $locationName,
         int $createdBy,
         ?string $description = null,
         ?string $defaultCategory = null
     ): self {
         return self::create([
-            'school_id' => $schoolId,
+            'tenant_id' => $tenantId,
             'code' => self::generateUniqueCode(),
             'location_name' => $locationName,
             'description' => $description,

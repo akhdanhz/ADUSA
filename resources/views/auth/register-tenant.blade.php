@@ -41,33 +41,33 @@
     <form method="POST" action="{{ route('register.store') }}" class="space-y-5">
         @csrf
 
-        <!-- School Info Section -->
+        <!-- Tenant Info Section -->
         <div class="pb-4 border-b border-gray-100">
             <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Informasi Perguruan Tinggi</h2>
 
             <div class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Nama Perguruan Tinggi *</label>
-                    <input type="text" name="school_name" value="{{ old('school_name') }}" required maxlength="100"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('school_name') border-danger-500 @enderror"
+                    <input type="text" name="tenant_name" value="{{ old('tenant_name') }}" required maxlength="100"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('tenant_name') border-danger-500 @enderror"
                         placeholder="Universitas Negeri Sebelas Maret">
-                    @error('school_name')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
+                    @error('tenant_name')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Email Perguruan Tinggi *</label>
-                        <input type="email" name="school_email" value="{{ old('school_email') }}" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('school_email') border-danger-500 @enderror"
+                        <input type="email" name="tenant_email" value="{{ old('tenant_email') }}" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('tenant_email') border-danger-500 @enderror"
                             placeholder="info@univ.ac.id">
-                        @error('school_email')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
+                        @error('tenant_email')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">NPSN</label>
-                        <input type="text" name="npsn" value="{{ old('npsn') }}" maxlength="20" pattern="[0-9]*"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('npsn') border-danger-500 @enderror"
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kode PT</label>
+                        <input type="text" name="institution_code" value="{{ old('institution_code') }}" maxlength="20" pattern="[0-9]*"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('institution_code') border-danger-500 @enderror"
                             placeholder="12345678">
-                        @error('npsn')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
+                        @error('institution_code')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
                 </div>
 

@@ -7,7 +7,7 @@ use App\Mail\ReportStatusChangedMail;
 use App\Mail\SubscriptionExpiringMail;
 use App\Mail\WeeklyDigestMail;
 use App\Models\Report;
-use App\Models\School;
+use App\Models\Tenant;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
@@ -16,14 +16,14 @@ use Illuminate\Support\Facades\Log;
 class EmailService
 {
     /**
-     * Send email notification for new report to admins and BK teachers.
+     * Send email notification for new report to admins and BK lecturers.
      */
     public static function notifyReportSubmitted(Report $report): void
     {
         try {
-            // Get school's admin and BK staff emails
-            $recipients = User::where('school_id', $report->school_id)
-                ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+            // Get tenant's admin and BK staff emails
+            $recipients = User::where('tenant_id', $report->tenant_id)
+                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
                 ->where('id', '!=', $report->user_id) // Don't notify the reporter
                 ->whereNotNull('email')
                 ->pluck('email')
@@ -91,9 +91,9 @@ class EmailService
     public static function notifySubscriptionExpiring(Subscription $subscription, int $daysRemaining): void
     {
         try {
-            // Get school admin email
-            $admin = User::where('school_id', $subscription->school_id)
-                ->where('role', 'admin_sekolah')
+            // Get tenant admin email
+            $admin = User::where('tenant_id', $subscription->tenant_id)
+                ->where('role', 'admin_tenant')
                 ->whereNotNull('email')
                 ->first();
 
@@ -145,13 +145,13 @@ class EmailService
     }
 
     /**
-     * Send weekly digest email to school admin.
+     * Send weekly digest email to tenant admin.
      */
-    public static function sendWeeklyDigest(School $school): void
+    public static function sendWeeklyDigest(Tenant $tenant): void
     {
         try {
-            $admin = User::where('school_id', $school->id)
-                ->where('role', 'admin_sekolah')
+            $admin = User::where('tenant_id', $tenant->id)
+                ->where('role', 'admin_tenant')
                 ->whereNotNull('email')
                 ->first();
 
@@ -163,29 +163,29 @@ class EmailService
             $weekStart = now()->subWeek();
 
             $stats = [
-                'total_reports' => Report::where('school_id', $school->id)
+                'total_reports' => Report::where('tenant_id', $tenant->id)
                     ->where('created_at', '>=', $weekStart)
                     ->count(),
-                'completed_reports' => Report::where('school_id', $school->id)
+                'completed_reports' => Report::where('tenant_id', $tenant->id)
                     ->where('created_at', '>=', $weekStart)
                     ->where('status', 'selesai')
                     ->count(),
-                'pending_reports' => Report::where('school_id', $school->id)
+                'pending_reports' => Report::where('tenant_id', $tenant->id)
                     ->whereIn('status', ['dikirim', 'diproses'])
                     ->count(),
-                'negative_reports' => Report::where('school_id', $school->id)
+                'negative_reports' => Report::where('tenant_id', $tenant->id)
                     ->where('created_at', '>=', $weekStart)
                     ->where(function ($q) {
-                        $q->where('manual_classification', 'negatif')
+                        $q->where('manual_sentiment', 'negatif')
                             ->orWhere(function ($q2) {
-                                $q2->whereNull('manual_classification')
-                                    ->where('ai_classification', 'negatif');
+                                $q2->whereNull('manual_sentiment')
+                                    ->where('ai_sentiment', 'negatif');
                             });
                     })
                     ->count(),
             ];
 
-            $recentReports = Report::where('school_id', $school->id)
+            $recentReports = Report::where('tenant_id', $tenant->id)
                 ->where('created_at', '>=', $weekStart)
                 ->with('user')
                 ->latest()
@@ -193,16 +193,16 @@ class EmailService
                 ->get();
 
             Mail::to($admin->email)->send(
-                new WeeklyDigestMail($school, $stats, $recentReports)
+                new WeeklyDigestMail($tenant, $stats, $recentReports)
             );
 
             Log::info('Weekly digest sent', [
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'recipient' => $admin->email
             ]);
         } catch (\Exception $e) {
             Log::error('Failed to send weekly digest', [
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'error' => $e->getMessage()
             ]);
         }
@@ -240,9 +240,9 @@ class EmailService
     public static function notifyReportEscalated(Report $report, int $hoursPending): void
     {
         try {
-            // Send to manajemen_sekolah and admin_sekolah
-            $recipients = User::where('school_id', $report->school_id)
-                ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah'])
+            // Send to pimpinan and admin_tenant
+            $recipients = User::where('tenant_id', $report->tenant_id)
+                ->whereIn('role', ['admin_tenant', 'pimpinan'])
                 ->whereNotNull('email')
                 ->pluck('email')
                 ->toArray();

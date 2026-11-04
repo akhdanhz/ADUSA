@@ -11,11 +11,11 @@ class QrCodeController extends Controller
     public function index()
     {
         $user = auth()->user();
-        if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah'])) {
+        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
             abort(403);
         }
 
-        $qrCodes = QrCode::where('school_id', $user->school_id)
+        $qrCodes = QrCode::where('tenant_id', $user->tenant_id)
             ->with('creator')
             ->latest()
             ->paginate(10);
@@ -26,18 +26,18 @@ class QrCodeController extends Controller
     public function store(Request $request)
     {
         $user = auth()->user();
-        if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah'])) {
+        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
             abort(403);
         }
 
         $validated = $request->validate([
             'location_name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
-            'default_category' => 'nullable|string|in:perilaku,akademik,kehadiran,bullying,konseling,kesehatan,fasilitas,prestasi,keamanan,ekstrakurikuler,sosial,keuangan,kebersihan,kantin,transportasi,teknologi,guru,kurikulum,perpustakaan,laboratorium,olahraga,keagamaan,saran,lainnya',
+            'default_category' => 'nullable|string|in:perilaku,akademik,kehadiran,bullying,konseling,kesehatan,fasilitas,prestasi,keamanan,ekstrakurikuler,sosial,keuangan,kebersihan,kantin,transportasi,teknologi,dosen,kurikulum,perpustakaan,laboratorium,olahraga,keagamaan,saran,lainnya',
         ]);
 
         QrCode::generate(
-            $user->school_id,
+            $user->tenant_id,
             $validated['location_name'],
             $user->id,
             $validated['description'],
@@ -50,7 +50,7 @@ class QrCodeController extends Controller
     public function show(QrCode $qrCode)
     {
         $user = auth()->user();
-        if ($user->school_id !== $qrCode->school_id || !$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah'])) {
+        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
             abort(403);
         }
 
@@ -60,7 +60,7 @@ class QrCodeController extends Controller
     public function destroy(QrCode $qrCode)
     {
         $user = auth()->user();
-        if ($user->school_id !== $qrCode->school_id || !$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah'])) {
+        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
             abort(403);
         }
 

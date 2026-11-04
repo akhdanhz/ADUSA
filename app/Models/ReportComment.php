@@ -87,7 +87,7 @@ class ReportComment extends Model
     public function scopeVisibleTo($query, $user)
     {
         // Staff can see all comments, others only see non-private
-        if ($user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || $user->isSuperAdmin()) {
+        if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || $user->isSuperAdmin()) {
             return $query;
         }
 

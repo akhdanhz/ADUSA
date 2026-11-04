@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -211,11 +211,11 @@
             </div>
             <div class="billing-to">
                 <div class="section-title">Untuk</div>
-                <div class="company-name">{{ $transaction->school->name }}</div>
-                <div class="info-text">{{ $transaction->school->address ?? '-' }}</div>
-                <div class="info-text">{{ $transaction->school->email }}</div>
-                @if($transaction->school->phone)
-                    <div class="info-text">{{ $transaction->school->phone }}</div>
+                <div class="company-name">{{ $transaction->tenant->name }}</div>
+                <div class="info-text">{{ $transaction->tenant->address ?? '-' }}</div>
+                <div class="info-text">{{ $transaction->tenant->email }}</div>
+                @if($transaction->tenant->phone)
+                    <div class="info-text">{{ $transaction->tenant->phone }}</div>
                 @endif
             </div>
         </div>

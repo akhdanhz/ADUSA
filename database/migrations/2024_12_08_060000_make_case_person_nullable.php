@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      * 
-     * Make student_id nullable in student_cases and teacher_id nullable in teacher_cases
+     * Make student_id nullable in student_cases and lecturer_id nullable in lecturer_cases
      * Cases are now created with reports, not with a specific person
      */
     public function up(): void
@@ -19,9 +19,9 @@ return new class extends Migration
             $table->foreignId('student_id')->nullable()->change();
         });
 
-        // Make teacher_id nullable in teacher_cases
-        Schema::table('teacher_cases', function (Blueprint $table) {
-            $table->foreignId('teacher_id')->nullable()->change();
+        // Make lecturer_id nullable in lecturer_cases
+        Schema::table('lecturer_cases', function (Blueprint $table) {
+            $table->foreignId('lecturer_id')->nullable()->change();
         });
     }
 
@@ -35,8 +35,8 @@ return new class extends Migration
             $table->foreignId('student_id')->nullable(false)->change();
         });
 
-        Schema::table('teacher_cases', function (Blueprint $table) {
-            $table->foreignId('teacher_id')->nullable(false)->change();
+        Schema::table('lecturer_cases', function (Blueprint $table) {
+            $table->foreignId('lecturer_id')->nullable(false)->change();
         });
     }
 };

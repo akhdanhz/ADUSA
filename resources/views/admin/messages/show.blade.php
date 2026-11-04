@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Detail Pesan')
 
@@ -54,8 +54,8 @@
                         @if($message->phone)
                             <p class="text-sm text-gray-500 dark:text-gray-400">{{ $message->phone }}</p>
                         @endif
-                        @if($message->school_name)
-                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ $message->school_name }}</p>
+                        @if($message->tenant_name)
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ $message->tenant_name }}</p>
                         @endif
                     </div>
                     <div class="text-right">
@@ -267,11 +267,11 @@
                             <span class="text-gray-500 dark:text-gray-400">Role</span>
                             <span class="text-gray-900 dark:text-white capitalize">{{ str_replace('_', ' ', $message->user->role) }}</span>
                         </div>
-                        @if($message->school)
+                        @if($message->tenant)
                             <div class="flex justify-between">
                                 <span class="text-gray-500 dark:text-gray-400">Perguruan Tinggi</span>
-                                <a href="{{ route('admin.school.detail', $message->school) }}" class="text-primary-600 hover:text-primary-700 dark:text-primary-400">
-                                    {{ $message->school->name }}
+                                <a href="{{ route('admin.tenant.detail', $message->tenant) }}" class="text-primary-600 hover:text-primary-700 dark:text-primary-400">
+                                    {{ $message->tenant->name }}
                                 </a>
                             </div>
                         @endif

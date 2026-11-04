@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'subscription_id',
         'invoice_number',
         'amount',
@@ -28,9 +28,9 @@ class Payment extends Model
         'expires_at' => 'datetime',
     ];
 
-    public function school()
+    public function tenant()
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     public function subscription()

@@ -40,12 +40,12 @@ return new class extends Migration
         Schema::create('promotion_usages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('promotion_id')->constrained()->onDelete('cascade');
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('subscription_id')->nullable()->constrained()->onDelete('set null');
             $table->decimal('discount_amount', 12, 2);
             $table->timestamps();
 
-            $table->index(['promotion_id', 'school_id']);
+            $table->index(['promotion_id', 'tenant_id']);
         });
     }
 

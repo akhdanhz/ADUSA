@@ -134,7 +134,7 @@
         <h3 class="text-sm font-medium text-gray-500 text-center mb-4">Belum memiliki akun?</h3>
         
         <div class="grid grid-cols-2 gap-3">
-            <!-- Join School (Student/Teacher) -->
+            <!-- Join Tenant (Student/Lecturer) -->
             <a href="{{ route('register.join') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-primary-500 hover:bg-green-50/50 transition-all group">
                 <div class="h-8 w-8 rounded-full bg-primary-100 text-primary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@
                 <span class="text-[10px] text-gray-500 text-center">Gabung Perguruan Tinggi</span>
             </a>
 
-            <!-- Register New School -->
+            <!-- Register New Tenant -->
             <a href="{{ route('register') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-secondary-500 hover:bg-cyan-50/50 transition-all group">
                 <div class="h-8 w-8 rounded-full bg-secondary-100 text-secondary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

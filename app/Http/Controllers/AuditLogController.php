@@ -17,11 +17,11 @@ class AuditLogController extends Controller
 
         // Authorization check
         if (!$user->isSuperAdmin()) {
-            if ($user->school_id !== $report->school_id) {
+            if ($user->tenant_id !== $report->tenant_id) {
                 abort(403);
             }
             // Only admin and manajemen can view audit logs
-            if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah'])) {
+            if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
                 abort(403);
             }
         }
@@ -35,18 +35,18 @@ class AuditLogController extends Controller
     }
 
     /**
-     * Display all audit logs for the school (admin only).
+     * Display all audit logs for the tenant (admin only).
      */
     public function index(Request $request)
     {
         $user = auth()->user();
 
-        if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
         $query = ReportAuditLog::with(['report', 'user'])
-            ->where('school_id', $user->school_id);
+            ->where('tenant_id', $user->tenant_id);
 
         // Filter by action
         if ($request->filled('action')) {
@@ -69,13 +69,13 @@ class AuditLogController extends Controller
         $auditLogs = $query->latest()->paginate(50);
 
         // Get unique actions for filter
-        $actions = ReportAuditLog::where('school_id', $user->school_id)
+        $actions = ReportAuditLog::where('tenant_id', $user->tenant_id)
             ->distinct()
             ->pluck('action');
 
         // Get users for filter
-        $users = \App\Models\User::where('school_id', $user->school_id)
-            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+        $users = \App\Models\User::where('tenant_id', $user->tenant_id)
+            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
             ->orderBy('name')
             ->get();
 

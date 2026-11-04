@@ -18,8 +18,8 @@ class LeaderboardController extends Controller
     {
         $user = auth()->user();
         
-        // Get top 10 users in the school
-        $leaderboard = $this->gamificationService->getSchoolLeaderboard($user->school_id);
+        // Get top 10 users in the tenant
+        $leaderboard = $this->gamificationService->getTenantLeaderboard($user->tenant_id);
         
         // Get current user's rank
         $myRank = $this->gamificationService->getLeaderboardPosition($user);

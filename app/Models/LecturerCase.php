@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class TeacherCase extends Model
+class LecturerCase extends Model
 {
     protected $fillable = [
-        'school_id',
-        'teacher_id',
+        'tenant_id',
+        'lecturer_id',
         'handler_id',
         'case_number',
         'title',
@@ -48,7 +48,7 @@ class TeacherCase extends Model
     ];
 
     /**
-     * Resolution outcomes for teacher cases.
+     * Resolution outcomes for lecturer cases.
      */
     public const OUTCOMES = [
         'improved' => 'Perilaku Membaik',
@@ -69,43 +69,43 @@ class TeacherCase extends Model
         
         static::creating(function ($case) {
             if (empty($case->case_number)) {
-                $case->case_number = static::generateCaseNumber($case->school_id);
+                $case->case_number = static::generateCaseNumber($case->tenant_id);
             }
         });
     }
 
     /**
-     * Generate unique case number for teacher cases.
-     * Format: TCASE-{school_id}-{year}-{sequential_number}
+     * Generate unique case number for lecturer cases.
+     * Format: TCASE-{tenant_id}-{year}-{sequential_number}
      */
-    public static function generateCaseNumber($schoolId): string
+    public static function generateCaseNumber($tenantId): string
     {
         $year = now()->year;
-        $count = static::where('school_id', $schoolId)
+        $count = static::where('tenant_id', $tenantId)
             ->whereYear('created_at', $year)
             ->count() + 1;
         
-        return sprintf('TCASE-%d-%d-%04d', $schoolId, $year, $count);
+        return sprintf('TCASE-%d-%d-%04d', $tenantId, $year, $count);
     }
 
     /**
-     * Get the school.
+     * Get the tenant.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
-     * Get the teacher being handled.
+     * Get the lecturer being handled.
      */
-    public function teacher(): BelongsTo
+    public function lecturer(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'teacher_id');
+        return $this->belongsTo(User::class, 'lecturer_id');
     }
 
     /**
-     * Get the handler (manajemen_sekolah or admin_sekolah).
+     * Get the handler (pimpinan or admin_tenant).
      */
     public function handler(): BelongsTo
     {
@@ -117,7 +117,7 @@ class TeacherCase extends Model
      */
     public function followUps(): HasMany
     {
-        return $this->hasMany(CaseTeacherFollowUp::class);
+        return $this->hasMany(CaseLecturerFollowUp::class);
     }
 
     /**
@@ -125,7 +125,7 @@ class TeacherCase extends Model
      */
     public function reports(): BelongsToMany
     {
-        return $this->belongsToMany(Report::class, 'case_teacher_reports')
+        return $this->belongsToMany(Report::class, 'case_lecturer_reports')
             ->withTimestamps();
     }
 

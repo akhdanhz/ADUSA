@@ -26,7 +26,7 @@ class PaymentController extends Controller
      */
     public function checkout(SubscriptionPackage $package)
     {
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         
         // Check if package is active
         if (!$package->is_active) {
@@ -35,7 +35,7 @@ class PaymentController extends Controller
         }
 
         // Get current active subscription
-        $currentSubscription = Subscription::where('school_id', $school->id)
+        $currentSubscription = Subscription::where('tenant_id', $tenant->id)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->with('package')
@@ -44,10 +44,10 @@ class PaymentController extends Controller
 
         // Check trial eligibility if this is a trial package
         if ($package->is_trial || $package->price == 0) {
-            if (!$school->isEligibleForTrial()) {
-                $reason = $school->hasUsedTrial() 
+            if (!$tenant->isEligibleForTrial()) {
+                $reason = $tenant->hasUsedTrial() 
                     ? 'Anda sudah pernah menggunakan paket trial sebelumnya.'
-                    : 'Paket trial hanya tersedia untuk sekolah baru dalam 7 hari pertama registrasi.';
+                    : 'Paket trial hanya tersedia untuk kampus baru dalam 7 hari pertama registrasi.';
                 
                 return redirect()->route('subscriptions.packages')
                     ->with('error', $reason);
@@ -71,7 +71,7 @@ class PaymentController extends Controller
         
         return view('subscriptions.checkout', compact(
             'package', 
-            'school', 
+            'tenant', 
             'promoCode', 
             'appliedPromo', 
             'promoDiscount', 
@@ -90,10 +90,10 @@ class PaymentController extends Controller
             'bank_va' => 'nullable|in:bca,bri,bni,permata,cimb,mandiri',
         ]);
 
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         
         // Get current active subscription
-        $currentSubscription = Subscription::where('school_id', $school->id)
+        $currentSubscription = Subscription::where('tenant_id', $tenant->id)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->with('package')
@@ -102,10 +102,10 @@ class PaymentController extends Controller
 
         // Validate trial eligibility
         if ($package->is_trial || $package->price == 0) {
-            if (!$school->isEligibleForTrial()) {
-                $reason = $school->hasUsedTrial() 
+            if (!$tenant->isEligibleForTrial()) {
+                $reason = $tenant->hasUsedTrial() 
                     ? 'Anda sudah pernah menggunakan paket trial sebelumnya.'
-                    : 'Paket trial hanya tersedia untuk sekolah baru dalam 7 hari pertama registrasi.';
+                    : 'Paket trial hanya tersedia untuk kampus baru dalam 7 hari pertama registrasi.';
                 
                 return response()->json([
                     'success' => false,
@@ -126,7 +126,7 @@ class PaymentController extends Controller
         }
         
         // Generate unique order ID
-        $orderId = 'INV' . date('YmdHis') . $school->id;
+        $orderId = 'INV' . date('YmdHis') . $tenant->id;
         
         // Calculate price with promo if available
         $price = $package->price;
@@ -136,7 +136,7 @@ class PaymentController extends Controller
 
         if ($promoCode) {
             $promo = \App\Models\Promotion::where('code', strtoupper($promoCode))->first();
-            if ($promo && $promo->isValid() && $promo->canBeUsedBy($school->id) && $promo->appliesToPackage($package->id)) {
+            if ($promo && $promo->isValid() && $promo->canBeUsedBy($tenant->id) && $promo->appliesToPackage($package->id)) {
                 $discount = $promo->calculateDiscount($package->price);
                 $price = $package->price - $discount;
                 $appliedPromoId = $promo->id;
@@ -149,7 +149,7 @@ class PaymentController extends Controller
             
             // Create transaction record with settlement status
             $transaction = Transaction::create([
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'package_id' => $package->id,
                 'order_id' => $orderId,
                 'gross_amount' => 0,
@@ -162,7 +162,7 @@ class PaymentController extends Controller
             
             // Create subscription immediately
             $subscription = Subscription::create([
-                'school_id' => $school->id,
+                'tenant_id' => $tenant->id,
                 'package_id' => $package->id,
                 'status' => 'active',
                 'starts_at' => now(),
@@ -176,7 +176,7 @@ class PaymentController extends Controller
             if ($appliedPromoId) {
                 $promo = \App\Models\Promotion::find($appliedPromoId);
                 if ($promo) {
-                    $promo->recordUsage($school->id, $subscription->id, $discount);
+                    $promo->recordUsage($tenant->id, $subscription->id, $discount);
                 }
             }
             
@@ -185,11 +185,11 @@ class PaymentController extends Controller
             
             // Mark trial as used if it was a trial package
             if ($package->is_trial) {
-                $school->markTrialAsUsed();
+                $tenant->markTrialAsUsed();
             }
             
-            // Update school subscription status
-            $school->update([
+            // Update tenant subscription status
+            $tenant->update([
                 'subscription_status' => 'active',
                 'trial_ends_at' => null,
             ]);
@@ -215,7 +215,7 @@ class PaymentController extends Controller
         
         // Create transaction record for paid packages
         $transaction = Transaction::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'package_id' => $package->id,
             'order_id' => $orderId,
             'gross_amount' => $price, // Use discounted price
@@ -239,9 +239,9 @@ class PaymentController extends Controller
                 'gross_amount' => (int) $price,
             ],
             'customer_details' => [
-                'first_name' => $school->name,
-                'email' => $school->email,
-                'phone' => $school->phone ?? '',
+                'first_name' => $tenant->name,
+                'email' => $tenant->email,
+                'phone' => $tenant->phone ?? '',
             ],
             'item_details' => [
                 [
@@ -374,11 +374,11 @@ class PaymentController extends Controller
     public function waitingPayment($orderId)
     {
         $transaction = Transaction::where('order_id', $orderId)
-            ->with(['package', 'school'])
+            ->with(['package', 'tenant'])
             ->firstOrFail();
 
-        // Check if transaction belongs to current user's school
-        if ($transaction->school_id !== auth()->user()->school_id) {
+        // Check if transaction belongs to current user's tenant
+        if ($transaction->tenant_id !== auth()->user()->tenant_id) {
             abort(403, 'Unauthorized access');
         }
 
@@ -435,8 +435,8 @@ class PaymentController extends Controller
     {
         $transaction = Transaction::where('order_id', $orderId)->firstOrFail();
 
-        // Check if transaction belongs to current user's school
-        if ($transaction->school_id !== auth()->user()->school_id) {
+        // Check if transaction belongs to current user's tenant
+        if ($transaction->tenant_id !== auth()->user()->tenant_id) {
             return response()->json(['error' => 'Unauthorized'], 403);
         }
 
@@ -453,11 +453,11 @@ class PaymentController extends Controller
             
             // If payment successful and subscription not created yet, create it
             if ($isSuccess && !$transaction->subscription_id) {
-                $school = $transaction->school;
+                $tenant = $transaction->tenant;
                 $package = $transaction->package;
                 
                 // Check if there's an active subscription
-                $currentSubscription = Subscription::where('school_id', $school->id)
+                $currentSubscription = Subscription::where('tenant_id', $tenant->id)
                     ->where('status', 'active')
                     ->where('expires_at', '>', now())
                     ->orderByDesc('created_at')
@@ -489,7 +489,7 @@ class PaymentController extends Controller
                 
                 // Create subscription
                 $subscription = \App\Models\Subscription::create([
-                    'school_id' => $school->id,
+                    'tenant_id' => $tenant->id,
                     'package_id' => $package->id,
                     'status' => $status,
                     'starts_at' => $startsAt,
@@ -502,9 +502,9 @@ class PaymentController extends Controller
                 // Update transaction with subscription_id
                 $transaction->update(['subscription_id' => $subscription->id]);
                 
-                // Only update school status if subscription is immediately active
+                // Only update tenant status if subscription is immediately active
                 if ($status === 'active') {
-                    $school->update([
+                    $tenant->update([
                         'subscription_status' => 'active',
                         'trial_ends_at' => null,
                     ]);
@@ -545,11 +545,11 @@ class PaymentController extends Controller
      */
     public function cancelTransaction($orderId)
     {
-        $school = auth()->user()->school;
+        $tenant = auth()->user()->tenant;
         
         // Find the transaction
         $transaction = Transaction::where('order_id', $orderId)
-            ->where('school_id', $school->id)
+            ->where('tenant_id', $tenant->id)
             ->first();
         
         if (!$transaction) {

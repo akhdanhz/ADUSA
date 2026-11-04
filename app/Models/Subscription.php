@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Subscription extends Model
 {
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'package_id',
         'status',
         'starts_at',
@@ -24,9 +24,9 @@ class Subscription extends Model
         'amount_paid' => 'decimal:2',
     ];
 
-    public function school()
+    public function tenant()
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     public function package()

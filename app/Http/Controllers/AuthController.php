@@ -93,10 +93,10 @@ class AuthController extends Controller
             return redirect()->route('approval.notice');
         }
 
-        // Check school subscription (except super_admin)
-        // if (!$user->isSuperAdmin() && $user->school && !$user->school->isSubscriptionActive()) {
+        // Check tenant subscription (except super_admin)
+        // if (!$user->isSuperAdmin() && $user->tenant && !$user->tenant->isSubscriptionActive()) {
         //     throw ValidationException::withMessages([
-        //         'username' => ['Langganan sekolah Anda telah berakhir. Hubungi admin.'],
+        //         'username' => ['Langganan kampus Anda telah berakhir. Hubungi admin.'],
         //     ]);
         // }
 
@@ -116,11 +116,11 @@ class AuthController extends Controller
     {
         return match ($user->role) {
             'super_admin' => route('dashboard.super-admin'),
-            'admin_sekolah' => route('dashboard.admin-sekolah'),
-            'manajemen_sekolah' => route('dashboard.manajemen-sekolah'),
-            'staf_kesiswaan' => route('dashboard.staf-kesiswaan'),
-            'guru' => route('dashboard.guru'),
-            'siswa' => route('dashboard.siswa'),
+            'admin_tenant' => route('dashboard.admin-tenant'),
+            'pimpinan' => route('dashboard.pimpinan'),
+            'staf_kemahasiswaan' => route('dashboard.staf-kemahasiswaan'),
+            'dosen' => route('dashboard.dosen'),
+            'mahasiswa' => route('dashboard.mahasiswa'),
             default => route('dashboard'),
         };
     }

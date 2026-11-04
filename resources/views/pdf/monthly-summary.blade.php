@@ -156,7 +156,7 @@
     <div class="header">
         <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">ADUSA - Sistem
             Pelaporan Digital</p>
-        <h1>{{ $school->name }}</h1>
+        <h1>{{ $tenant->name }}</h1>
         <h2>Ringkasan Laporan {{ $type === 'semester' ? 'Semester' : 'Bulanan' }}</h2>
     </div>
 

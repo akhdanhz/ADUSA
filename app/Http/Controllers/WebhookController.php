@@ -87,10 +87,10 @@ class WebhookController extends Controller
 
         // Get package details
         $package = $transaction->package;
-        $schoolId = $transaction->school_id;
+        $tenantId = $transaction->tenant_id;
 
         // Find current active subscription
-        $currentSubscription = Subscription::where('school_id', $schoolId)
+        $currentSubscription = Subscription::where('tenant_id', $tenantId)
             ->where('status', 'active')
             ->where('expires_at', '>', now())
             ->orderByDesc('created_at')
@@ -116,7 +116,7 @@ class WebhookController extends Controller
 
         // Create new subscription record (History preserved)
         Subscription::create([
-            'school_id' => $schoolId,
+            'tenant_id' => $tenantId,
             'package_id' => $transaction->package_id,
             'status' => $status,
             'starts_at' => $startsAt,
@@ -126,14 +126,14 @@ class WebhookController extends Controller
             'payment_reference' => $transaction->order_id,
         ]);
 
-        // Update school subscription status only if active immediately
+        // Update tenant subscription status only if active immediately
         if ($status === 'active') {
-            $transaction->school->update([
+            $transaction->tenant->update([
                 'subscription_status' => 'active',
             ]);
         }
 
-        // TODO: Send email notification to school
+        // TODO: Send email notification to tenant
         // TODO: Send notification to admin
     }
 }

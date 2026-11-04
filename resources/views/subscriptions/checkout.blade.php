@@ -158,11 +158,11 @@
                         </div>
                     </div>
 
-                    <!-- School Info -->
+                    <!-- Tenant Info -->
                     <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 mb-6">
                         <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Informasi Perguruan Tinggi</h4>
-                        <p class="text-gray-900 dark:text-white font-medium">{{ $school->name }}</p>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm">{{ $school->email }}</p>
+                        <p class="text-gray-900 dark:text-white font-medium">{{ $tenant->name }}</p>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">{{ $tenant->email }}</p>
                     </div>
 
                     <button type="submit" class="w-full btn-primary py-4 text-lg">

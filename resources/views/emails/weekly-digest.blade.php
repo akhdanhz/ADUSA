@@ -34,7 +34,7 @@
             <p>{{ now()->subWeek()->format('d M') }} - {{ now()->format('d M Y') }}</p>
         </div>
         <div class="content">
-            <p>Halo Admin <strong>{{ $school->name }}</strong>,</p>
+            <p>Halo Admin <strong>{{ $tenant->name }}</strong>,</p>
             <p>Berikut ringkasan aktivitas ADUSA minggu ini:</p>
             
             <div class="stats-grid">
@@ -81,7 +81,7 @@
         </div>
         <div class="footer">
             <p>Email ini dikirim setiap minggu secara otomatis.</p>
-            <p>{{ $school->name }} • ADUSA</p>
+            <p>{{ $tenant->name }} • ADUSA</p>
         </div>
     </div>
 </body>

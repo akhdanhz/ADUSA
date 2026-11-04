@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Penanganan Dosen">
+<x-layouts.app title="Penanganan Dosen">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Penanganan Dosen</h1>
@@ -22,7 +22,7 @@
             <div>
                 <select name="status" class="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Status</option>
-                    @foreach(\App\Models\TeacherCase::STATUSES as $key => $status)
+                    @foreach(\App\Models\LecturerCase::STATUSES as $key => $status)
                         <option value="{{ $key }}" {{ request('status') === $key ? 'selected' : '' }}>{{ $status['label'] }}</option>
                     @endforeach
                 </select>
@@ -30,7 +30,7 @@
             <div>
                 <select name="priority" class="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Prioritas</option>
-                    @foreach(\App\Models\TeacherCase::PRIORITIES as $key => $priority)
+                    @foreach(\App\Models\LecturerCase::PRIORITIES as $key => $priority)
                         <option value="{{ $key }}" {{ request('priority') === $key ? 'selected' : '' }}>{{ $priority['label'] }}</option>
                     @endforeach
                 </select>
@@ -46,7 +46,7 @@
         @if($cases->count() > 0)
         <div class="divide-y divide-gray-100">
             @foreach($cases as $case)
-            <a href="{{ route('teacher-cases.show', $case) }}" class="block p-5 hover:bg-gray-50 transition-colors">
+            <a href="{{ route('lecturer-cases.show', $case) }}" class="block p-5 hover:bg-gray-50 transition-colors">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <div class="flex items-center gap-3 mb-2">
@@ -64,7 +64,7 @@
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                 </svg>
-                                {{ $case->teacher?->name ?? 'Belum ditentukan' }}
+                                {{ $case->lecturer?->name ?? 'Belum ditentukan' }}
                             </span>
                             <span>{{ $case->created_at->format('d/m/Y') }}</span>
                             <span>{{ $case->followUps()->count() }} tindak lanjut</span>
@@ -104,7 +104,7 @@
                     </button>
                 </div>
             </div>
-            <form method="POST" action="{{ route('teacher-cases.store') }}" class="p-6 space-y-4">
+            <form method="POST" action="{{ route('lecturer-cases.store') }}" class="p-6 space-y-4">
                 @csrf
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Judul Kasus <span class="text-red-500">*</span></label>

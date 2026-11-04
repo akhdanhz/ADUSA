@@ -870,7 +870,7 @@
                             <p>Sangat mudah! Klik tombol "Daftar Perguruan Tinggi Baru" jika Anda admin perguruan tinggi yang ingin
                                 membuat akun baru. Isi informasi perguruan tinggi dan data admin, lalu Anda langsung bisa
                                 mengakses dashboard. Untuk dosen, tenaga kemahasiswaan, atau mahasiswa yang ingin bergabung ke perguruan tinggi yang
-                                sudah terdaftar, klik "Gabung ke Perguruan Tinggi" dan masukkan NPSN yang diberikan oleh
+                                sudah terdaftar, klik "Gabung ke Perguruan Tinggi" dan masukkan Kode PT yang diberikan oleh
                                 admin. Proses setup hanya membutuhkan waktu kurang dari 5 menit!</p>
                         </div>
                     </div>
@@ -1023,7 +1023,7 @@
                         <div class="grid sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-sm font-medium text-gray-300 mb-2">Nama Perguruan Tinggi</label>
-                                <input type="text" name="school_name"
+                                <input type="text" name="tenant_name"
                                     class="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-500"
                                     placeholder="Opsional">
                             </div>

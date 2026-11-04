@@ -182,22 +182,22 @@ class GamificationService
     }
 
     /**
-     * Get user's leaderboard position in their school.
+     * Get user's leaderboard position in their tenant.
      */
     public function getLeaderboardPosition(User $user): int
     {
-        return User::where('school_id', $user->school_id)
+        return User::where('tenant_id', $user->tenant_id)
             ->where('total_points', '>', $user->total_points)
             ->count() + 1;
     }
 
     /**
-     * Get school leaderboard.
+     * Get tenant leaderboard.
      */
-    public function getSchoolLeaderboard(int $schoolId, int $limit = 10): \Illuminate\Support\Collection
+    public function getTenantLeaderboard(int $tenantId, int $limit = 10): \Illuminate\Support\Collection
     {
-        return User::where('school_id', $schoolId)
-            ->where('role', 'siswa') // Only show students in leaderboard
+        return User::where('tenant_id', $tenantId)
+            ->where('role', 'mahasiswa') // Only show students in leaderboard
             ->where('total_points', '>', 0)
             ->orderByDesc('total_points')
             ->limit($limit)

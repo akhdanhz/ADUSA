@@ -26,8 +26,8 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Perguruan Tinggi</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $stats['total_schools'] }}</p>
-                    <p class="text-xs text-green-600 mt-1">{{ $stats['active_schools'] }} aktif</p>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $stats['total_tenants'] }}</p>
+                    <p class="text-xs text-green-600 mt-1">{{ $stats['active_tenants'] }} aktif</p>
                 </div>
                 <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
                     <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,23 +109,23 @@
     </div>
 
     <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Top Schools -->
+        <!-- Top Tenants -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
             <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Perguruan Tinggi Teraktif</h3>
             <div class="space-y-3">
-                @foreach($topSchools as $school)
-                <a href="{{ route('admin.school.detail', $school) }}" class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                @foreach($topTenants as $tenant)
+                <a href="{{ route('admin.tenant.detail', $tenant) }}" class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                     <div class="flex items-center">
                         <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center mr-3">
-                            <span class="text-primary-700 font-bold">{{ strtoupper(substr($school->name, 0, 1)) }}</span>
+                            <span class="text-primary-700 font-bold">{{ strtoupper(substr($tenant->name, 0, 1)) }}</span>
                         </div>
                         <div>
-                            <p class="font-medium text-gray-900 dark:text-gray-100">{{ $school->name }}</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ $school->users_count }} user</p>
+                            <p class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->name }}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ $tenant->users_count }} user</p>
                         </div>
                     </div>
                     <div class="text-right">
-                        <p class="font-semibold text-gray-900 dark:text-gray-100">{{ $school->reports_count }}</p>
+                        <p class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->reports_count }}</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400">laporan</p>
                     </div>
                 </a>
@@ -143,7 +143,7 @@
                         <div class="flex-1">
                             <p class="font-medium text-gray-900 dark:text-gray-100 text-sm">{{ Str::limit($report->title, 40) }}</p>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                {{ $report->school->name ?? 'Unknown' }} • {{ $report->created_at->diffForHumans() }}
+                                {{ $report->tenant->name ?? 'Unknown' }} • {{ $report->created_at->diffForHumans() }}
                             </p>
                         </div>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
@@ -163,7 +163,7 @@
     <div class="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Export Data</h3>
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('admin.export.csv', 'schools') }}" class="btn-secondary text-sm">
+            <a href="{{ route('admin.export.csv', 'tenants') }}" class="btn-secondary text-sm">
                 Export Perguruan Tinggi (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'reports') }}" class="btn-secondary text-sm">

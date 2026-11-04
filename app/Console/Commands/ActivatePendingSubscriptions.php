@@ -32,7 +32,7 @@ class ActivatePendingSubscriptions extends Command
         // Find pending subscriptions whose start date has arrived
         $pendingSubscriptions = Subscription::where('status', 'pending')
             ->where('starts_at', '<=', now())
-            ->with(['school', 'package'])
+            ->with(['tenant', 'package'])
             ->get();
         
         if ($pendingSubscriptions->isEmpty()) {
@@ -46,8 +46,8 @@ class ActivatePendingSubscriptions extends Command
             // Activate the subscription
             $subscription->update(['status' => 'active']);
             
-            // Update school subscription status
-            $subscription->school->update([
+            // Update tenant subscription status
+            $subscription->tenant->update([
                 'subscription_status' => 'active',
                 'trial_ends_at' => null,
             ]);
@@ -58,13 +58,13 @@ class ActivatePendingSubscriptions extends Command
                 'action' => 'subscription_auto_activated',
                 'model_type' => Subscription::class,
                 'model_id' => $subscription->id,
-                'description' => "Paket {$subscription->package->name} untuk {$subscription->school->name} diaktifkan otomatis hingga " . $subscription->expires_at->format('d M Y'),
+                'description' => "Paket {$subscription->package->name} untuk {$subscription->tenant->name} diaktifkan otomatis hingga " . $subscription->expires_at->format('d M Y'),
                 'ip_address' => '127.0.0.1',
                 'user_agent' => 'System Command',
             ]);
             
             $activated++;
-            $this->info("✓ Activated subscription #{$subscription->id} for {$subscription->school->name}");
+            $this->info("✓ Activated subscription #{$subscription->id} for {$subscription->tenant->name}");
         }
         
         $this->info("Successfully activated {$activated} subscription(s).");

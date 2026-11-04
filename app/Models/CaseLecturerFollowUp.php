@@ -5,12 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class CaseTeacherFollowUp extends Model
+class CaseLecturerFollowUp extends Model
 {
-    protected $table = 'case_teacher_follow_ups';
+    protected $table = 'case_lecturer_follow_ups';
 
     protected $fillable = [
-        'teacher_case_id',
+        'lecturer_case_id',
         'conducted_by',
         'type',
         'follow_up_date',
@@ -31,18 +31,18 @@ class CaseTeacherFollowUp extends Model
     public const TYPES = [
         'meeting' => 'Rapat',
         'call' => 'Telepon',
-        'home_visit' => 'Kunjungan Rumah',
+        'field_visit' => 'Kunjungan Rumah',
         'counseling' => 'Konseling',
         'mediation' => 'Mediasi',
         'other' => 'Lainnya',
     ];
 
     /**
-     * Get the teacher case.
+     * Get the lecturer case.
      */
-    public function teacherCase(): BelongsTo
+    public function lecturerCase(): BelongsTo
     {
-        return $this->belongsTo(TeacherCase::class);
+        return $this->belongsTo(LecturerCase::class);
     }
 
     /**

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('school_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->nullable()->constrained()->onDelete('cascade');
             $table->string('type'); // report_submitted, report_updated, subscription_expiring, etc.
             $table->string('title');
             $table->text('message');
@@ -26,7 +26,7 @@ return new class extends Migration
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
-            $table->foreignId('school_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('tenant_id')->nullable()->constrained()->onDelete('set null');
             $table->string('action'); // login, logout, create, update, delete
             $table->string('model_type')->nullable(); // App\Models\Report, etc.
             $table->unsignedBigInteger('model_id')->nullable();

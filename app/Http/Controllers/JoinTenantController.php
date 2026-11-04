@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\School;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-class JoinSchoolController extends Controller
+class JoinTenantController extends Controller
 {
     public function showRegistrationForm()
     {
@@ -19,17 +19,17 @@ class JoinSchoolController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'join_code' => ['required', 'string', 'exists:schools,join_code'],
+            'join_code' => ['required', 'string', 'exists:tenants,join_code'],
             'name' => ['required', 'string', 'max:50', 'regex:/^[a-zA-Z\s]+$/'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'username' => ['required', 'string', 'min:8', 'max:30', 'regex:/^[a-z0-9]+$/', 'unique:users'],
             'password' => ['required', 'confirmed', Password::min(8)],
-            'role' => ['required', Rule::in(['guru', 'siswa', 'staf_kesiswaan'])],
-            'nip_nisn' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/'],
+            'role' => ['required', Rule::in(['dosen', 'mahasiswa', 'staf_kemahasiswaan'])],
+            'identity_number' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/'],
             'phone' => ['nullable', 'string', 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/'],
         ], [
-            'join_code.required' => 'Kode sekolah wajib diisi.',
-            'join_code.exists' => 'Kode sekolah tidak ditemukan atau tidak aktif.',
+            'join_code.required' => 'Kode kampus wajib diisi.',
+            'join_code.exists' => 'Kode kampus tidak ditemukan atau tidak aktif.',
             'name.required' => 'Nama lengkap wajib diisi.',
             'name.max' => 'Nama maksimal 50 karakter.',
             'name.regex' => 'Nama hanya boleh berisi huruf dan spasi.',
@@ -46,26 +46,26 @@ class JoinSchoolController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
             'role.required' => 'Peran wajib dipilih.',
             'role.in' => 'Peran yang dipilih tidak valid.',
-            'nip_nisn.regex' => 'NIP/NISN hanya boleh berisi angka.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh berisi angka.',
             'phone.regex' => 'Format nomor telepon tidak valid.',
         ]);
 
-        $school = School::where('join_code', $validated['join_code'])->first();
+        $tenant = Tenant::where('join_code', $validated['join_code'])->first();
 
         // Create user with is_approved = false
         $user = User::create([
-            'school_id' => $school->id,
+            'tenant_id' => $tenant->id,
             'name' => $validated['name'],
             'email' => $validated['email'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
-            'nip_nisn' => $validated['nip_nisn'] ?? null,
+            'identity_number' => $validated['identity_number'] ?? null,
             'phone' => $this->normalizePhone($validated['phone'] ?? null),
             'is_approved' => false,
         ]);
 
-        return redirect()->route('login')->with('success', 'Pendaftaran berhasil! Akun Anda sedang menunggu persetujuan Admin Sekolah.');
+        return redirect()->route('login')->with('success', 'Pendaftaran berhasil! Akun Anda sedang menunggu persetujuan Admin Kampus.');
     }
 
     protected function normalizePhone(?string $phone): ?string

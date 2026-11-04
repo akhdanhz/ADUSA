@@ -1,6 +1,6 @@
-<x-layouts.app title="Profil {{ $teacher->name }}">
+<x-layouts.app title="Profil {{ $lecturer->name }}">
     <div class="mb-6">
-        <a href="{{ route('teacher-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
+        <a href="{{ route('lecturer-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -8,26 +8,26 @@
         </a>
     </div>
 
-    <!-- Teacher Header -->
+    <!-- Lecturer Header -->
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
         <div class="flex items-center justify-between">
             <div class="flex items-center">
                 <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center mr-6">
-                    <span class="text-white text-3xl font-bold">{{ strtoupper(substr($teacher->name, 0, 1)) }}</span>
+                    <span class="text-white text-3xl font-bold">{{ strtoupper(substr($lecturer->name, 0, 1)) }}</span>
                 </div>
                 <div class="flex-1">
-                    <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $teacher->name }}</h1>
-                    <p class="text-gray-500 dark:text-gray-400">{{ $teacher->username }} • {{ $teacher->email }}</p>
+                    <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $lecturer->name }}</h1>
+                    <p class="text-gray-500 dark:text-gray-400">{{ $lecturer->username }} • {{ $lecturer->email }}</p>
                     <div class="flex items-center gap-4 mt-2 text-sm">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                            {{ $teacher->getRoleDisplayName() }}
+                            {{ $lecturer->getRoleDisplayName() }}
                         </span>
-                        <span class="text-gray-600 dark:text-gray-400">NIK: {{ $teacher->nip_nisn ?? '-' }}</span>
-                        <span class="text-gray-600 dark:text-gray-400">{{ $teacher->phone ?? '-' }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">NIK: {{ $lecturer->identity_number ?? '-' }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">{{ $lecturer->phone ?? '-' }}</span>
                     </div>
                 </div>
             </div>
-            <a href="{{ route('pdf.teacher', $teacher) }}" class="btn-primary inline-flex items-center">
+            <a href="{{ route('pdf.lecturer', $lecturer) }}" class="btn-primary inline-flex items-center">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
@@ -67,7 +67,7 @@
             @if($cases->count() > 0)
             <div class="space-y-3">
                 @foreach($cases as $case)
-                <a href="{{ route('teacher-cases.show', $case) }}" class="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                <a href="{{ route('lecturer-cases.show', $case) }}" class="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-mono text-gray-500">{{ $case->case_number }}</span>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $case->status_color }}">

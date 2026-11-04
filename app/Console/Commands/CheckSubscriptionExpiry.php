@@ -34,11 +34,11 @@ class CheckSubscriptionExpiry extends Command
             
             $subscriptions = Subscription::whereDate('expires_at', $targetDate)
                 ->where('status', 'active')
-                ->with(['school', 'package'])
+                ->with(['tenant', 'package'])
                 ->get();
 
             foreach ($subscriptions as $subscription) {
-                $this->line("Sending expiry warning to: {$subscription->school->name} ({$days} days remaining)");
+                $this->line("Sending expiry warning to: {$subscription->tenant->name} ({$days} days remaining)");
                 EmailService::notifySubscriptionExpiring($subscription, $days);
                 $sent++;
             }
@@ -48,18 +48,18 @@ class CheckSubscriptionExpiry extends Command
         // Check "expired_at" < now() AND status="active"
         $expiredSubscriptions = Subscription::where('expires_at', '<', now())
             ->where('status', 'active')
-            ->with(['school', 'package'])
+            ->with(['tenant', 'package'])
             ->get();
 
         foreach ($expiredSubscriptions as $subscription) {
-            $this->line("Sending expired notice to: {$subscription->school->name}");
+            $this->line("Sending expired notice to: {$subscription->tenant->name}");
             EmailService::notifySubscriptionExpiring($subscription, 0);
             
             // Update subscription status
             $subscription->update(['status' => 'expired']);
 
-            // Update school status
-            $subscription->school->update(['subscription_status' => 'expired']);
+            // Update tenant status
+            $subscription->tenant->update(['subscription_status' => 'expired']);
             
             // Log audit
             \App\Models\AuditLog::create([

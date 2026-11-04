@@ -5,7 +5,7 @@ class ReportNotificationManager {
         this.checkInterval = 30000; // Check every 30 seconds
         this.lastCheckTime = null;
         this.isAdmin = document.body.dataset.userRole &&
-            ['super_admin', 'admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'].includes(document.body.dataset.userRole);
+            ['super_admin', 'admin_tenant', 'pimpinan', 'staf_kemahasiswaan'].includes(document.body.dataset.userRole);
     }
 
     async init() {

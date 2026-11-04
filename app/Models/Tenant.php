@@ -6,14 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class School extends Model
+class Tenant extends Model
 {
     use HasFactory;
 
     protected $fillable = [
         'name',
         'email',
-        'npsn',
+        'institution_code',
         'join_code',
         'phone',
         'address',
@@ -42,9 +42,9 @@ class School extends Model
      */
     protected static function booted(): void
     {
-        static::creating(function (School $school) {
-            if (empty($school->join_code)) {
-                $school->join_code = static::generateUniqueJoinCode();
+        static::creating(function (Tenant $tenant) {
+            if (empty($tenant->join_code)) {
+                $tenant->join_code = static::generateUniqueJoinCode();
             }
         });
     }
@@ -63,7 +63,7 @@ class School extends Model
     }
 
     /**
-     * Get all users belonging to this school.
+     * Get all users belonging to this tenant.
      */
     public function users(): HasMany
     {
@@ -71,23 +71,23 @@ class School extends Model
     }
 
     /**
-     * Get teachers of this school.
+     * Get lecturers of this tenant.
      */
-    public function teachers(): HasMany
+    public function lecturers(): HasMany
     {
-        return $this->hasMany(User::class)->whereIn('role', ['guru', 'staf_kesiswaan']);
+        return $this->hasMany(User::class)->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
     }
 
     /**
-     * Get students of this school.
+     * Get students of this tenant.
      */
     public function students(): HasMany
     {
-        return $this->hasMany(User::class)->where('role', 'siswa');
+        return $this->hasMany(User::class)->where('role', 'mahasiswa');
     }
 
     /**
-     * Get all subscriptions for this school.
+     * Get all subscriptions for this tenant.
      */
     public function subscriptions(): HasMany
     {
@@ -114,7 +114,7 @@ class School extends Model
     }
 
     /**
-     * Check if school is eligible for trial package.
+     * Check if tenant is eligible for trial package.
      * Eligible if: within 7 days of registration AND hasn't used trial before.
      */
     public function isEligibleForTrial(): bool
@@ -141,7 +141,7 @@ class School extends Model
     }
 
     /**
-     * Check if school has used trial before.
+     * Check if tenant has used trial before.
      */
     public function hasUsedTrial(): bool
     {
@@ -149,7 +149,7 @@ class School extends Model
     }
 
     /**
-     * Get days since school registration.
+     * Get days since tenant registration.
      */
     public function getDaysSinceRegistration(): int
     {

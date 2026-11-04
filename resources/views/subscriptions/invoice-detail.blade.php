@@ -44,11 +44,11 @@
                     <div>
                         <h3 class="text-sm font-semibold text-gray-500 uppercase mb-3">Untuk</h3>
                         <div class="text-gray-900">
-                            <p class="font-bold text-lg mb-1">{{ $transaction->school->name }}</p>
-                            <p class="text-gray-600 text-sm">{{ $transaction->school->address ?? '-' }}</p>
-                            <p class="text-gray-600 text-sm mt-2">{{ $transaction->school->email }}</p>
-                            @if($transaction->school->phone)
-                                <p class="text-gray-600 text-sm">{{ $transaction->school->phone }}</p>
+                            <p class="font-bold text-lg mb-1">{{ $transaction->tenant->name }}</p>
+                            <p class="text-gray-600 text-sm">{{ $transaction->tenant->address ?? '-' }}</p>
+                            <p class="text-gray-600 text-sm mt-2">{{ $transaction->tenant->email }}</p>
+                            @if($transaction->tenant->phone)
+                                <p class="text-gray-600 text-sm">{{ $transaction->tenant->phone }}</p>
                             @endif
                         </div>
                     </div>

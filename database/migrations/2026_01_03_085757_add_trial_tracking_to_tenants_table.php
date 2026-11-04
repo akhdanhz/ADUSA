@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('schools', function (Blueprint $table) {
+        Schema::table('tenants', function (Blueprint $table) {
             $table->boolean('has_used_trial')->default(false)->after('trial_ends_at');
             $table->timestamp('trial_used_at')->nullable()->after('has_used_trial');
         });
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('schools', function (Blueprint $table) {
+        Schema::table('tenants', function (Blueprint $table) {
             $table->dropColumn(['has_used_trial', 'trial_used_at']);
         });
     }
