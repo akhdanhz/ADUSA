@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="QR Code Settings">
+<x-layouts.app title="QR Code Settings">
     <div class="space-y-6">
         <!-- Header -->
         <div class="flex items-center justify-between">
@@ -54,7 +54,7 @@
                             <select name="default_category"
                                 class="w-full rounded-lg border-gray-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm transition-colors">
                                 <option value="">- Pilih Kategori -</option>
-                                @foreach(['perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling', 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler', 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi', 'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium', 'olahraga', 'keagamaan', 'saran', 'lainnya'] as $cat)
+                                @foreach(\App\Models\Report::CATEGORIES as $cat)
                                     <option value="{{ $cat }}">{{ ucfirst($cat) }}</option>
                                 @endforeach
                             </select>

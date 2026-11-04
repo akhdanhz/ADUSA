@@ -67,12 +67,12 @@
                     <label class="block text-xs font-medium text-gray-500 mb-1">Kategori</label>
                     <select name="category" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                         <option value="">Semua Kategori</option>
-                        <option value="perilaku" {{ request('category') == 'perilaku' ? 'selected' : '' }}>Perilaku</option>
+                        <option value="fasilitas" {{ request('category') == 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
                         <option value="akademik" {{ request('category') == 'akademik' ? 'selected' : '' }}>Akademik</option>
-                        <option value="kehadiran" {{ request('category') == 'kehadiran' ? 'selected' : '' }}>Kehadiran</option>
-                        <option value="bullying" {{ request('category') == 'bullying' ? 'selected' : '' }}>Bullying</option>
-                        <!-- ... other categories ... -->
-                        <option value="lainnya" {{ request('category') == 'lainnya' ? 'selected' : '' }}>Lainnya</option>
+                        <option value="sosial" {{ request('category') == 'sosial' ? 'selected' : '' }}>Sosial</option>
+                        <option value="keamanan" {{ request('category') == 'keamanan' ? 'selected' : '' }}>Keamanan</option>
+                        <option value="administrasi" {{ request('category') == 'administrasi' ? 'selected' : '' }}>Administrasi</option>
+                        <option value="aspirasi" {{ request('category') == 'aspirasi' ? 'selected' : '' }}>Aspirasi</option>
                     </select>
                 </div>
 

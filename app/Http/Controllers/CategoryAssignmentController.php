@@ -34,30 +34,12 @@ class CategoryAssignmentController extends Controller
 
         // All available categories
         $categories = [
-            'perilaku' => 'Perilaku',
-            'akademik' => 'Akademik',
-            'kehadiran' => 'Kehadiran',
-            'bullying' => 'Bullying',
-            'konseling' => 'Konseling',
-            'kesehatan' => 'Kesehatan',
             'fasilitas' => 'Fasilitas',
-            'prestasi' => 'Prestasi',
-            'keamanan' => 'Keamanan',
-            'ekstrakurikuler' => 'Ekstrakurikuler',
+            'akademik' => 'Akademik',
             'sosial' => 'Sosial',
-            'keuangan' => 'Keuangan',
-            'kebersihan' => 'Kebersihan',
-            'kantin' => 'Kantin',
-            'transportasi' => 'Transportasi',
-            'teknologi' => 'Teknologi',
-            'dosen' => 'Dosen',
-            'kurikulum' => 'Kurikulum',
-            'perpustakaan' => 'Perpustakaan',
-            'laboratorium' => 'Laboratorium',
-            'olahraga' => 'Olahraga',
-            'keagamaan' => 'Keagamaan',
-            'saran' => 'Saran',
-            'lainnya' => 'Lainnya',
+            'keamanan' => 'Keamanan',
+            'administrasi' => 'Administrasi',
+            'aspirasi' => 'Aspirasi',
         ];
 
         return view('settings.auto-assignment', compact('assignments', 'staff', 'categories'));
@@ -77,13 +59,7 @@ class CategoryAssignmentController extends Controller
         $validated = $request->validate([
             'category' => [
                 'required',
-                Rule::in([
-                    'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                    'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                    'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                    'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium',
-                    'olahraga', 'keagamaan', 'saran', 'lainnya'
-                ]),
+                Rule::in(\App\Models\Report::CATEGORIES),
             ],
             'assigned_user_id' => ['nullable', 'exists:users,id'],
         ]);

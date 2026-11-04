@@ -148,7 +148,7 @@
             <h3 class="font-semibold text-gray-900 mb-4">Laporan per Kategori</h3>
             <div class="space-y-3">
                 @php
-                    $categoryColors = ['perilaku' => 'bg-purple-500', 'akademik' => 'bg-primary-500', 'kehadiran' => 'bg-secondary-500', 'bullying' => 'bg-red-500', 'konseling' => 'bg-green-500', 'lainnya' => 'bg-gray-500', 'fasilitas' => 'bg-orange-500', 'keamanan' => 'bg-blue-500', 'kebersihan' => 'bg-teal-500'];
+                    $categoryColors = ['fasilitas' => 'bg-orange-500', 'akademik' => 'bg-primary-500', 'sosial' => 'bg-green-500', 'keamanan' => 'bg-blue-500', 'administrasi' => 'bg-teal-500', 'aspirasi' => 'bg-purple-500', 'lainnya' => 'bg-gray-500'];
                     $totalCategory = array_sum($reportsByCategory) ?: 1;
                     $fallbackColors = ['bg-indigo-500', 'bg-pink-500', 'bg-cyan-500'];
                     $colorIndex = 0;

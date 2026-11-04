@@ -15,7 +15,7 @@ class ReportTemplateSeeder extends Seeder
         $templates = [
             [
                 'name' => 'Laporan Bullying',
-                'category' => 'perilaku',
+                'category' => 'sosial',
                 'title_template' => 'Laporan Insiden Bullying',
                 'content_template' => "Waktu Kejadian: \nLokasi: \nPelaku (jika diketahui): \nSaksi: \n\nKronologi Kejadian:\n",
                 'description' => 'Gunakan template ini untuk melaporkan tindakan perundungan atau bullying.',
@@ -45,7 +45,7 @@ class ReportTemplateSeeder extends Seeder
             ],
             [
                 'name' => 'Pelanggaran Tata Tertib',
-                'category' => 'perilaku',
+                'category' => 'sosial',
                 'title_template' => 'Laporan Pelanggaran Tata Tertib',
                 'content_template' => "Nama Mahasiswa (jika diketahui): \nKelas: \nJenis Pelanggaran: \nWaktu & Tempat: \n\nDetail Pelanggaran:\n",
                 'description' => 'Melaporkan mahasiswa yang melanggar aturan kampus.',

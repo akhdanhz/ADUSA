@@ -104,42 +104,12 @@
                     <select id="category" name="category"
                         class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent appearance-none bg-white text-gray-700 @error('category') border-danger-500 @enderror">
                         <option value="">Biarkan AI menentukan kategori</option>
-                        <optgroup label="── Perilaku & Sosial">
-                            <option value="perilaku"      {{ old('category') == 'perilaku'      ? 'selected' : '' }}>Perilaku</option>
-                            <option value="bullying"      {{ old('category') == 'bullying'      ? 'selected' : '' }}>Bullying / Perundungan</option>
-                            <option value="keamanan"      {{ old('category') == 'keamanan'      ? 'selected' : '' }}>Keamanan</option>
-                            <option value="sosial"        {{ old('category') == 'sosial'        ? 'selected' : '' }}>Sosial</option>
-                            <option value="keagamaan"     {{ old('category') == 'keagamaan'     ? 'selected' : '' }}>Keagamaan</option>
-                        </optgroup>
-                        <optgroup label="── Akademik">
-                            <option value="akademik"      {{ old('category') == 'akademik'      ? 'selected' : '' }}>Akademik</option>
-                            <option value="kehadiran"     {{ old('category') == 'kehadiran'     ? 'selected' : '' }}>Kehadiran</option>
-                            <option value="prestasi"      {{ old('category') == 'prestasi'      ? 'selected' : '' }}>Prestasi</option>
-                            <option value="kurikulum"     {{ old('category') == 'kurikulum'     ? 'selected' : '' }}>Kurikulum</option>
-                            <option value="dosen"          {{ old('category') == 'dosen'          ? 'selected' : '' }}>Dosen / Tenaga Pengajar</option>
-                            <option value="laboratorium"  {{ old('category') == 'laboratorium'  ? 'selected' : '' }}>Laboratorium</option>
-                            <option value="perpustakaan"  {{ old('category') == 'perpustakaan'  ? 'selected' : '' }}>Perpustakaan</option>
-                        </optgroup>
-                        <optgroup label="── Fasilitas & Infrastruktur">
-                            <option value="fasilitas"     {{ old('category') == 'fasilitas'     ? 'selected' : '' }}>Fasilitas Umum</option>
-                            <option value="kebersihan"    {{ old('category') == 'kebersihan'    ? 'selected' : '' }}>Kebersihan</option>
-                            <option value="kantin"        {{ old('category') == 'kantin'        ? 'selected' : '' }}>Kantin</option>
-                            <option value="transportasi"  {{ old('category') == 'transportasi'  ? 'selected' : '' }}>Transportasi</option>
-                            <option value="teknologi"     {{ old('category') == 'teknologi'     ? 'selected' : '' }}>Teknologi & IT</option>
-                            <option value="olahraga"      {{ old('category') == 'olahraga'      ? 'selected' : '' }}>Olahraga</option>
-                            <option value="ekstrakurikuler" {{ old('category') == 'ekstrakurikuler' ? 'selected' : '' }}>Ekstrakurikuler</option>
-                        </optgroup>
-                        <optgroup label="── Kesehatan & Konseling">
-                            <option value="kesehatan"     {{ old('category') == 'kesehatan'     ? 'selected' : '' }}>Kesehatan</option>
-                            <option value="konseling"     {{ old('category') == 'konseling'     ? 'selected' : '' }}>Konseling</option>
-                        </optgroup>
-                        <optgroup label="── Keuangan & Administrasi">
-                            <option value="keuangan"      {{ old('category') == 'keuangan'      ? 'selected' : '' }}>Keuangan</option>
-                        </optgroup>
-                        <optgroup label="── Lainnya">
-                            <option value="saran"         {{ old('category') == 'saran'         ? 'selected' : '' }}>Saran / Aspirasi</option>
-                            <option value="lainnya"       {{ old('category') == 'lainnya'       ? 'selected' : '' }}>Lainnya</option>
-                        </optgroup>
+                        <option value="fasilitas" {{ old('category') == 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
+                        <option value="akademik" {{ old('category') == 'akademik' ? 'selected' : '' }}>Akademik</option>
+                        <option value="sosial" {{ old('category') == 'sosial' ? 'selected' : '' }}>Sosial</option>
+                        <option value="keamanan" {{ old('category') == 'keamanan' ? 'selected' : '' }}>Keamanan</option>
+                        <option value="administrasi" {{ old('category') == 'administrasi' ? 'selected' : '' }}>Administrasi</option>
+                        <option value="aspirasi" {{ old('category') == 'aspirasi' ? 'selected' : '' }}>Aspirasi</option>
                     </select>
                     <!-- Chevron icon -->
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">

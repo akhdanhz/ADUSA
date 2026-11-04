@@ -12,6 +12,11 @@ class Report extends Model
 {
     use HasFactory;
 
+    /**
+     * Canonical report categories (the six Smart Triage classes).
+     */
+    public const CATEGORIES = ['fasilitas', 'akademik', 'sosial', 'keamanan', 'administrasi', 'aspirasi'];
+
     protected $fillable = [
         'tenant_id',
         'user_id',
@@ -33,7 +38,9 @@ class Report extends Model
         'is_anonymous',
         'device_fingerprint',
         'urgency',
-    ];
+        'ai_urgency',
+        'manual_urgency',
+        ];
 
     protected $casts = [
         'created_at' => 'datetime',

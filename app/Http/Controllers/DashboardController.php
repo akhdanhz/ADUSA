@@ -189,10 +189,10 @@ class DashboardController extends Controller
     private function getCategoryColor($category)
     {
         return match(strtolower($category)) {
-            'perilaku', 'bullying', 'keamanan' => 'red',
-            'akademik', 'prestasi' => 'blue',
-            'fasilitas', 'kebersihan', 'teknologi' => 'orange',
-            'kehealthan', 'kantin' => 'green',
+            'keamanan' => 'red',
+            'akademik' => 'blue',
+            'fasilitas' => 'orange',
+            'sosial' => 'green',
             default => 'gray'
         };
     }

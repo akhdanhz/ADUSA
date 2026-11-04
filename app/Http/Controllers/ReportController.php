@@ -153,32 +153,7 @@ class ReportController extends Controller
             ],
             'category' => [
                 'nullable', // Now optional - AI will suggest if not provided
-                Rule::in([
-                    'perilaku',
-                    'akademik',
-                    'kehadiran',
-                    'bullying',
-                    'konseling',
-                    'kesehatan',
-                    'fasilitas',
-                    'prestasi',
-                    'keamanan',
-                    'ekstrakurikuler',
-                    'sosial',
-                    'keuangan',
-                    'kebersihan',
-                    'kantin',
-                    'transportasi',
-                    'teknologi',
-                    'dosen',
-                    'kurikulum',
-                    'perpustakaan',
-                    'laboratorium',
-                    'olahraga',
-                    'keagamaan',
-                    'saran',
-                    'lainnya'
-                ]),
+                Rule::in(\App\Models\Report::CATEGORIES),
             ],
             'content' => [
                 'required',
@@ -288,7 +263,7 @@ class ReportController extends Controller
 
         if ($aiResult) {
             $aiSentiment = strtolower($aiResult['sentimen'] ?? 'netral');
-            $aiCategory = strtolower($aiResult['kategori'] ?? 'lainnya');
+            $aiCategory = strtolower($aiResult['kategori'] ?? 'aspirasi');
             $aiUrgency = strtolower($aiResult['urgensi'] ?? 'normal');
             $aiSummary = $aiResult['ringkasan'] ?? null;
             $aiAnalysis = $aiResult['analisis'] ?? null;
@@ -296,7 +271,7 @@ class ReportController extends Controller
             // Fallback to legacy sentimentService
             $fallback = $this->sentimentService->analyzeReportFull($content);
             $aiSentiment = strtolower($fallback['sentiment'] ?? 'netral');
-            $aiCategory = strtolower($fallback['category'] ?? 'lainnya');
+            $aiCategory = strtolower($fallback['category'] ?? 'aspirasi');
             $aiUrgency = strtolower($fallback['urgency'] ?? 'normal');
             $aiSummary = null;
             $aiAnalysis = null;
@@ -327,6 +302,7 @@ class ReportController extends Controller
             'ai_category' => $aiCategory,
             'ai_summary' => $aiSummary,
             'ai_analysis' => $aiAnalysis,
+            'ai_urgency' => $aiUrgency,
             'urgency' => $aiUrgency,
             'status' => 'dikirim',
             'is_anonymous' => $validated['is_anonymous'] ?? false,
@@ -554,32 +530,7 @@ class ReportController extends Controller
             'manual_sentiment' => ['nullable', Rule::in(['positif', 'negatif', 'netral'])],
             'manual_category' => [
                 'nullable',
-                Rule::in([
-                    'perilaku',
-                    'akademik',
-                    'kehadiran',
-                    'bullying',
-                    'konseling',
-                    'kesehatan',
-                    'fasilitas',
-                    'prestasi',
-                    'keamanan',
-                    'ekstrakurikuler',
-                    'sosial',
-                    'keuangan',
-                    'kebersihan',
-                    'kantin',
-                    'transportasi',
-                    'teknologi',
-                    'dosen',
-                    'kurikulum',
-                    'perpustakaan',
-                    'laboratorium',
-                    'olahraga',
-                    'keagamaan',
-                    'saran',
-                    'lainnya'
-                ])
+                Rule::in(\App\Models\Report::CATEGORIES)
             ],
         ]);
 
@@ -836,6 +787,7 @@ class ReportController extends Controller
                 'ai_category' => strtolower($result['kategori'] ?? $report->ai_category),
                 'ai_summary' => $result['ringkasan'] ?? $report->ai_summary,
                 'ai_analysis' => $result['analisis'] ?? $report->ai_analysis,
+                'ai_urgency' => strtolower($result['urgensi'] ?? $report->ai_urgency ?? $report->urgency),
                 'urgency' => strtolower($result['urgensi'] ?? $report->urgency),
             ]);
 

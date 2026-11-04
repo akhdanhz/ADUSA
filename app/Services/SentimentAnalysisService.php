@@ -143,7 +143,7 @@ Anda adalah sistem AI untuk menganalisis laporan di kampus Indonesia.
 Analisis laporan berikut dan berikan:
 1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti laporan. Jangan awali dengan "Laporan" atau "Tentang".
 2. **Sentimen**: positif/negatif/netral
-3. **Kategori**: Pilih SATU dari: [perilaku, akademik, kehadiran, bullying, konseling, kesehatan, fasilitas, prestasi, keamanan, ekstrakurikuler, sosial, keuangan, kebersihan, kantin, transportasi, teknologi, dosen, kurikulum, perpustakaan, laboratorium, olahraga, keagamaan, saran, lainnya]
+3. **Kategori**: Pilih SATU dari: [fasilitas, akademik, sosial, keamanan, administrasi, aspirasi]
 4. **Urgency**: Tentukan tingkat urgensi:
    - **critical**: JIKA mengandung ancaman nyawa, bunuh diri, senjata tajam, narkoba, kebakaran, kekerasan fisik berat, pelecehan seksual.
    - **high**: JIKA mengandung bullying verbal parah, pencurian, perkelahian, merokok, bolos massal, kerusakan fasilitas berbahaya.
@@ -191,16 +191,10 @@ PROMPT;
             }
 
             // Validate category
-            $validCategories = [
-                'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium',
-                'olahraga', 'keagamaan', 'saran', 'lainnya'
-            ];
-            $category = strtolower($parsed['category'] ?? 'lainnya');
+            $validCategories = \App\Models\Report::CATEGORIES;
+            $category = strtolower($parsed['category'] ?? 'aspirasi');
             if (!in_array($category, $validCategories)) {
-                $category = 'lainnya';
+                $category = 'aspirasi';
             }
 
             // Validate urgency
@@ -233,7 +227,7 @@ PROMPT;
         return [
             'title' => \Str::limit($content, 50),
             'sentiment' => 'netral',
-            'category' => 'lainnya',
+            'category' => 'aspirasi',
             'confidence' => 0.0,
         ];
     }
@@ -253,30 +247,12 @@ Analisis laporan berikut dan tentukan:
    - netral: Laporan informatif tanpa sentimen jelas
 
 2. **Kategori**: Pilih SATU kategori yang paling sesuai:
-   - perilaku: Terkait sikap, kedisiplinan, tata tertib, sopan santun
-   - akademik: Terkait nilai, tugas, prestasi belajar, remedial
-   - kehadiran: Terkait absensi, keterlambatan, bolos, izin
-   - bullying: Terkait perundungan, intimidasi, kekerasan fisik/verbal
-   - konseling: Terkait masalah psikologis, butuh bimbingan, curhat
-   - kesehatan: Terkait kesehatan fisik/mental, sakit, izin sakit, P3K
-   - fasilitas: Terkait fasilitas kampus, kerusakan, saran perbaikan
-   - prestasi: Terkait pencapaian, penghargaan, lomba, kejuaraan
-   - keamanan: Terkait keamanan kampus, kehilangan barang, pencurian
-   - ekstrakurikuler: Terkait kegiatan ekskul, klub, organisasi mahasiswa
-   - sosial: Terkait hubungan sosial, konflik antar mahasiswa, pertemanan
-   - keuangan: Terkait SPP, beasiswa, bantuan keuangan, pembayaran
-   - kebersihan: Terkait kebersihan lingkungan, sanitasi, sampah
-   - kantin: Terkait makanan, harga, kebersihan kantin, jajanan
-   - transportasi: Terkait bus kampus, antar-jemput, parkir, kendaraan
-   - teknologi: Terkait internet, komputer, lab IT, e-learning, gadget
-   - dosen: Terkait feedback/laporan tentang pengajar, metode mengajar
-   - kurikulum: Terkait materi pelajaran, jadwal, ujian, PR
-   - perpustakaan: Terkait koleksi buku, layanan perpustakaan, peminjaman
-   - laboratorium: Terkait lab IPA, kimia, fisika, komputer, peralatan lab
-   - olahraga: Terkait kegiatan olahraga, lapangan, peralatan, cedera
-   - keagamaan: Terkait kegiatan rohani, tempat ibadah, toleransi
-   - saran: Saran umum untuk perbaikan kampus, ide, masukan
-   - lainnya: Tidak termasuk kategori di atas
+   - fasilitas: Terkait fasilitas kampus, kerusakan, kebersihan, kantin, transportasi/parkir, perpustakaan, laboratorium, jaringan/teknologi
+   - akademik: Terkait nilai, tugas, perkuliahan, kurikulum, jadwal, ujian, kehadiran, prestasi, dosen
+   - sosial: Terkait hubungan sosial, perilaku, perundungan, konseling, kesehatan, kegiatan organisasi/keagamaan
+   - keamanan: Terkait keamanan kampus, kehilangan barang, pencurian, ancaman
+   - administrasi: Terkait layanan administrasi, keuangan/UKT, beasiswa, pembayaran, surat-menyurat
+   - aspirasi: Saran umum, ide, masukan, dan hal lain yang tidak termasuk kategori di atas
 
 ---
 JUDUL: {$title}
@@ -286,7 +262,7 @@ ISI LAPORAN:
 ---
 
 Berikan jawaban dalam format JSON berikut (HANYA JSON, tanpa teks lain):
-{"sentiment": "positif|negatif|netral", "category": "perilaku|akademik|kehadiran|bullying|konseling|kesehatan|fasilitas|prestasi|keamanan|ekstrakurikuler|sosial|keuangan|kebersihan|kantin|transportasi|teknologi|dosen|kurikulum|perpustakaan|laboratorium|olahraga|keagamaan|saran|lainnya", "confidence": 0.0-1.0}
+{"sentiment": "positif|negatif|netral", "category": "fasilitas|akademik|sosial|keamanan|administrasi|aspirasi", "confidence": 0.0-1.0}
 PROMPT;
     }
 
@@ -321,16 +297,10 @@ PROMPT;
             }
 
             // Validate and normalize category
-            $validCategories = [
-                'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium',
-                'olahraga', 'keagamaan', 'saran', 'lainnya'
-            ];
-            $category = strtolower($parsed['category'] ?? 'lainnya');
+            $validCategories = \App\Models\Report::CATEGORIES;
+            $category = strtolower($parsed['category'] ?? 'aspirasi');
             if (!in_array($category, $validCategories)) {
-                $category = 'lainnya';
+                $category = 'aspirasi';
             }
 
             $confidence = floatval($parsed['confidence'] ?? 0.5);
@@ -354,7 +324,7 @@ PROMPT;
     {
         return [
             'sentiment' => 'netral',
-            'category' => 'lainnya',
+            'category' => 'aspirasi',
             'confidence' => 0.0,
         ];
     }

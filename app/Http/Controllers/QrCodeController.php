@@ -33,7 +33,7 @@ class QrCodeController extends Controller
         $validated = $request->validate([
             'location_name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
-            'default_category' => 'nullable|string|in:perilaku,akademik,kehadiran,bullying,konseling,kesehatan,fasilitas,prestasi,keamanan,ekstrakurikuler,sosial,keuangan,kebersihan,kantin,transportasi,teknologi,dosen,kurikulum,perpustakaan,laboratorium,olahraga,keagamaan,saran,lainnya',
+            'default_category' => 'nullable|string|in:' . implode(',', \App\Models\Report::CATEGORIES),
         ]);
 
         QrCode::generate(

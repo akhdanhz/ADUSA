@@ -600,49 +600,12 @@
                             <select name="manual_category"
                                 class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                 <option value="">-- Biarkan --</option>
-                                <option value="perilaku" {{ $report->manual_category === 'perilaku' ? 'selected' : '' }}>
-                                    Perilaku</option>
-                                <option value="akademik" {{ $report->manual_category === 'akademik' ? 'selected' : '' }}>
-                                    Akademik</option>
-                                <option value="kehadiran" {{ $report->manual_category === 'kehadiran' ? 'selected' : '' }}>
-                                    Kehadiran</option>
-                                <option value="bullying" {{ $report->manual_category === 'bullying' ? 'selected' : '' }}>
-                                    Bullying</option>
-                                <option value="konseling" {{ $report->manual_category === 'konseling' ? 'selected' : '' }}>
-                                    Konseling</option>
-                                <option value="kesehatan" {{ $report->manual_category === 'kesehatan' ? 'selected' : '' }}>
-                                    Kesehatan</option>
-                                <option value="fasilitas" {{ $report->manual_category === 'fasilitas' ? 'selected' : '' }}>
-                                    Fasilitas</option>
-                                <option value="prestasi" {{ $report->manual_category === 'prestasi' ? 'selected' : '' }}>
-                                    Prestasi</option>
-                                <option value="keamanan" {{ $report->manual_category === 'keamanan' ? 'selected' : '' }}>
-                                    Keamanan</option>
-                                <option value="ekstrakurikuler" {{ $report->manual_category === 'ekstrakurikuler' ? 'selected' : '' }}>Ekstrakurikuler</option>
-                                <option value="sosial" {{ $report->manual_category === 'sosial' ? 'selected' : '' }}>Sosial
-                                </option>
-                                <option value="keuangan" {{ $report->manual_category === 'keuangan' ? 'selected' : '' }}>
-                                    Keuangan</option>
-                                <option value="kebersihan" {{ $report->manual_category === 'kebersihan' ? 'selected' : '' }}>
-                                    Kebersihan</option>
-                                <option value="kantin" {{ $report->manual_category === 'kantin' ? 'selected' : '' }}>Kantin
-                                </option>
-                                <option value="transportasi" {{ $report->manual_category === 'transportasi' ? 'selected' : '' }}>Transportasi</option>
-                                <option value="teknologi" {{ $report->manual_category === 'teknologi' ? 'selected' : '' }}>
-                                    Teknologi</option>
-                                <option value="dosen" {{ $report->manual_category === 'dosen' ? 'selected' : '' }}>Dosen</option>
-                                <option value="kurikulum" {{ $report->manual_category === 'kurikulum' ? 'selected' : '' }}>
-                                    Kurikulum</option>
-                                <option value="perpustakaan" {{ $report->manual_category === 'perpustakaan' ? 'selected' : '' }}>Perpustakaan</option>
-                                <option value="laboratorium" {{ $report->manual_category === 'laboratorium' ? 'selected' : '' }}>Laboratorium</option>
-                                <option value="olahraga" {{ $report->manual_category === 'olahraga' ? 'selected' : '' }}>
-                                    Olahraga</option>
-                                <option value="keagamaan" {{ $report->manual_category === 'keagamaan' ? 'selected' : '' }}>
-                                    Keagamaan</option>
-                                <option value="saran" {{ $report->manual_category === 'saran' ? 'selected' : '' }}>Saran
-                                </option>
-                                <option value="lainnya" {{ $report->manual_category === 'lainnya' ? 'selected' : '' }}>Lainnya
-                                </option>
+                                <option value="fasilitas" {{ $report->manual_category === 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
+                                <option value="akademik" {{ $report->manual_category === 'akademik' ? 'selected' : '' }}>Akademik</option>
+                                <option value="sosial" {{ $report->manual_category === 'sosial' ? 'selected' : '' }}>Sosial</option>
+                                <option value="keamanan" {{ $report->manual_category === 'keamanan' ? 'selected' : '' }}>Keamanan</option>
+                                <option value="administrasi" {{ $report->manual_category === 'administrasi' ? 'selected' : '' }}>Administrasi</option>
+                                <option value="aspirasi" {{ $report->manual_category === 'aspirasi' ? 'selected' : '' }}>Aspirasi</option>
                             </select>
                         </div>
 
