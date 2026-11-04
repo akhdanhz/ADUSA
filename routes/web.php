@@ -17,7 +17,9 @@ Route::get('/', function () {
         ->where('is_trial', false)
         ->orderBy('sort_order')
         ->get();
-    return view('landing', compact('packages'));
+    return response()
+        ->view('landing', compact('packages'))
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
 })->name('home');
 
 // Quick Report QR Scan

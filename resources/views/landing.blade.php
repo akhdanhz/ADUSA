@@ -203,7 +203,7 @@
 
                 <!-- CTA Buttons -->
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="/login"
+                    <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
                         class="border border-white/40 hover:border-white hover:bg-white/10 text-white font-medium transition-all px-5 py-2.5 rounded-xl">Login</a>
                     <a href="/register"
                         class="btn-glow border border-white/40 text-white font-semibold py-2.5 px-6 rounded-xl whitespace-nowrap hover:bg-white/10 transition-all">Daftar
@@ -212,7 +212,7 @@
 
                 <!-- Mobile Menu Button & Login -->
                 <div class="md:hidden flex items-center space-x-3">
-                    <a href="/login"
+                    <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
                         class="text-gray-300 hover:text-white font-medium text-sm transition-colors">Login</a>
                     <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-white/10">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -233,7 +233,7 @@
                 <a href="#faq" class="block text-gray-300 hover:text-white font-medium py-2">FAQ</a>
                 <a href="#contact" class="block text-gray-300 hover:text-white font-medium py-2">Kontak</a>
                 <hr class="border-white/10 my-3">
-                <a href="/login" class="block text-gray-300 font-medium py-2">Login</a>
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="block text-gray-300 font-medium py-2">Login</a>
                 <a href="/register" class="block btn-glow text-center text-white font-semibold py-3 rounded-xl">Daftar
                     Perguruan Tinggi</a>
             </div>

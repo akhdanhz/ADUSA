@@ -45,7 +45,7 @@
                 type="text" 
                 id="username" 
                 name="username" 
-                value="{{ old('username') }}"
+                value="{{ old('username', $rememberedUsername ?? '') }}"
                 class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('username') border-danger-500 @enderror"
                 placeholder="Masukkan username, email, atau no. HP"
                 required
@@ -86,6 +86,12 @@
         </div>
 
 <script>
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
     function togglePassword(inputId) {
         const input = document.getElementById(inputId);
         const eye = document.getElementById('eye-icon-' + inputId);
@@ -111,6 +117,8 @@
                 <input 
                     type="checkbox" 
                     name="remember" 
+                    value="1"
+                    {{ (old('remember') || !empty($rememberedUsername)) ? 'checked' : '' }}
                     class="w-4 h-4 text-primary-500 border-gray-300 rounded focus:ring-primary-500"
                 >
                 <span class="ml-2 text-gray-600">Ingat Saya</span>

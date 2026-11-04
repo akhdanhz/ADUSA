@@ -18,9 +18,17 @@ class AuthController extends Controller
     /**
      * Show login form.
      */
-    public function showLogin()
+    public function showLogin(Request $request)
     {
-        return view('auth.login');
+        if (Auth::check()) {
+            return redirect($this->getRedirectPath(Auth::user()));
+        }
+
+        return response()
+            ->view('auth.login', [
+                'rememberedUsername' => $request->cookie('remembered_username'),
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
@@ -102,11 +110,18 @@ class AuthController extends Controller
 
         // Success - reset failed attempts and login
         $user->resetFailedAttempts();
-        Auth::login($user, $request->boolean('remember'));
+        $remember = $request->boolean('remember');
+        Auth::login($user, $remember);
 
-        $request->session()->regenerate();
+        $redirect = redirect()->intended($this->getRedirectPath($user));
 
-        return redirect()->intended($this->getRedirectPath($user));
+        if ($remember) {
+            $redirect->withCookie(cookie('remembered_username', $loginValue, 60 * 24 * 30));
+        } else {
+            $redirect->withoutCookie('remembered_username');
+        }
+
+        return $redirect;
     }
 
     /**
