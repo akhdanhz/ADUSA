@@ -1,6 +1,6 @@
 ﻿<x-layouts.app title="Papan Peringkat">
     <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">🏆 Papan Peringkat Perguruan Tinggi</h1>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Papan Peringkat Perguruan Tinggi</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">Siapa mahasiswa paling aktif berkontribusi untuk perguruan tinggi?</p>
     </div>
 
@@ -29,11 +29,11 @@
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     <div class="flex items-center">
                                         @if($index === 0)
-                                            <span class="text-2xl mr-2">🥇</span>
+                                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mr-2 border border-amber-300">#1</span>
                                         @elseif($index === 1)
-                                            <span class="text-2xl mr-2">🥈</span>
+                                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 text-gray-700 font-bold text-xs mr-2 border border-gray-300">#2</span>
                                         @elseif($index === 2)
-                                            <span class="text-2xl mr-2">🥉</span>
+                                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-100 text-orange-800 font-bold text-xs mr-2 border border-orange-300">#3</span>
                                         @else
                                             <span class="text-lg font-bold text-gray-400 w-8 text-center">{{ $index + 1 }}</span>
                                         @endif
@@ -59,7 +59,7 @@
                                 <td class="px-4 py-3 whitespace-nowrap text-center">
                                     @if($player->current_streak > 0)
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                                            🔥 {{ $player->current_streak }} Hari
+                                            {{ $player->current_streak }} Hari
                                         </span>
                                     @else
                                         <span class="text-gray-400">-</span>
@@ -96,7 +96,7 @@
             <!-- Badges Collection -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
-                    <span class="mr-2">🏅</span> Koleksi Badge
+                    Koleksi Badge
                 </h3>
                 
                 @if($myBadges->count() > 0)
@@ -118,7 +118,9 @@
                     </div>
                 @else
                     <div class="text-center py-8 text-gray-500">
-                        <div class="text-4xl mb-2 grayscale opacity-50">🏆</div>
+                        <div class="w-12 h-12 mx-auto mb-2 text-gray-300 flex items-center justify-center">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
                         <p class="text-sm">Belum ada badge yang diraih.</p>
                         <p class="text-xs mt-2">Kirim laporan untuk mulai mengumpulkan!</p>
                     </div>

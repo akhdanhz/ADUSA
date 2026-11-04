@@ -35,9 +35,9 @@
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ $package->name }}</h3>
                                 <p class="text-gray-500 dark:text-gray-400 text-sm mb-2">{{ $package->description ?? 'Paket langganan' }}</p>
                                 <div class="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400">
-                                    <span>👥 {{ $package->max_users }} pengguna</span>
-                                    <span>📝 {{ $package->max_reports_per_month }} laporan/bulan</span>
-                                    <span>📅 {{ $package->duration_months }} bulan</span>
+                                    <span>{{ $package->max_users }} pengguna</span>
+                                    <span>{{ $package->max_reports_per_month }} laporan/bulan</span>
+                                    <span>{{ $package->duration_months }} bulan</span>
                                 </div>
                             </div>
                             <div class="text-right">
@@ -64,7 +64,7 @@
                         </div>
                         <div id="promo-message" class="mt-2 text-sm {{ $promoCode ? 'text-green-600' : 'hidden' }}">
                             @if($appliedPromo)
-                                ✓ Promo "{{ $appliedPromo->name }}" ({{ $appliedPromo->formatted_value }}) berhasil diterapkan!
+                                Promo "{{ $appliedPromo->name }}" ({{ $appliedPromo->formatted_value }}) berhasil diterapkan!
                             @endif
                         </div>
                     </div>
@@ -325,7 +325,7 @@ async function validatePromo() {
         const messageEl = document.getElementById('promo-message');
         
         if (data.valid) {
-            messageEl.textContent = '✓ ' + data.message;
+            messageEl.textContent = data.message;
             messageEl.className = 'mt-2 text-sm text-green-600';
             messageEl.classList.remove('hidden');
             
@@ -340,12 +340,12 @@ async function validatePromo() {
             document.getElementById('discount-amount').textContent = '-' + data.formatted_discount;
             document.getElementById('total-price').textContent = data.formatted_final_price;
         } else {
-            messageEl.textContent = '✗ ' + data.message;
+            messageEl.textContent = data.message;
             messageEl.className = 'mt-2 text-sm text-red-600';
             messageEl.classList.remove('hidden');
         }
     } catch (error) {
-        document.getElementById('promo-message').textContent = '✗ Gagal memvalidasi kode promo';
+        document.getElementById('promo-message').textContent = 'Gagal memvalidasi kode promo';
         document.getElementById('promo-message').className = 'mt-2 text-sm text-red-600';
         document.getElementById('promo-message').classList.remove('hidden');
     } finally {

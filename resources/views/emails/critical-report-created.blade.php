@@ -122,7 +122,7 @@
 
         <div class="content">
             <div class="alert-box">
-                <p>⚠️ Laporan dengan tingkat urgency CRITICAL telah dibuat dan memerlukan tindakan segera.</p>
+                <p>Laporan dengan tingkat urgency CRITICAL telah dibuat dan memerlukan tindakan segera.</p>
             </div>
 
             <div class="report-details">
@@ -161,7 +161,7 @@
 
             <center>
                 <a href="{{ $reportUrl }}" class="cta-button">
-                    📋 Lihat Detail Laporan
+                    Lihat Detail Laporan
                 </a>
             </center>
 

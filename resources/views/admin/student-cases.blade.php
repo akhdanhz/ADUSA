@@ -123,7 +123,7 @@
     <!-- Export Button -->
     <div class="mt-4">
         <a href="{{ route('admin.export.csv', 'cases') }}" class="btn-secondary text-sm">
-            📁 Export Semua Kasus (CSV)
+            Export Semua Kasus (CSV)
         </a>
     </div>
 </x-layouts.app>

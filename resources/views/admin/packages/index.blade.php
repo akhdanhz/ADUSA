@@ -134,8 +134,8 @@
                         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">{{ $package->description ?? 'Tidak ada deskripsi' }}</p>
 
                         <div class="text-xs text-gray-500 dark:text-gray-400 space-y-1 mb-4">
-                            <p>👥 Max {{ $package->max_users }} pengguna</p>
-                            <p>📝 Max {{ $package->max_reports_per_month }} laporan/bulan</p>
+                            <p>Max {{ $package->max_users }} pengguna</p>
+                            <p>Max {{ $package->max_reports_per_month }} laporan/bulan</p>
                         </div>
 
                         <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">

@@ -267,8 +267,8 @@ class Report extends Model
         }
 
         return match ($this->escalation_level) {
-            1 => '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800">⚠️ Eskalasi Lv.1</span>',
-            2 => '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">🚨 Eskalasi Lv.2</span>',
+            1 => '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800">Eskalasi Lv.1</span>',
+            2 => '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">Eskalasi Lv.2</span>',
             default => null,
         };
     }

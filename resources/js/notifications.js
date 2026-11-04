@@ -78,7 +78,7 @@ class ReportNotificationManager {
     showCriticalReportNotification(report) {
         if (this.permission !== 'granted') return;
 
-        const notification = new Notification('🚨 Laporan Critical Baru!', {
+        const notification = new Notification('Laporan Critical Baru!', {
             body: `${report.title}\nDari: ${report.reporter}\nKategori: ${report.category}`,
             icon: '/favicon.ico',
             badge: '/favicon.ico',

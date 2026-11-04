@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -78,7 +78,7 @@
                 <div class="actions-list">
                     @foreach($actionsTaken as $action)
                         <div class="action-item">
-                            <span class="check-icon">✓</span>
+                            <span class="check-icon">&bull;</span>
                             <div style="font-size: 14px; color: #065f46;">{{ $action }}</div>
                         </div>
                     @endforeach

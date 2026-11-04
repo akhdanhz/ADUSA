@@ -112,7 +112,7 @@
         </div>
         
         <div class="time-warning">
-            🕐 {{ $hoursPending }} Jam Belum Ditangani
+            {{ $hoursPending }} Jam Belum Ditangani
         </div>
         
         <div class="card">
@@ -125,9 +125,9 @@
             <div class="label">Tingkat Urgensi</div>
             <div class="value">
                 @if($report->urgency === 'critical')
-                    <span class="badge badge-critical">🚨 KRITIS</span>
+                    <span class="badge badge-critical">KRITIS</span>
                 @elseif($report->urgency === 'high')
-                    <span class="badge badge-high">⚠️ TINGGI</span>
+                    <span class="badge badge-high">TINGGI</span>
                 @else
                     <span class="badge badge-warning">Normal</span>
                 @endif
@@ -169,7 +169,7 @@
         </center>
         
         <p style="margin-top: 30px; color: #666; font-size: 14px; background: #fff3cd; padding: 15px; border-radius: 6px;">
-            <strong>⚠️ Tindakan Diperlukan:</strong><br>
+            <strong>Tindakan Diperlukan:</strong><br>
             Laporan ini telah melewati batas waktu respons yang diharapkan. Mohon segera ditindaklanjuti untuk memastikan penanganan yang optimal.
         </p>
     </div>

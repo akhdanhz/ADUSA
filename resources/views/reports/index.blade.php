@@ -35,8 +35,8 @@
                     <div class="w-40">
                         <select name="urgency" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                             <option value="">Semua Urgency</option>
-                            <option value="critical" {{ request('urgency') == 'critical' ? 'selected' : '' }}>🚨 Critical</option>
-                            <option value="high" {{ request('urgency') == 'high' ? 'selected' : '' }}>⚠️ High</option>
+                            <option value="critical" {{ request('urgency') == 'critical' ? 'selected' : '' }}>Critical</option>
+                            <option value="high" {{ request('urgency') == 'high' ? 'selected' : '' }}>High</option>
                             <option value="normal" {{ request('urgency') == 'normal' ? 'selected' : '' }}>Normal</option>
                         </select>
                     </div>
@@ -125,11 +125,11 @@
                             <!-- Urgency Badge -->
                             @if($report->urgency === 'critical')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white shrink-0 animate-pulse">
-                                    🚨 KRITIS
+                                    KRITIS
                                 </span>
                             @elseif($report->urgency === 'high')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-800 shrink-0">
-                                    ⚠️ TINGGI
+                                    TINGGI
                                 </span>
                             @endif
 
@@ -206,11 +206,11 @@
                         <!-- Urgency Badge Mobile -->
                         @if($report->urgency === 'critical')
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white animate-pulse">
-                                🚨
+                                KRITIS
                             </span>
                         @elseif($report->urgency === 'high')
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-800">
-                                ⚠️
+                                TINGGI
                             </span>
                         @endif
 

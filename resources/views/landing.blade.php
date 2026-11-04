@@ -7,6 +7,7 @@
     <meta name="description" content="ADUSA - Sistem manajemen laporan digital untuk perguruan tinggi modern.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>ADUSA - Sistem Laporan Mahasiswa Digital</title>
+    <link rel="icon" type="image/png" href="{{ asset('icon-adusa.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
@@ -369,12 +370,12 @@
                             </div>
                         </div>
                         <div
-                            class="flex-1 rounded-2xl overflow-hidden shadow-2xl relative min-h-[300px] h-full group bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-500 border border-white/10 flex items-center justify-center">
-                            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
-                            <svg class="w-40 h-40 text-white opacity-90 group-hover:scale-110 group-hover:opacity-100 transition-all duration-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                            </svg>
+                            class="flex-1 w-full rounded-2xl overflow-hidden shadow-2xl relative border border-white/10 bg-slate-950/40 flex items-center justify-center">
+                            <div class="w-full relative" style="height:0;padding-bottom:100%;">
+                                <iframe src="https://giphy.com/embed/ww9Z3l8wl4szKyRIro" width="100%" height="100%"
+                                    style="position:absolute;top:0;left:0;" frameBorder="0"
+                                    class="giphy-embed w-full h-full rounded-2xl" allowFullScreen></iframe>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -919,29 +920,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ Item 8 -->
-                <div class="glass-card rounded-2xl overflow-hidden faq-item">
-                    <button
-                        class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-white/5 transition-colors">
-                        <span class="text-lg font-semibold text-white pr-8">Apakah ADUSA bisa diintegrasikan dengan
-                            sistem lain yang sudah ada?</span>
-                        <svg class="faq-icon w-6 h-6 text-primary-400 flex-shrink-0 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-answer hidden">
-                        <div class="px-6 pb-6 text-white/70">
-                            <p>Ya, ADUSA menyediakan API untuk integrasi dengan sistem lain seperti sistem akademik,
-                                absensi, atau PPDB. Kami juga mendukung import/export data dalam format Excel dan CSV
-                                untuk memudahkan migrasi data. Untuk kebutuhan integrasi khusus atau custom, silakan
-                                hubungi tim kami untuk mendiskusikan solusi yang sesuai dengan infrastruktur IT perguruan tinggi
-                                Anda.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- CTA after FAQ -->
             <div class="text-center mt-12 reveal">
                 <p class="text-white/70 mb-6">Masih ada pertanyaan lain?</p>
@@ -978,7 +956,7 @@
                     </p>
 
                     <div class="space-y-6">
-                        <a href="https://wa.me/628990772526" target="_blank"
+                        <a href="https://wa.me/6285624036962" target="_blank"
                             class="flex items-center p-5 glass-card rounded-2xl hover:bg-white/5 transition-colors group">
                             <div
                                 class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mr-5">
@@ -1092,7 +1070,7 @@
                     <div class="flex items-center mb-6">
                         <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-10">
                     </div>
-                    <p class="text-white/70">ADUSA adalah sistem manajemen "Pengaduan dan Sampaikan Aspirasi" laporan mahasiswa digital untuk perguruan tinggi.</p>
+                    <p class="text-white/70">ADUSA adalah Sistem Informasi Pengaduan dan Aspirasi Mahasiswa digital untuk perguruan tinggi.</p>
                 </div>
 
                 <!-- Links -->

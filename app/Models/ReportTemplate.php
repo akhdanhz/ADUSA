@@ -77,15 +77,6 @@ class ReportTemplate extends Model
      */
     public function getCategoryIconAttribute(): string
     {
-        $icons = [
-            'perilaku' => '⚠️',
-            'akademik' => '📚',
-            'sosial' => '👥',
-            'fasilitas' => '🏫',
-            'keamanan' => '🔒',
-            'lainnya' => '📝',
-        ];
-
-        return $this->icon ?? ($icons[$this->category] ?? '📋');
+        return $this->icon ?? '';
     }
 }

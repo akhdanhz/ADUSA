@@ -165,7 +165,7 @@
 
                                 <!-- Instructions -->
                                 <div class="bg-primary-50 border border-primary-200 rounded-xl p-4">
-                                    <p class="text-sm font-semibold text-primary-900 mb-2">📱 Cara Pembayaran:</p>
+                                    <p class="text-sm font-semibold text-primary-900 mb-2">Cara Pembayaran:</p>
                                     <ol class="text-sm text-primary-800 space-y-1 ml-4 list-decimal">
                                         <li>Buka aplikasi e-wallet / m-banking</li>
                                         <li>Pilih menu Scan QR / QRIS</li>
@@ -412,7 +412,7 @@
             // Try modern clipboard API first
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(vaNumber).then(() => {
-                    showToast('✓ Nomor VA berhasil disalin!', 'success');
+                    showToast('Nomor VA berhasil disalin!', 'success');
                 }).catch(err => {
                     console.error('Clipboard API failed:', err);
                     // Fallback to old method
@@ -437,13 +437,13 @@
             try {
                 const successful = document.execCommand('copy');
                 if (successful) {
-                    showToast('✓ Nomor VA berhasil disalin!', 'success');
+                    showToast('Nomor VA berhasil disalin!', 'success');
                 } else {
-                    showToast('✗ Gagal menyalin. Silakan copy manual', 'error');
+                    showToast('Gagal menyalin. Silakan copy manual', 'error');
                 }
             } catch (err) {
                 console.error('Fallback copy failed:', err);
-                showToast('✗ Gagal menyalin. Silakan copy manual', 'error');
+                showToast('Gagal menyalin. Silakan copy manual', 'error');
             }
             document.body.removeChild(textArea);
         }
@@ -460,7 +460,7 @@
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(url).then(() => {
-                    showToast('✓ URL QR Code berhasil disalin!', 'success');
+                    showToast('URL QR Code berhasil disalin!', 'success');
                 }).catch(err => {
                     console.error('Clipboard API failed:', err);
                     copyToClipboardFallback(url);
@@ -520,7 +520,7 @@
                 console.error('Error checking status:', error);
                 statusAlert.className = 'mt-4 p-4 rounded-xl bg-red-50 border border-red-200';
                 statusMessage.className = 'text-red-800';
-                statusMessage.textContent = '✗ Gagal mengecek status: ' + error.message;
+                statusMessage.textContent = 'Gagal mengecek status: ' + error.message;
                 statusAlert.classList.remove('hidden');
             } finally {
                 btn.disabled = false;

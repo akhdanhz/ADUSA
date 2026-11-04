@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <link rel="icon" type="image/png" href="<?php echo e(asset('icon-adusa.png')); ?>">
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#667eea">
@@ -760,7 +761,7 @@
                     // Play sound if new notifications
                     if (newCount > lastNotificationCount) {
                         playNotificationSound();
-                        showToast('Ada notifikasi baru! 🔔', 'info');
+                        showToast('Ada notifikasi baru!', 'info');
                     }
                 } else if (badge) {
                     badge.classList.add('hidden');

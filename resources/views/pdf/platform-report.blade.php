@@ -104,7 +104,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>📊 Laporan Platform ADUSA</h1>
+        <h1>Laporan Platform ADUSA</h1>
         <p>Tanggal: {{ date('d F Y') }}</p>
     </div>
 

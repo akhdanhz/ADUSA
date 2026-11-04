@@ -44,8 +44,8 @@
                     <div class="w-40">
                         <select name="urgency" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                             <option value="">Semua Urgency</option>
-                            <option value="critical" <?php echo e(request('urgency') == 'critical' ? 'selected' : ''); ?>>🚨 Critical</option>
-                            <option value="high" <?php echo e(request('urgency') == 'high' ? 'selected' : ''); ?>>⚠️ High</option>
+                            <option value="critical" <?php echo e(request('urgency') == 'critical' ? 'selected' : ''); ?>>Critical</option>
+                            <option value="high" <?php echo e(request('urgency') == 'high' ? 'selected' : ''); ?>>High</option>
                             <option value="normal" <?php echo e(request('urgency') == 'normal' ? 'selected' : ''); ?>>Normal</option>
                         </select>
                     </div>
@@ -135,11 +135,11 @@
                             <!-- Urgency Badge -->
                             <?php if($report->urgency === 'critical'): ?>
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white shrink-0 animate-pulse">
-                                    🚨 KRITIS
+                                    KRITIS
                                 </span>
                             <?php elseif($report->urgency === 'high'): ?>
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-800 shrink-0">
-                                    ⚠️ TINGGI
+                                    TINGGI
                                 </span>
                             <?php endif; ?>
 
@@ -222,11 +222,11 @@
                         <!-- Urgency Badge Mobile -->
                         <?php if($report->urgency === 'critical'): ?>
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white animate-pulse">
-                                🚨
+                                KRITIS
                             </span>
                         <?php elseif($report->urgency === 'high'): ?>
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-800">
-                                ⚠️
+                                TINGGI
                             </span>
                         <?php endif; ?>
 

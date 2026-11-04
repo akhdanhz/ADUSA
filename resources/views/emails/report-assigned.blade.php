@@ -104,9 +104,9 @@
             <div class="label">Tingkat Urgensi</div>
             <div class="value">
                 @if($report->urgency === 'critical')
-                    <span class="badge badge-critical">🚨 KRITIS</span>
+                    <span class="badge badge-critical">KRITIS</span>
                 @elseif($report->urgency === 'high')
-                    <span class="badge badge-high">⚠️ TINGGI</span>
+                    <span class="badge badge-high">TINGGI</span>
                 @else
                     <span class="badge badge-normal">Normal</span>
                 @endif

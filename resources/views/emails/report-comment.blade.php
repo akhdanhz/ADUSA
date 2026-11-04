@@ -99,13 +99,13 @@
             <div class="label">Status Laporan</div>
             <div class="value">
                 @if($report->status === 'selesai')
-                    <span style="color: #28a745; font-weight: 600;">✓ Selesai</span>
+                    <span style="color: #28a745; font-weight: 600;">Selesai</span>
                 @elseif($report->status === 'ditindaklanjuti')
-                    <span style="color: #0d6efd; font-weight: 600;">⚙️ Ditindaklanjuti</span>
+                    <span style="color: #0d6efd; font-weight: 600;">Ditindaklanjuti</span>
                 @elseif($report->status === 'diproses')
-                    <span style="color: #ffc107; font-weight: 600;">⏳ Diproses</span>
+                    <span style="color: #ffc107; font-weight: 600;">Diproses</span>
                 @else
-                    <span style="color: #6c757d; font-weight: 600;">📨 Dikirim</span>
+                    <span style="color: #6c757d; font-weight: 600;">Dikirim</span>
                 @endif
             </div>
         </div>

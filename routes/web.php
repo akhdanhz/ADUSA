@@ -143,6 +143,8 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
     // Reports
     Route::resource('reports', \App\Http\Controllers\ReportController::class)
         ->except(['edit', 'update']);
+    Route::post('/reports/{report}/reanalyze', [\App\Http\Controllers\ReportController::class, 'reanalyze'])
+        ->name('reports.reanalyze');
     Route::patch('/reports/{report}/status', [\App\Http\Controllers\ReportController::class, 'updateStatus'])
         ->name('reports.status');
     Route::patch('/reports/{report}/classification', [\App\Http\Controllers\ReportController::class, 'updateClassification'])

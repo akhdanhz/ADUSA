@@ -14,7 +14,7 @@ class SentimentAnalysisService
     public function __construct()
     {
         $this->apiKey = (string) config('services.gemini.api_key', '');
-        $this->model = (string) config('services.gemini.model', 'gemini-3.6-flash');
+        $this->model = (string) config('services.gemini.model', 'gemini-3.8-flash');
         // Use v1 API (v1beta deprecated for some models)
         $this->endpoint = "https://generativelanguage.googleapis.com/v1/models/{$this->model}:generateContent";
     }
@@ -50,7 +50,7 @@ class SentimentAnalysisService
                 'generationConfig' => [
                     'temperature' => 0.1,
                     'topP' => 0.8,
-                    'maxOutputTokens' => 256,
+                    'maxOutputTokens' => 2048,
                 ],
             ]);
 
@@ -107,7 +107,7 @@ class SentimentAnalysisService
                 'generationConfig' => [
                     'temperature' => 0.2,
                     'topP' => 0.8,
-                    'maxOutputTokens' => 300,
+                    'maxOutputTokens' => 2048,
                 ],
             ]);
 

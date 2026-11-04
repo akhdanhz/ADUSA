@@ -15,11 +15,20 @@
         <div class="lg:col-span-2 space-y-6">
             <!-- Report Content -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <span
-                        class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
-                        {{ ucfirst($report->category) }}
-                    </span>
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
+                            {{ ucfirst($report->category) }}
+                        </span>
+                        @if($report->urgency === 'critical')
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200">Critical</span>
+                        @elseif($report->urgency === 'high')
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">High</span>
+                        @else
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">Normal</span>
+                        @endif
+                    </div>
                     <span class="text-sm text-gray-500">{{ $report->created_at->format('d/m/Y H:i') }}</span>
                 </div>
 
@@ -104,9 +113,9 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Tipe Komentar</label>
                                 <select name="type"
                                     class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
-                                    <option value="comment">💬 Komentar</option>
-                                    <option value="follow_up">📋 Tindak Lanjut</option>
-                                    <option value="action_taken">✅ Aksi/Resolusi</option>
+                                    <option value="comment">Komentar</option>
+                                    <option value="follow_up">Tindak Lanjut</option>
+                                    <option value="action_taken">Aksi/Resolusi</option>
                                 </select>
                             </div>
                             <div>
@@ -487,6 +496,27 @@
                     </div>
                 </div>
                 @endif
+
+                <!-- Urgency Section -->
+                <div class="mb-4 pb-4 border-b border-gray-100">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Tingkat Urgensi</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">AI Deteksi:</span>
+                        @if($report->urgency === 'critical')
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200">
+                                Critical
+                            </span>
+                        @elseif($report->urgency === 'high')
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                                High
+                            </span>
+                        @else
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+                                Normal
+                            </span>
+                        @endif
+                    </div>
+                </div>
 
                 <!-- Sentiment Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">

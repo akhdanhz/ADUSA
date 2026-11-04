@@ -15,15 +15,17 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
+use App\Services\GeminiService;
 use App\Services\ImageCompressionService;
 
 class ReportController extends Controller
 {
-
+    protected GeminiService $geminiService;
     protected SentimentAnalysisService $sentimentService;
 
-    public function __construct(SentimentAnalysisService $sentimentService)
+    public function __construct(GeminiService $geminiService, SentimentAnalysisService $sentimentService)
     {
+        $this->geminiService = $geminiService;
         $this->sentimentService = $sentimentService;
     }
 
@@ -273,27 +275,59 @@ class ReportController extends Controller
             }
         }
 
-        // Use Google Gemini AI for FULL analysis (title + sentiment + category) in ONE call
-        $aiResult = $this->sentimentService->analyzeReportFull($validated['content']);
-
-        // Use user-provided title
         $title = $validated['title'];
+        $content = $validated['content'];
+
+        // Use Google Gemini AI for FULL analysis (sentimen, kategori, urgensi, ringkasan, analisis)
+        $aiResult = null;
+        try {
+            $aiResult = $this->geminiService->analyzeReport($title, $content);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('GeminiService analyzeReport error: ' . $e->getMessage());
+        }
+
+        if ($aiResult) {
+            $aiSentiment = strtolower($aiResult['sentimen'] ?? 'netral');
+            $aiCategory = strtolower($aiResult['kategori'] ?? 'lainnya');
+            $aiUrgency = strtolower($aiResult['urgensi'] ?? 'normal');
+            $aiSummary = $aiResult['ringkasan'] ?? null;
+            $aiAnalysis = $aiResult['analisis'] ?? null;
+        } else {
+            // Fallback to legacy sentimentService
+            $fallback = $this->sentimentService->analyzeReportFull($content);
+            $aiSentiment = strtolower($fallback['sentiment'] ?? 'netral');
+            $aiCategory = strtolower($fallback['category'] ?? 'lainnya');
+            $aiUrgency = strtolower($fallback['urgency'] ?? 'normal');
+            $aiSummary = null;
+            $aiAnalysis = null;
+        }
+
+        // Validate sentiment
+        if (!in_array($aiSentiment, ['positif', 'negatif', 'netral'])) {
+            $aiSentiment = 'netral';
+        }
+        // Validate urgency
+        if (!in_array($aiUrgency, ['normal', 'high', 'critical'])) {
+            $aiUrgency = 'normal';
+        }
 
         // Use user-selected category or fallback to AI-suggested category
         $userCategory = $validated['category'] ?? null;
-        $finalCategory = $userCategory ?? $aiResult['category'];
+        $finalCategory = $userCategory ?? $aiCategory;
 
         $report = Report::create([
             'school_id' => $user->school_id,
             'user_id' => $user->id, // Always store user_id - is_anonymous flag controls visibility
             'reported_user_id' => $reportedUserId,
             'title' => $title,
-            'content' => $validated['content'],
+            'content' => $content,
             'category' => $finalCategory,
             'attachment_path' => $attachmentPath,
-            'ai_classification' => $aiResult['sentiment'],
-            'ai_category' => $aiResult['category'],
-            'urgency' => $aiResult['urgency'] ?? 'normal', // Save urgency
+            'ai_classification' => $aiSentiment,
+            'ai_category' => $aiCategory,
+            'ai_summary' => $aiSummary,
+            'ai_analysis' => $aiAnalysis,
+            'urgency' => $aiUrgency,
             'status' => 'dikirim',
             'is_anonymous' => $validated['is_anonymous'] ?? false,
             'device_fingerprint' => $validated['device_fingerprint'] ?? null,
@@ -771,6 +805,44 @@ class ReportController extends Controller
         $report->update(['assigned_to' => null]);
 
         return back()->with('success', 'Penugasan laporan berhasil dihapus.');
+    }
+
+    /**
+     * Re-run AI analysis on an existing report.
+     */
+    public function reanalyze(Report $report)
+    {
+        $user = auth()->user();
+
+        // Authorization check
+        if (!$user->isSuperAdmin()) {
+            if ($user->school_id !== $report->school_id) {
+                abort(403);
+            }
+            if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) && $user->id !== $report->user_id) {
+                abort(403);
+            }
+        }
+
+        $result = $this->geminiService->analyzeReport(
+            $report->title,
+            $report->content,
+            $report->created_at ? $report->created_at->format('l, d F Y pukul H:i:s T') : null
+        );
+
+        if ($result) {
+            $report->update([
+                'ai_classification' => strtolower($result['sentimen'] ?? $report->ai_classification),
+                'ai_category' => strtolower($result['kategori'] ?? $report->ai_category),
+                'ai_summary' => $result['ringkasan'] ?? $report->ai_summary,
+                'ai_analysis' => $result['analisis'] ?? $report->ai_analysis,
+                'urgency' => strtolower($result['urgensi'] ?? $report->urgency),
+            ]);
+
+            return back()->with('success', 'Analisis AI Gemini berhasil diperbarui!');
+        }
+
+        return back()->with('error', 'Gagal menghubungi Gemini AI. Silakan coba sesaat lagi.');
     }
 }
 

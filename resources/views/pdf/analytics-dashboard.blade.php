@@ -157,7 +157,7 @@
     </div>
 
     <div class="meeting-info">
-        📊 Laporan untuk Rapat Koordinasi<br>
+        Laporan untuk Rapat Koordinasi<br>
         <span style="font-size: 10px;">Dicetak pada: {{ now()->translatedFormat('l, d F Y') }}</span>
     </div>
 

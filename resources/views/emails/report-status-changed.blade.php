@@ -49,7 +49,7 @@
             
             @if($newStatus === 'selesai')
             <div style="background: #dcfce7; border-left: 4px solid #16a34a; padding: 15px; margin: 20px 0; border-radius: 4px;">
-                <strong>✅ Selamat!</strong> Laporan Anda telah selesai ditangani.
+                <strong>Selamat!</strong> Laporan Anda telah selesai ditangani.
             </div>
             @endif
             

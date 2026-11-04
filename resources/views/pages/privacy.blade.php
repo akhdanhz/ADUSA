@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -215,7 +215,7 @@
                     </p>
                     <div class="space-y-2 text-white/80">
                         <p><strong class="text-white">Email:</strong> <a href="mailto:support@adusa.systems" class="text-emerald-400 hover:text-emerald-300">support@adusa.systems</a></p>
-                        <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/628990772526" class="text-emerald-400 hover:text-emerald-300">+62 899 077 2526</a></p>
+                        <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/6285624036962" class="text-emerald-400 hover:text-emerald-300">+62 856 2403 6962</a></p>
                         <p><strong class="text-white">Perusahaan:</strong> PT. Kreasi Digital Creative Minds Indonesia</p>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">� {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

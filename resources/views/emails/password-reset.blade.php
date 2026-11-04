@@ -35,7 +35,7 @@
             </p>
             
             <div class="warning-box">
-                <strong>⚠️ Penting:</strong>
+                <strong>Penting:</strong>
                 <ul style="margin: 10px 0 0 0; padding-left: 20px;">
                     <li>Link ini hanya berlaku selama <strong>60 menit</strong></li>
                     <li>Jika Anda tidak meminta reset password, abaikan email ini</li>

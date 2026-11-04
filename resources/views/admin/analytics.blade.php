@@ -164,16 +164,16 @@
         <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Export Data</h3>
         <div class="flex flex-wrap gap-3">
             <a href="{{ route('admin.export.csv', 'schools') }}" class="btn-secondary text-sm">
-                📊 Export Perguruan Tinggi (CSV)
+                Export Perguruan Tinggi (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'reports') }}" class="btn-secondary text-sm">
-                📋 Export Laporan (CSV)
+                Export Laporan (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'cases') }}" class="btn-secondary text-sm">
-                📁 Export Kasus (CSV)
+                Export Kasus (CSV)
             </a>
             <a href="{{ route('admin.export.pdf') }}" class="btn-primary text-sm">
-                📄 Export Laporan Platform (PDF)
+                Export Laporan Platform (PDF)
             </a>
         </div>
     </div>

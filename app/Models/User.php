@@ -204,7 +204,7 @@ class User extends Authenticatable
             'super_admin' => 'Super Admin',
             'admin_sekolah' => 'Admin Perguruan Tinggi',
             'manajemen_sekolah' => 'Manajemen Perguruan Tinggi',
-            'staf_kesiswaan' => 'Tenaga Kesiswaan',
+            'staf_kesiswaan' => 'Staf Kemahasiswaan',
             'guru' => 'Dosen',
             'siswa' => 'Mahasiswa',
             default => 'Unknown',

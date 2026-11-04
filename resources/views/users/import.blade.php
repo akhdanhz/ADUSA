@@ -160,11 +160,11 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nama</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Huruf dan spasi saja</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, dosen, staf_kesiswaan, manajemen_sekolah</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nip_nisn</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nama</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Huruf dan spasi saja</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, dosen, staf_kesiswaan, manajemen_sekolah</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nip_nisn</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">telepon</td><td class="px-3 py-2">-</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format +62...</td></tr>
                     </tbody>
                 </table>
