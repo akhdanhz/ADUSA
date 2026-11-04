@@ -414,7 +414,7 @@ class ReportController extends Controller
             }
         }
 
-        $report->load(['user', 'tenant', 'accusedUsers']);
+        $report->load(['user', 'tenant', 'accusedUsers', 'auditLogs', 'comments']);
 
         return view('reports.show', compact('report'));
     }
@@ -479,8 +479,8 @@ class ReportController extends Controller
             }
         }
 
-        // Audit log for critical/high reports
-        if (ReportAuditLog::shouldAudit($report)) {
+        // Log status change timestamp for status progress tracking & audit trail
+        if ($oldStatus !== $validated['status']) {
             ReportAuditLog::logAction(
                 $report,
                 $user,

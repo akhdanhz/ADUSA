@@ -133,6 +133,61 @@ class Report extends Model
     }
 
     /**
+     * Get audit logs on this report.
+     */
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(ReportAuditLog::class);
+    }
+
+    /**
+     * Get timestamps for each report status stage (dikirim, diproses, ditindaklanjuti, selesai).
+     */
+    public function getStatusTimestamps(): array
+    {
+        $order = [
+            'dikirim' => 1,
+            'diproses' => 2,
+            'ditindaklanjuti' => 3,
+            'selesai' => 4,
+        ];
+        $currentIdx = $order[$this->status] ?? 1;
+
+        $logs = $this->relationLoaded('auditLogs')
+            ? $this->auditLogs->where('action', 'status_changed')->sortBy('created_at')
+            : $this->auditLogs()->where('action', 'status_changed')->orderBy('created_at')->get();
+
+        $logTimestamps = [];
+        foreach ($logs as $log) {
+            $newStatus = $log->metadata['new_status'] ?? null;
+            if ($newStatus) {
+                $logTimestamps[$newStatus] = $log->created_at;
+            }
+        }
+
+        $comments = $this->relationLoaded('comments')
+            ? $this->comments->sortBy('created_at')
+            : $this->comments()->orderBy('created_at')->get();
+
+        $firstCommentAt = $comments->first()?->created_at;
+        $firstFollowUpAt = $comments->where('type', 'follow_up')->first()?->created_at;
+        $lastResolutionAt = $comments->where('type', 'action_taken')->last()?->created_at;
+
+        return [
+            'dikirim' => $this->created_at,
+            'diproses' => $currentIdx >= 2
+                ? ($logTimestamps['diproses'] ?? $firstCommentAt ?? ($this->status === 'diproses' ? $this->updated_at : $this->created_at))
+                : null,
+            'ditindaklanjuti' => $currentIdx >= 3
+                ? ($logTimestamps['ditindaklanjuti'] ?? $firstFollowUpAt ?? ($this->status === 'ditindaklanjuti' ? $this->updated_at : $this->updated_at))
+                : null,
+            'selesai' => $currentIdx >= 4
+                ? ($logTimestamps['selesai'] ?? $lastResolutionAt ?? $this->updated_at)
+                : null,
+        ];
+    }
+
+    /**
      * Get current classification (manual takes precedence over AI).
      */
     public function getClassification(): ?string
