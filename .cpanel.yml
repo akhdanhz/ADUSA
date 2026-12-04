@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export PUBLIC_PATH=$HOME/public_html
+    - /bin/mkdir -p $PUBLIC_PATH
+    - /bin/cp -R public/. $PUBLIC_PATH/
+    - /bin/sed -i "s|__DIR__.'/../vendor/autoload.php'|__DIR__.'/../adusa-app/vendor/autoload.php'|g" $PUBLIC_PATH/index.php
+    - /bin/sed -i "s|__DIR__.'/../bootstrap/app.php'|__DIR__.'/../adusa-app/bootstrap/app.php'|g" $PUBLIC_PATH/index.php
+    - /bin/ln -sfn $HOME/adusa-app/storage/app/public $PUBLIC_PATH/storage
+    - if [ -f ".env" ] && [ -d "vendor" ]; then php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache; fi
