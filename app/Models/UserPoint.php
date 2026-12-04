@@ -46,10 +46,10 @@ class UserPoint extends Model
     public function getActionLabelAttribute(): string
     {
         return match ($this->action) {
-            'report_submitted' => 'Mengirim Laporan',
-            'report_resolved' => 'Laporan Selesai Ditangani',
+            'report_submitted' => 'Mengirim Aduan',
+            'report_resolved' => 'Aduan Selesai Ditangani',
             'streak_bonus' => 'Bonus Aktivitas Harian',
-            'first_report' => 'Laporan Pertama',
+            'first_report' => 'Aduan Pertama',
             'badge_earned' => 'Mendapat Badge',
             default => ucfirst(str_replace('_', ' ', $this->action)),
         };

@@ -26,7 +26,7 @@ class ContactController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:100',
-            'school_name' => 'nullable|string|max:100',
+            'tenant_name' => 'nullable|string|max:100',
             'whatsapp' => 'nullable|string|max:20',
             'message' => 'required|string|max:2000',
         ]);
@@ -39,7 +39,7 @@ class ContactController extends Controller
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'phone' => $validated['whatsapp'] ?? null,
-                'school_name' => $validated['school_name'] ?? null,
+                'tenant_name' => $validated['tenant_name'] ?? null,
                 'message' => $validated['message'],
                 'status' => ContactMessage::STATUS_UNREAD,
             ]);
@@ -60,7 +60,7 @@ class ContactController extends Controller
     }
 
     /**
-     * Display the support contact page for School Admin.
+     * Display the support contact page for Tenant Admin.
      */
     public function supportPage()
     {
@@ -99,14 +99,14 @@ class ContactController extends Controller
         try {
             ContactMessage::create([
                 'user_id' => $user->id,
-                'school_id' => $user->school_id,
+                'tenant_id' => $user->tenant_id,
                 'source' => ContactMessage::SOURCE_APP,
                 'channel' => ContactMessage::CHANNEL_WEB, // Always web for user messages
                 'type' => $validated['type'],
                 'name' => $user->name,
                 'email' => $user->email,
                 'phone' => $user->phone ?? null,
-                'school_name' => $user->school?->name,
+                'tenant_name' => $user->tenant?->name,
                 'subject' => $validated['subject'],
                 'message' => $validated['message'],
                 'status' => ContactMessage::STATUS_UNREAD,
@@ -206,7 +206,7 @@ class ContactController extends Controller
     }
 
     /**
-     * Store reply from user/school admin
+     * Store reply from user/tenant admin
      */
     public function storeUserReply(Request $request, ContactMessage $message)
     {
@@ -260,7 +260,7 @@ class ContactController extends Controller
      */
     public function index(Request $request)
     {
-        $query = ContactMessage::with(['user', 'school', 'repliedByUser']);
+        $query = ContactMessage::with(['user', 'tenant', 'repliedByUser']);
 
         // Filter by status
         if ($request->filled('status')) {
@@ -307,7 +307,7 @@ class ContactController extends Controller
         // Mark as read when viewing
         $message->markAsRead();
 
-        $message->load(['user', 'school', 'repliedByUser', 'replies.user']);
+        $message->load(['user', 'tenant', 'repliedByUser', 'replies.user']);
 
         return view('admin.messages.show', [
             'message' => $message,
@@ -398,7 +398,7 @@ class ContactController extends Controller
             if ($message->user_id) {
                 \App\Models\Notification::create([
                     'user_id' => $message->user_id,
-                    'school_id' => $message->school_id,
+                    'tenant_id' => $message->tenant_id,
                     'type' => 'support_reply',
                     'title' => 'Balasan dari Support',
                     'message' => "Pesan Anda telah dibalas via {$channelLabel}. " .

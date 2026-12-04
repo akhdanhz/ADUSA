@@ -100,23 +100,23 @@
 </head>
 <body>
     <div class="header">
-        <h1>Eskalasi Laporan</h1>
+        <h1>Eskalasi Aduan</h1>
     </div>
     
     <div class="content">
         <div class="alert-box">
             <strong>Peringatan Eskalasi Otomatis</strong>
             <p style="margin: 10px 0 0 0;">
-                Laporan berikut telah menunggu <strong>{{ $hoursPending }} jam</strong> tanpa tindak lanjut.
+                Aduan berikut telah menunggu <strong>{{ $hoursPending }} jam</strong> tanpa tindak lanjut.
             </p>
         </div>
         
         <div class="time-warning">
-            🕐 {{ $hoursPending }} Jam Belum Ditangani
+            {{ $hoursPending }} Jam Belum Ditangani
         </div>
         
         <div class="card">
-            <div class="label">Judul Laporan</div>
+            <div class="label">Judul Aduan</div>
             <div class="value"><strong>{{ $report->title }}</strong></div>
             
             <div class="label">Kategori</div>
@@ -125,9 +125,9 @@
             <div class="label">Tingkat Urgensi</div>
             <div class="value">
                 @if($report->urgency === 'critical')
-                    <span class="badge badge-critical">🚨 KRITIS</span>
+                    <span class="badge badge-critical">KRITIS</span>
                 @elseif($report->urgency === 'high')
-                    <span class="badge badge-high">⚠️ TINGGI</span>
+                    <span class="badge badge-high">TINGGI</span>
                 @else
                     <span class="badge badge-warning">Normal</span>
                 @endif
@@ -138,7 +138,7 @@
                 <span class="badge badge-warning">{{ ucfirst($report->status) }}</span>
             </div>
             
-            <div class="label">Isi Laporan</div>
+            <div class="label">Isi Aduan</div>
             <div class="value">{{ Str::limit($report->content, 200) }}</div>
             
             <div class="label">Dilaporkan oleh</div>
@@ -150,7 +150,7 @@
                 @endif
             </div>
             
-            <div class="label">Tanggal Laporan</div>
+            <div class="label">Tanggal Aduan</div>
             <div class="value">{{ $report->created_at->format('d F Y, H:i') }} WIB</div>
             
             @if($report->assigned_to)
@@ -169,14 +169,14 @@
         </center>
         
         <p style="margin-top: 30px; color: #666; font-size: 14px; background: #fff3cd; padding: 15px; border-radius: 6px;">
-            <strong>⚠️ Tindakan Diperlukan:</strong><br>
-            Laporan ini telah melewati batas waktu respons yang diharapkan. Mohon segera ditindaklanjuti untuk memastikan penanganan yang optimal.
+            <strong>Tindakan Diperlukan:</strong><br>
+            Aduan ini telah melewati batas waktu respons yang diharapkan. Mohon segera ditindaklanjuti untuk memastikan penanganan yang optimal.
         </p>
     </div>
     
     <div class="footer">
         <p>Email otomatis dari ADUSA<br>
-        {{ $report->school->name }}</p>
+        {{ $report->tenant->name }}</p>
     </div>
 </body>
 </html>

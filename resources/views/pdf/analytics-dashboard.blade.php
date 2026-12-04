@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -152,12 +152,12 @@
 </head>
 <body>
     <div class="header">
-        <h1>{{ $school->name }}</h1>
+        <h1>{{ $tenant->name }}</h1>
         <h2>Dashboard Analitik ADUSA</h2>
     </div>
 
     <div class="meeting-info">
-        📊 Laporan untuk Rapat Koordinasi<br>
+        Aduan untuk Rapat Koordinasi<br>
         <span style="font-size: 10px;">Dicetak pada: {{ now()->translatedFormat('l, d F Y') }}</span>
     </div>
 
@@ -167,7 +167,7 @@
             <tr>
                 <td>
                     <div class="stats-number">{{ $stats['totalReports'] }}</div>
-                    <div class="stats-label">Total Laporan</div>
+                    <div class="stats-label">Total Aduan</div>
                 </td>
                 <td>
                     <div class="stats-number purple">{{ $stats['thisMonthReports'] }}</div>
@@ -207,7 +207,7 @@
         <tr>
             <td>
                 <div class="section">
-                    <div class="section-title">Laporan per Kategori</div>
+                    <div class="section-title">Aduan per Kategori</div>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -232,7 +232,7 @@
             </td>
             <td>
                 <div class="section">
-                    <div class="section-title">Laporan per Status</div>
+                    <div class="section-title">Aduan per Status</div>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -259,7 +259,7 @@
     </table>
 
     <div class="section">
-        <div class="section-title">Klasifikasi Laporan</div>
+        <div class="section-title">Klasifikasi Aduan</div>
         <table class="classification-grid">
             <tr>
                 <td class="class-positif">
@@ -295,7 +295,7 @@
                     <td>{{ $index + 1 }}</td>
                     <td>{{ $reporter->name }}</td>
                     <td>{{ ucfirst(str_replace('_', ' ', $reporter->role)) }}</td>
-                    <td>{{ $reporter->total }} laporan</td>
+                    <td>{{ $reporter->total }} aduan</td>
                 </tr>
                 @empty
                 <tr>

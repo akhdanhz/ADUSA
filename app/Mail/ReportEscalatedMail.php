@@ -31,7 +31,7 @@ class ReportEscalatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Eskalasi: Laporan Belum Ditangani - ' . $this->report->title,
+            subject: 'Eskalasi: Aduan Belum Ditangani - ' . $this->report->title,
         );
     }
 

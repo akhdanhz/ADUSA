@@ -1,7 +1,7 @@
 <x-layouts.app title="Pengaturan Auto-Assignment">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Pengaturan Auto-Assignment</h1>
-        <p class="text-gray-600 mt-1">Atur penugasan otomatis laporan berdasarkan kategori</p>
+        <p class="text-gray-600 mt-1">Atur penugasan otomatis aduan berdasarkan kategori</p>
     </div>
 
     @if(session('success'))
@@ -19,7 +19,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Kategori Laporan</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Kategori Aduan</label>
                     <select name="category" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
                         <option value="">Pilih Kategori</option>
                         @foreach($categories as $key => $label)
@@ -153,9 +153,9 @@
                 <h3 class="text-sm font-medium text-primary-800">Cara Kerja Auto-Assignment</h3>
                 <div class="mt-2 text-sm text-primary-700">
                     <ul class="list-disc list-inside space-y-1">
-                        <li>Saat laporan baru masuk dengan kategori tertentu, sistem akan otomatis menugaskan ke staf yang sudah ditentukan</li>
+                        <li>Saat aduan baru masuk dengan kategori tertentu, sistem akan otomatis menugaskan ke staf yang sudah ditentukan</li>
                         <li>Staf yang ditugaskan akan menerima notifikasi dan email</li>
-                        <li>Jika tidak ada auto-assignment untuk kategori tertentu, laporan akan menunggu penugasan manual</li>
+                        <li>Jika tidak ada auto-assignment untuk kategori tertentu, aduan akan menunggu penugasan manual</li>
                         <li>Anda dapat mengubah atau menghapus pengaturan kapan saja</li>
                     </ul>
                 </div>

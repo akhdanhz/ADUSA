@@ -9,14 +9,14 @@ class ContactMessage extends Model
 {
     protected $fillable = [
         'user_id',
-        'school_id',
+        'tenant_id',
         'source',
         'channel',
         'type',
         'name',
         'email',
         'phone',
-        'school_name',
+        'tenant_name',
         'subject',
         'message',
         'status',
@@ -82,11 +82,11 @@ class ContactMessage extends Model
     }
 
     /**
-     * Get the school associated with the message.
+     * Get the tenant associated with the message.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**

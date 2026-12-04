@@ -18,24 +18,24 @@ class PdfExportController extends Controller
     {
         $authUser = auth()->user();
         
-        // Authorization: must be same school
-        if (!$authUser->isSuperAdmin() && $authUser->school_id !== $user->school_id) {
+        // Authorization: must be same tenant
+        if (!$authUser->isSuperAdmin() && $authUser->tenant_id !== $user->tenant_id) {
             abort(403);
         }
 
         // Only allow for students
-        if (!$user->isSiswa()) {
-            return back()->with('error', 'Raport hanya tersedia untuk siswa.');
+        if (!$user->isMahasiswa()) {
+            return back()->with('error', 'Raport hanya tersedia untuk mahasiswa.');
         }
 
         // Get student's reports
-        $reports = Report::where('school_id', $user->school_id)
+        $reports = Report::where('tenant_id', $user->tenant_id)
             ->where('user_id', $user->id)
             ->orderBy('created_at', 'desc')
             ->get();
 
         // Get reports mentioning this student (by other users)
-        $reportsAbout = Report::where('school_id', $user->school_id)
+        $reportsAbout = Report::where('tenant_id', $user->tenant_id)
             ->where('content', 'like', '%' . $user->name . '%')
             ->where('user_id', '!=', $user->id)
             ->orderBy('created_at', 'desc')
@@ -49,51 +49,11 @@ class PdfExportController extends Controller
             'by_classification' => $reportsAbout->groupBy(fn($r) => $r->getClassification() ?? 'netral')->map->count(),
         ];
 
-        $school = $user->school;
+        $tenant = $user->tenant;
 
-        $pdf = Pdf::loadView('pdf.student-report-card', compact('user', 'reports', 'reportsAbout', 'stats', 'school'));
+        $pdf = Pdf::loadView('pdf.student-report-card', compact('user', 'reports', 'reportsAbout', 'stats', 'tenant'));
         
         $filename = 'raport_' . str_replace(' ', '_', strtolower($user->name)) . '_' . date('Y-m-d') . '.pdf';
-        
-        return $pdf->download($filename);
-    }
-
-    /**
-     * Generate teacher report card PDF.
-     */
-    public function teacherReportCard(User $user)
-    {
-        $authUser = auth()->user();
-        
-        // Authorization: must be same school
-        if (!$authUser->isSuperAdmin() && $authUser->school_id !== $user->school_id) {
-            abort(403);
-        }
-
-        // Only allow for teachers/staff
-        if (!in_array($user->role, ['guru', 'staf_kesiswaan'])) {
-            return back()->with('error', 'Raport hanya tersedia untuk guru/staf.');
-        }
-
-        // Get reports where teacher is accused
-        $reportsAbout = Report::whereHas('accusedUsers', function ($q) use ($user) {
-            $q->where('users.id', $user->id);
-        })
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        // Calculate statistics
-        $stats = [
-            'reports_about' => $reportsAbout->count(),
-            'by_category' => $reportsAbout->groupBy('category')->map->count(),
-            'by_classification' => $reportsAbout->groupBy(fn($r) => $r->getClassification() ?? 'netral')->map->count(),
-        ];
-
-        $school = $user->school;
-
-        $pdf = Pdf::loadView('pdf.teacher-report-card', compact('user', 'reportsAbout', 'stats', 'school'));
-        
-        $filename = 'raport_guru_' . str_replace(' ', '_', strtolower($user->name)) . '_' . date('Y-m-d') . '.pdf';
         
         return $pdf->download($filename);
     }
@@ -104,8 +64,8 @@ class PdfExportController extends Controller
     public function monthlySummary(Request $request)
     {
         $user = auth()->user();
-        $schoolId = $user->school_id;
-        $school = $user->school;
+        $tenantId = $user->tenant_id;
+        $tenant = $user->tenant;
 
         $month = $request->get('month', now()->month);
         $year = $request->get('year', now()->year);
@@ -124,7 +84,7 @@ class PdfExportController extends Controller
         }
 
         // Get reports in period
-        $reports = Report::where('school_id', $schoolId)
+        $reports = Report::where('tenant_id', $tenantId)
             ->whereBetween('created_at', [$startDate, $endDate])
             ->with('user')
             ->orderBy('created_at', 'desc')
@@ -147,7 +107,7 @@ class PdfExportController extends Controller
             ->take(5);
 
         $pdf = Pdf::loadView('pdf.monthly-summary', compact(
-            'school', 'reports', 'stats', 'topCategories', 'periodLabel', 'startDate', 'endDate', 'type'
+            'tenant', 'reports', 'stats', 'topCategories', 'periodLabel', 'startDate', 'endDate', 'type'
         ));
         
         $filename = 'ringkasan_' . $type . '_' . date('Y-m-d') . '.pdf';
@@ -161,43 +121,43 @@ class PdfExportController extends Controller
     public function analyticsDashboard()
     {
         $user = auth()->user();
-        $schoolId = $user->school_id;
-        $school = $user->school;
+        $tenantId = $user->tenant_id;
+        $tenant = $user->tenant;
 
         // Get basic stats (similar to AnalyticsController)
         $now = Carbon::now();
         $startOfMonth = $now->copy()->startOfMonth();
         
-        $totalReports = Report::where('school_id', $schoolId)->count();
-        $thisMonthReports = Report::where('school_id', $schoolId)
+        $totalReports = Report::where('tenant_id', $tenantId)->count();
+        $thisMonthReports = Report::where('tenant_id', $tenantId)
             ->where('created_at', '>=', $startOfMonth)
             ->count();
-        $pendingReports = Report::where('school_id', $schoolId)
+        $pendingReports = Report::where('tenant_id', $tenantId)
             ->whereIn('status', ['dikirim', 'diproses'])
             ->count();
-        $completedReports = Report::where('school_id', $schoolId)
+        $completedReports = Report::where('tenant_id', $tenantId)
             ->where('status', 'selesai')
             ->count();
-        $totalUsers = User::where('school_id', $schoolId)->count();
+        $totalUsers = User::where('tenant_id', $tenantId)->count();
 
         // Reports by category
-        $reportsByCategory = Report::where('school_id', $schoolId)
+        $reportsByCategory = Report::where('tenant_id', $tenantId)
             ->select('category', DB::raw('count(*) as total'))
             ->groupBy('category')
             ->get()
             ->pluck('total', 'category');
 
         // Reports by status
-        $reportsByStatus = Report::where('school_id', $schoolId)
+        $reportsByStatus = Report::where('tenant_id', $tenantId)
             ->select('status', DB::raw('count(*) as total'))
             ->groupBy('status')
             ->get()
             ->pluck('total', 'status');
 
         // Classification stats
-        $classificationStats = Report::where('school_id', $schoolId)
+        $classificationStats = Report::where('tenant_id', $tenantId)
             ->select(
-                DB::raw('COALESCE(manual_classification, ai_classification, "netral") as classification'),
+                DB::raw('COALESCE(manual_sentiment, ai_sentiment, "netral") as classification'),
                 DB::raw('count(*) as total')
             )
             ->groupBy('classification')
@@ -211,7 +171,7 @@ class PdfExportController extends Controller
             $startOfMonth = $date->copy()->startOfMonth();
             $endOfMonth = $date->copy()->endOfMonth();
             
-            $count = Report::where('school_id', $schoolId)
+            $count = Report::where('tenant_id', $tenantId)
                 ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
                 ->count();
             
@@ -222,7 +182,7 @@ class PdfExportController extends Controller
         }
 
         // Top reporters
-        $topReporters = Report::where('reports.school_id', $schoolId)
+        $topReporters = Report::where('reports.tenant_id', $tenantId)
             ->join('users', 'reports.user_id', '=', 'users.id')
             ->select('users.name', 'users.role', DB::raw('count(*) as total'))
             ->groupBy('users.id', 'users.name', 'users.role')
@@ -235,7 +195,7 @@ class PdfExportController extends Controller
         );
 
         $pdf = Pdf::loadView('pdf.analytics-dashboard', compact(
-            'school', 'stats', 'reportsByCategory', 'reportsByStatus', 
+            'tenant', 'stats', 'reportsByCategory', 'reportsByStatus', 
             'classificationStats', 'monthlyTrend', 'topReporters'
         ));
         

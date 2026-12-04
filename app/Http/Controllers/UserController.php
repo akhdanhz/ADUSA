@@ -11,11 +11,11 @@ use Illuminate\Validation\Rules\Password;
 class UserController extends Controller
 {
     /**
-     * Display a listing of users in the school.
+     * Display a listing of users in the tenant.
      */
     public function index(Request $request)
     {
-        $query = User::where('school_id', auth()->user()->school_id)
+        $query = User::where('tenant_id', auth()->user()->tenant_id)
             ->where('id', '!=', auth()->id());
 
         // Search filter
@@ -25,7 +25,7 @@ class UserController extends Controller
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('username', 'like', "%{$search}%")
                   ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('nip_nisn', 'like', "%{$search}%");
+                  ->orWhere('identity_number', 'like', "%{$search}%");
             });
         }
 
@@ -35,7 +35,7 @@ class UserController extends Controller
         }
 
         // Get Pending Users separately
-        $pendingUsers = User::where('school_id', auth()->user()->school_id)
+        $pendingUsers = User::where('tenant_id', auth()->user()->tenant_id)
             ->where('is_approved', false)
             ->latest()
             ->get();
@@ -92,9 +92,9 @@ class UserController extends Controller
             ],
             'role' => [
                 'required',
-                Rule::in(['manajemen_sekolah', 'staf_kesiswaan', 'guru', 'siswa']),
+                Rule::in(['staff_tenant', 'mahasiswa', 'mahasiswa']),
             ],
-            'nip_nisn' => [
+            'identity_number' => [
                 'nullable',
                 'string',
                 'max:20',
@@ -110,8 +110,8 @@ class UserController extends Controller
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'username.min' => 'Username minimal 8 karakter.',
             'username.max' => 'Username maksimal 30 karakter.',
-            'nip_nisn.regex' => 'NIP/NISN hanya boleh angka.',
-            'nip_nisn.max' => 'NIP/NISN maksimal 20 digit.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh angka.',
+            'identity_number.max' => 'NIP/NIM maksimal 20 digit.',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
             'password.mixed' => 'Password harus ada huruf besar dan kecil.',
             'password.numbers' => 'Password harus ada angka.',
@@ -119,13 +119,13 @@ class UserController extends Controller
         ]);
 
         User::create([
-            'school_id' => auth()->user()->school_id,
+            'tenant_id' => auth()->user()->tenant_id,
             'name' => $validated['name'],
             'email' => $validated['email'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
-            'nip_nisn' => $validated['nip_nisn'] ?? null,
+            'identity_number' => $validated['identity_number'] ?? null,
             'phone' => $this->normalizePhone($validated['phone'] ?? null),
             'email_verified_at' => now(),
         ]);
@@ -139,8 +139,8 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        // Ensure user belongs to the same school
-        if ($user->school_id !== auth()->user()->school_id) {
+        // Ensure user belongs to the same tenant
+        if ($user->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
@@ -152,8 +152,8 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Ensure user belongs to the same school
-        if ($user->school_id !== auth()->user()->school_id) {
+        // Ensure user belongs to the same tenant
+        if ($user->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
@@ -188,9 +188,9 @@ class UserController extends Controller
             ],
             'role' => [
                 'required',
-                Rule::in(['manajemen_sekolah', 'staf_kesiswaan', 'guru', 'siswa']),
+                Rule::in(['staff_tenant', 'mahasiswa', 'mahasiswa']),
             ],
-            'nip_nisn' => [
+            'identity_number' => [
                 'nullable',
                 'string',
                 'max:20',
@@ -204,7 +204,7 @@ class UserController extends Controller
         ], [
             'name.regex' => 'Nama hanya boleh huruf dan spasi.',
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
-            'nip_nisn.regex' => 'NIP/NISN hanya boleh angka.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh angka.',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
         ]);
 
@@ -212,7 +212,7 @@ class UserController extends Controller
         $user->email = $validated['email'];
         $user->username = $validated['username'];
         $user->role = $validated['role'];
-        $user->nip_nisn = $validated['nip_nisn'] ?? null;
+        $user->identity_number = $validated['identity_number'] ?? null;
         $user->phone = $this->normalizePhone($validated['phone'] ?? null);
 
         if (!empty($validated['password'])) {
@@ -230,8 +230,8 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        // Ensure user belongs to the same school
-        if ($user->school_id !== auth()->user()->school_id) {
+        // Ensure user belongs to the same tenant
+        if ($user->tenant_id !== auth()->user()->tenant_id) {
             abort(403);
         }
 
@@ -264,7 +264,7 @@ class UserController extends Controller
             'Content-Disposition' => 'attachment; filename="template_import_pengguna.csv"',
         ];
 
-        $columns = ['nama', 'email', 'username', 'role', 'nip_nisn', 'telepon'];
+        $columns = ['nama', 'email', 'username', 'role', 'identity_number', 'telepon'];
         
         $callback = function() use ($columns) {
             $file = fopen('php://output', 'w');
@@ -272,8 +272,8 @@ class UserController extends Controller
             fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
             fputcsv($file, $columns);
             // Example rows
-            fputcsv($file, ['Budi Santoso', 'budi@email.com', 'budisantoso01', 'siswa', '0012345678', '081234567890']);
-            fputcsv($file, ['Rina Kusuma', 'rina@email.com', 'rinakusuma01', 'guru', '198501012010', '089876543210']);
+            fputcsv($file, ['Budi Santoso', 'budi@email.com', 'budisantoso01', 'mahasiswa', '0012345678', '081234567890']);
+            fputcsv($file, ['Rina Kusuma', 'rina@email.com', 'rinakusuma01', 'mahasiswa', '198501012010', '089876543210']);
             fclose($file);
         };
 
@@ -337,11 +337,11 @@ class UserController extends Controller
             return back()->with('error', 'Header tidak lengkap: ' . implode(', ', $missingHeaders));
         }
 
-        $schoolId = auth()->user()->school_id;
+        $tenantId = auth()->user()->tenant_id;
         $successCount = 0;
         $errors = [];
         $rowNumber = 1;
-        $validRoles = ['manajemen_sekolah', 'staf_kesiswaan', 'guru', 'siswa'];
+        $validRoles = ['staff_tenant', 'mahasiswa', 'mahasiswa'];
 
         foreach ($lines as $line) {
             $rowNumber++;
@@ -388,10 +388,10 @@ class UserController extends Controller
                 $rowErrors[] = 'Role tidak valid (pilihan: ' . implode(', ', $validRoles) . ')';
             }
 
-            // Validate NIP/NISN if provided
-            $nipNisn = $data['nip_nisn'] ?? '';
-            if (!empty($nipNisn) && !preg_match('/^[0-9]+$/', $nipNisn)) {
-                $rowErrors[] = 'NIP/NISN hanya boleh angka';
+            // Validate NIP/NIM if provided
+            $identityNumber = $data['identity_number'] ?? '';
+            if (!empty($identityNumber) && !preg_match('/^[0-9]+$/', $identityNumber)) {
+                $rowErrors[] = 'NIP/NIM hanya boleh angka';
             }
 
             // Validate and normalize phone if provided
@@ -402,9 +402,9 @@ class UserController extends Controller
                 $phone = $this->normalizePhone($phone);
             }
 
-            // Generate password from NIP/NISN
-            if (empty($nipNisn)) {
-                $rowErrors[] = 'NIP/NISN wajib untuk generate password';
+            // Generate password from NIP/NIM
+            if (empty($identityNumber)) {
+                $rowErrors[] = 'NIP/NIM wajib untuk generate password';
             }
 
             if (!empty($rowErrors)) {
@@ -416,18 +416,18 @@ class UserController extends Controller
                 continue;
             }
 
-            // Create password: Nip{nip_nisn}! (meets: uppercase, lowercase, number, symbol)
-            $password = 'Nip' . $nipNisn . '!';
+            // Create password: Nip{identity_number}! (meets: uppercase, lowercase, number, symbol)
+            $password = 'Nip' . $identityNumber . '!';
 
             // Create user
             User::create([
-                'school_id' => $schoolId,
+                'tenant_id' => $tenantId,
                 'name' => $data['nama'],
                 'email' => $data['email'],
                 'username' => $data['username'],
                 'password' => Hash::make($password),
                 'role' => $data['role'],
-                'nip_nisn' => $nipNisn ?: null,
+                'identity_number' => $identityNumber ?: null,
                 'phone' => $phone ?: null,
                 'email_verified_at' => now(),
             ]);
@@ -467,7 +467,7 @@ class UserController extends Controller
 
     public function approve($id)
     {
-        $user = User::where('school_id', auth()->user()->school_id)->findOrFail($id);
+        $user = User::where('tenant_id', auth()->user()->tenant_id)->findOrFail($id);
         $user->update(['is_approved' => true]);
 
         // Send notification email
@@ -483,17 +483,17 @@ class UserController extends Controller
 
     public function reject($id)
     {
-        $user = User::where('school_id', auth()->user()->school_id)->findOrFail($id);
+        $user = User::where('tenant_id', auth()->user()->tenant_id)->findOrFail($id);
         $user->delete();
 
         return redirect()->back()->with('success', 'Pengajuan pengguna ditolak dan dihapus.');
     }
     public function resetPassword($id)
     {
-        $user = User::where('school_id', auth()->user()->school_id)->findOrFail($id);
+        $user = User::where('tenant_id', auth()->user()->tenant_id)->findOrFail($id);
         
-        // Default password: Siswa123!
-        $defaultPassword = 'Siswa123!';
+        // Default password: Mahasiswa123!
+        $defaultPassword = 'Mahasiswa123!';
         $user->update(['password' => Hash::make($defaultPassword)]);
 
         return redirect()->back()->with('success', "Password pengguna berhasil direset ke: $defaultPassword");

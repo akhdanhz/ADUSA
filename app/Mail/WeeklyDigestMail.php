@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\School;
+use App\Models\Tenant;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -13,16 +13,16 @@ class WeeklyDigestMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public School $school;
+    public Tenant $tenant;
     public array $stats;
     public $recentReports;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(School $school, array $stats, $recentReports)
+    public function __construct(Tenant $tenant, array $stats, $recentReports)
     {
-        $this->school = $school;
+        $this->tenant = $tenant;
         $this->stats = $stats;
         $this->recentReports = $recentReports;
     }
@@ -33,7 +33,7 @@ class WeeklyDigestMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[e-Report] Ringkasan Mingguan - ' . $this->school->name,
+            subject: '[e-Report] Ringkasan Mingguan - ' . $this->tenant->name,
         );
     }
 

@@ -21,7 +21,7 @@ return new class extends Migration
     {
         Schema::create('report_templates', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->nullable()->constrained()->onDelete('cascade');
             $table->string('name');
             $table->string('category');
             $table->string('title_template');
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->integer('usage_count')->default(0);
             $table->timestamps();
             
-            $table->index(['school_id', 'category', 'is_active']);
+            $table->index(['tenant_id', 'category', 'is_active']);
             $table->index(['is_global', 'is_active']);
         });
     }

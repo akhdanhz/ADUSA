@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="{{ $studentCase->case_number }}">
+<x-layouts.app title="{{ $studentCase->case_number }}">
     <div class="mb-6">
         <a href="{{ route('student-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,7 +24,7 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Main Content -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 min-w-0 space-y-6">
             <!-- Case Summary -->
             @if($studentCase->summary)
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -68,7 +68,7 @@
                         <div class="flex flex-col items-center">
                             <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg
                                 {{ $event['type'] === 'report' ? 'bg-red-100' : 'bg-primary-100' }}">
-                                {{ $event['type'] === 'report' ? '📝' : $event['data']->type_icon }}
+                                @if($event['type'] === 'report')<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>@else{!! $event['data']->type_icon !!}@endif
                             </div>
                             <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
                         </div>
@@ -81,11 +81,29 @@
                             </div>
                             @if($event['type'] === 'report')
                                 <p class="text-sm text-gray-600">{{ Str::limit($event['data']->content, 150) }}</p>
-                                <a href="{{ route('reports.show', $event['data']) }}" class="text-xs text-primary-600 hover:underline mt-1 inline-block">Lihat Laporan →</a>
+                                <a href="{{ route('reports.show', $event['data']) }}" class="text-xs text-primary-600 hover:underline mt-1 inline-block">Lihat Aduan →</a>
                             @else
                                 <p class="text-sm text-gray-600">{{ $event['data']->notes }}</p>
                                 @if($event['data']->action_taken)
                                 <p class="text-xs text-gray-500 mt-1"><strong>Aksi:</strong> {{ $event['data']->action_taken }}</p>
+                                @endif
+                                @if($event['data']->attachment_path)
+                                    @php
+                                        $fuExt = strtolower(pathinfo($event['data']->attachment_path, PATHINFO_EXTENSION));
+                                        $fuIsImage = in_array($fuExt, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+                                        $fuUrl = Storage::url($event['data']->attachment_path);
+                                    @endphp
+                                    <div class="mt-2">
+                                        @if($fuIsImage)
+                                            <a href="{{ $fuUrl }}" target="_blank" class="inline-block">
+                                                <img src="{{ $fuUrl }}" alt="Bukti Tindak Lanjut" class="max-h-40 rounded-lg border border-gray-200 shadow-xs object-contain">
+                                            </a>
+                                        @else
+                                            <a href="{{ $fuUrl }}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg text-xs text-primary-600 font-medium">
+                                                Lihat Dokumen Bukti Tindak Lanjut
+                                            </a>
+                                        @endif
+                                    </div>
                                 @endif
                                 @if($event['data']->next_steps)
                                 <p class="text-xs text-gray-500"><strong>Langkah Selanjutnya:</strong> {{ $event['data']->next_steps }}</p>
@@ -106,7 +124,7 @@
             <!-- Link Reports -->
             @if($unlinkedReports->count() > 0 && !$studentCase->isResolved())
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h4 class="font-medium text-gray-900 mb-4">Tautkan Laporan Terkait</h4>
+                <h4 class="font-medium text-gray-900 mb-4">Tautkan Aduan Terkait</h4>
                 <div class="space-y-2">
                     @foreach($unlinkedReports->take(5) as $report)
                     <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -156,7 +174,7 @@
                     @endphp
                     
                     @if($accusedStudents->count() > 0)
-                    <p class="text-xs text-primary-600 mb-3">Terdeteksi dari laporan terkait:</p>
+                    <p class="text-xs text-primary-600 mb-3">Terdeteksi dari aduan terkait:</p>
                     <div class="space-y-3">
                         @foreach($accusedStudents->take(3) as $student)
                         <div class="flex items-center">
@@ -225,44 +243,44 @@
                                 class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"></textarea>
                         </div>
                         <button type="submit" class="w-full btn-primary py-2 text-sm">
-                            ✓ Tandai Selesai
+                            Tandai Selesai
                         </button>
                     </div>
                 </form>
             </div>
             @endif
 
-            <!-- Counselor Info -->
-            @if($studentCase->counselor)
+            <!-- Handler Info -->
+            @if($studentCase->handler)
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <h4 class="font-medium text-gray-900 mb-4">Konselor</h4>
                 <div class="flex items-center mb-4">
                     <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center mr-3">
-                        <span class="text-primary-700 font-semibold">{{ strtoupper(substr($studentCase->counselor->name, 0, 1)) }}</span>
+                        <span class="text-primary-700 font-semibold">{{ strtoupper(substr($studentCase->handler->name, 0, 1)) }}</span>
                     </div>
                     <div>
-                        <p class="font-medium text-gray-900">{{ $studentCase->counselor->name }}</p>
-                        <p class="text-sm text-gray-500">{{ $studentCase->counselor->getRoleDisplayName() }}</p>
+                        <p class="font-medium text-gray-900">{{ $studentCase->handler->name }}</p>
+                        <p class="text-sm text-gray-500">{{ $studentCase->handler->getRoleDisplayName() }}</p>
                     </div>
                 </div>
 
-                @if(auth()->user()->hasAnyRole(['admin_sekolah', 'manajemen_sekolah']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant']) || auth()->user()->isSuperAdmin())
                 <div class="pt-4 border-t border-gray-100">
                     <form method="POST" action="{{ route('student-cases.reassign', $studentCase) }}">
                         @csrf
                         <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Tugaskan Ulang</label>
                         <div class="space-y-2">
-                            <select name="counselor_id" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
+                            <select name="handler_id" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                 @php
-                                    $counselors = \App\Models\User::where('school_id', auth()->user()->school_id)
-                                        ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
-                                        ->where('id', '!=', $studentCase->counselor_id)
+                                    $handlers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
+                                        ->whereIn('role', ['admin_tenant', 'staff_tenant'])
+                                        ->where('id', '!=', $studentCase->handler_id)
                                         ->orderBy('name')
                                         ->get();
                                 @endphp
                                 <option value="">-- Pilih Konselor --</option>
-                                @foreach($counselors as $counselor)
-                                    <option value="{{ $counselor->id }}">{{ $counselor->name }} ({{ $counselor->getRoleDisplayName() }})</option>
+                                @foreach($handlers as $handler)
+                                    <option value="{{ $handler->id }}">{{ $handler->name }} ({{ $handler->getRoleDisplayName() }})</option>
                                 @endforeach
                             </select>
                             <button type="submit" class="w-full px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-200 transition-colors">
@@ -291,9 +309,9 @@
                     </button>
                 </div>
             </div>
-            <form method="POST" action="{{ route('student-cases.follow-ups.store', $studentCase) }}" class="p-6 space-y-4">
+            <form method="POST" action="{{ route('student-cases.follow-ups.store', $studentCase) }}" enctype="multipart/form-data" class="p-6 space-y-4">
                 @csrf
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
                         <input type="date" name="follow_up_date" required value="{{ now()->format('Y-m-d') }}"
@@ -314,9 +332,15 @@
                         class="w-full px-4 py-2 border border-gray-200 rounded-lg"></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Aksi yang Diambil</label>
-                    <textarea name="action_taken" rows="2" placeholder="Tindakan yang sudah dilakukan..."
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Aksi / Solusi yang Diambil</label>
+                    <textarea name="action_taken" rows="2" placeholder="Tindakan atau solusi yang sudah dilakukan..."
                         class="w-full px-4 py-2 border border-gray-200 rounded-lg"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Lampiran Bukti Tindak Lanjut / Aksi (Opsional)</label>
+                    <input type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf"
+                        class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100">
+                    <p class="text-xs text-gray-500 mt-1">Format JPG, PNG, WEBP, atau PDF (maks. 5MB)</p>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Langkah Selanjutnya</label>

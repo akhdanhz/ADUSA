@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tentang ADUSA - Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern">
-    <title>Tentang ADUSA - Sistem Laporan Mahasiswa Digital</title>
+    <meta name="description" content="Tentang ADUSA - Sistem Informasi Aduan Digital untuk Perguruan Tinggi Modern">
+    <title>Tentang ADUSA - Sistem Aduan Mahasiswa Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -91,7 +91,7 @@
                     Tentang <span class="gradient-text">ADUSA</span>
                 </h1>
                 <p class="text-xl text-white/70 max-w-3xl mx-auto">
-                    Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern
+                    Sistem Informasi Aduan Digital untuk Perguruan Tinggi Modern
                 </p>
             </div>
 
@@ -99,13 +99,13 @@
             <div class="bg-white/5 border border-white/10 rounded-3xl p-10 mb-8">
                 <h2 class="text-3xl font-bold mb-6 text-white">Apa itu ADUSA?</h2>
                 <p class="text-white/80 leading-relaxed text-lg mb-4">
-                    <strong class="text-white">ADUSA</strong> (Sistem Informasi Laporan Digital) adalah platform berbasis web yang dikembangkan 
+                    <strong class="text-white">ADUSA</strong> (Sistem Informasi Aduan Digital) adalah platform berbasis web yang dikembangkan 
                     untuk mengatasi isu di perguruan tinggi. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses 
                     pelaporan di lingkungan perguruan tinggi, menggantikan metode konvensional dengan solusi digital yang cepat, 
                     transparan, dan akurat.
                 </p>
                 <p class="text-white/80 leading-relaxed text-lg">
-                    Dengan ADUSA, mahasiswa, dosen, maupun staf dapat mengirimkan laporan (akademik, sarana prasarana, 
+                    Dengan ADUSA, mahasiswa, dosen, maupun staf dapat mengirimkan aduan (akademik, sarana prasarana, 
                     atau kedisiplinan) secara real-time dan memantau status tindak lanjutnya.
                 </p>
             </div>
@@ -120,8 +120,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">📝 Pelaporan Mudah & Cepat</h3>
-                        <p class="text-white/70">Antarmuka yang ramah pengguna (user-friendly) untuk membuat laporan baru.</p>
+                        <h3 class="text-xl font-bold mb-2 text-white">Pelaporan Mudah & Cepat</h3>
+                        <p class="text-white/70">Antarmuka yang ramah pengguna (user-friendly) untuk membuat aduan baru.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -130,8 +130,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">🔒 Keamanan & Privasi</h3>
-                        <p class="text-white/70">Data pelapor dan isi laporan dijaga kerahasiaannya.</p>
+                        <h3 class="text-xl font-bold mb-2 text-white">Keamanan & Privasi</h3>
+                        <p class="text-white/70">Data pelapor dan isi aduan dijaga kerahasiaannya.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -140,7 +140,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">📱 Responsif</h3>
+                        <h3 class="text-xl font-bold mb-2 text-white">Responsif</h3>
                         <p class="text-white/70">Akses mudah melalui Desktop, Tablet, maupun Smartphone.</p>
                     </div>
 
@@ -150,8 +150,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">📊 Dashboard Admin</h3>
-                        <p class="text-white/70">Panel kontrol terpusat untuk memverifikasi dan menindaklanjuti laporan masuk.</p>
+                        <h3 class="text-xl font-bold mb-2 text-white">Dashboard Admin</h3>
+                        <p class="text-white/70">Panel kontrol terpusat untuk memverifikasi dan menindaklanjuti aduan masuk.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -160,8 +160,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">🔔 Notifikasi Status</h3>
-                        <p class="text-white/70">Pelacakan status laporan (Terkirim, Diproses, Selesai).</p>
+                        <h3 class="text-xl font-bold mb-2 text-white">Notifikasi Status</h3>
+                        <p class="text-white/70">Pelacakan status aduan (Terkirim, Diproses, Selesai).</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -170,8 +170,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">📂 Manajemen Arsip</h3>
-                        <p class="text-white/70">Penyimpanan riwayat laporan digital yang terorganisir.</p>
+                        <h3 class="text-xl font-bold mb-2 text-white">Manajemen Arsip</h3>
+                        <p class="text-white/70">Penyimpanan riwayat aduan digital yang terorganisir.</p>
                     </div>
                 </div>
             </div>
@@ -185,7 +185,7 @@
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                            <span class="text-2xl">🔧</span>
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-1">Backend</h3>
@@ -194,7 +194,7 @@
                     </div>
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                            <span class="text-2xl">🎨</span>
+                            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 4 4 0 014-4c.433 0 .85.07 1.238.198M15 7a4 4 0 11-8 0 4 4 0 018 0zm6 10a4 4 0 01-4 4 4 4 0 01-4-4c0-.433.07-.85.198-1.238M17 3a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-1">Frontend</h3>
@@ -203,7 +203,7 @@
                     </div>
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-primary-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                            <span class="text-2xl">💾</span>
+                            <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-1">Database</h3>
@@ -212,7 +212,7 @@
                     </div>
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                            <span class="text-2xl">🌐</span>
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-1">Web Server</h3>
@@ -252,7 +252,7 @@
 
             <!-- Security Notice -->
             <div class="bg-amber-500/10 border border-amber-500/30 rounded-3xl p-10">
-                <h2 class="text-3xl font-bold mb-4 text-white">⚠️ Keamanan</h2>
+                <h2 class="text-3xl font-bold mb-4 text-white">Keamanan</h2>
                 <p class="text-white/80 leading-relaxed text-lg">
                     Jika Anda menemukan celah keamanan pada sistem ini, harap segera laporkan kepada 
                     tim IT perguruan tinggi atau pengembang melalui email. <strong class="text-white">Jangan mempublikasikannya secara umum.</strong>

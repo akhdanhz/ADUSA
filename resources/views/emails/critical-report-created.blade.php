@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Critical Baru</title>
+    <title>Aduan Critical Baru</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -116,13 +116,13 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>LAPORAN CRITICAL BARU</h1>
+            <h1>ADUAN CRITICAL BARU</h1>
             <div class="badge">PERLU PERHATIAN SEGERA</div>
         </div>
 
         <div class="content">
             <div class="alert-box">
-                <p>⚠️ Laporan dengan tingkat urgency CRITICAL telah dibuat dan memerlukan tindakan segera.</p>
+                <p>Aduan dengan tingkat urgency CRITICAL telah dibuat dan memerlukan tindakan segera.</p>
             </div>
 
             <div class="report-details">
@@ -155,25 +155,25 @@
             </div>
 
             <div class="excerpt">
-                <strong>Isi Laporan:</strong><br>
+                <strong>Isi Aduan:</strong><br>
                 {{ Str::limit(strip_tags($report->content), 200) }}
             </div>
 
             <center>
                 <a href="{{ $reportUrl }}" class="cta-button">
-                    📋 Lihat Detail Laporan
+                    Lihat Detail Aduan
                 </a>
             </center>
 
             <p style="color: #6b7280; font-size: 14px; margin-top: 20px;">
-                Silakan segera tinjau laporan ini dan lakukan tindakan yang diperlukan. 
-                Laporan critical memerlukan penanganan prioritas tinggi.
+                Silakan segera tinjau aduan ini dan lakukan tindakan yang diperlukan. 
+                Aduan critical memerlukan penanganan prioritas tinggi.
             </p>
         </div>
 
         <div class="footer">
             <p><strong>ADUSA</strong></p>
-            <p>{{ $report->school->name ?? 'Sistem Pelaporan Perguruan Tinggi' }}</p>
+            <p>{{ $report->tenant->name ?? 'Sistem Pelaporan Perguruan Tinggi' }}</p>
             <p>Email ini dikirim secara otomatis. Mohon tidak membalas email ini.</p>
         </div>
     </div>

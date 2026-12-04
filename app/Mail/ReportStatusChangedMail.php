@@ -33,7 +33,7 @@ class ReportStatusChangedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[e-Report] Status Laporan Diperbarui: ' . $this->report->title,
+            subject: '[e-Report] Status Aduan Diperbarui: ' . $this->report->title,
         );
     }
 

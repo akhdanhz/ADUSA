@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('title', 100);
             $table->text('content');
             $table->string('category', 50);
             $table->string('attachment_path')->nullable();
-            $table->enum('ai_classification', ['positif', 'negatif', 'netral'])->nullable();
-            $table->enum('manual_classification', ['positif', 'negatif', 'netral'])->nullable();
+            $table->enum('ai_sentiment', ['positif', 'negatif', 'netral'])->nullable();
+            $table->enum('manual_sentiment', ['positif', 'negatif', 'netral'])->nullable();
             $table->enum('status', ['dikirim', 'diproses', 'ditindaklanjuti', 'selesai'])->default('dikirim');
             $table->timestamps();
         });

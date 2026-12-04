@@ -29,7 +29,7 @@ class ReportClosedSummaryMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Laporan Selesai: Ringkasan Penanganan #' . $this->report->id,
+            subject: 'Aduan Selesai: Ringkasan Penanganan #' . $this->report->id,
         );
     }
 

@@ -7,7 +7,7 @@
     <title>Blog - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -92,7 +92,7 @@
                 <div class="grid md:grid-cols-2 gap-8 p-8">
                     <div class="rounded-2xl overflow-hidden h-64 md:h-auto relative">
                         <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop" 
-                             alt="Modern School Reporting" 
+                             alt="Modern Tenant Reporting" 
                              class="absolute inset-0 w-full h-full object-cover">
                     </div>
                     <div class="flex flex-col justify-center">
@@ -102,7 +102,7 @@
                         </div>
                         <h2 class="text-3xl font-bold mb-4 text-white">Memperkenalkan ADUSA: Transformasi Digital untuk Perguruan Tinggi Modern</h2>
                         <p class="text-white/70 mb-6 leading-relaxed">
-                            Hari ini kami dengan bangga meluncurkan ADUSA, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara perguruan tinggi menangani laporan mahasiswa, kedisiplinan, dan sarana prasarana.
+                            Hari ini kami dengan bangga meluncurkan ADUSA, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara perguruan tinggi menangani aduan mahasiswa, kedisiplinan, dan sarana prasarana.
                         </p>
                         <a href="#" class="inline-flex items-center text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">
                             Baca Selengkapnya
@@ -208,7 +208,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">ï¿½ {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

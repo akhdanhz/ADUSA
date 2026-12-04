@@ -10,9 +10,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class StudentCase extends Model
 {
     protected $fillable = [
-        'school_id',
+        'tenant_id',
         'student_id',
-        'counselor_id',
+        'handler_id',
         'case_number',
         'title',
         'summary',
@@ -54,7 +54,7 @@ class StudentCase extends Model
         'improved' => 'Perilaku Membaik',
         'referred' => 'Dirujuk ke Spesialis',
         'monitored' => 'Masih Dipantau',
-        'transferred' => 'Pindah Sekolah',
+        'transferred' => 'Pindah Kampus',
         'graduated' => 'Lulus/Naik Kelas',
         'other' => 'Lainnya',
     ];
@@ -68,31 +68,31 @@ class StudentCase extends Model
         
         static::creating(function ($case) {
             if (empty($case->case_number)) {
-                $case->case_number = static::generateCaseNumber($case->school_id);
+                $case->case_number = static::generateCaseNumber($case->tenant_id);
             }
         });
     }
 
     /**
      * Generate unique case number.
-     * Format: CASE-{school_id}-{year}-{sequential_number}
+     * Format: CASE-{tenant_id}-{year}-{sequential_number}
      */
-    public static function generateCaseNumber($schoolId): string
+    public static function generateCaseNumber($tenantId): string
     {
         $year = now()->year;
-        $count = static::where('school_id', $schoolId)
+        $count = static::where('tenant_id', $tenantId)
             ->whereYear('created_at', $year)
             ->count() + 1;
         
-        return sprintf('CASE-%d-%d-%04d', $schoolId, $year, $count);
+        return sprintf('CASE-%d-%d-%04d', $tenantId, $year, $count);
     }
 
     /**
-     * Get the school.
+     * Get the tenant.
      */
-    public function school(): BelongsTo
+    public function tenant(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -104,11 +104,11 @@ class StudentCase extends Model
     }
 
     /**
-     * Get the assigned counselor.
+     * Get the assigned handler.
      */
-    public function counselor(): BelongsTo
+    public function handler(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'counselor_id');
+        return $this->belongsTo(User::class, 'handler_id');
     }
 
     /**

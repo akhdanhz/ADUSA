@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('report_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->string('action'); // 'viewed', 'edited', 'commented', 'status_changed', 'assigned', 'exported'
             $table->text('description')->nullable();
             $table->json('metadata')->nullable(); // Store additional context (old_value, new_value, etc)

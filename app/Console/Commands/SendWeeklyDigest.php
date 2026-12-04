@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Models\School;
+use App\Models\Tenant;
 use App\Services\EmailService;
 use Illuminate\Console\Command;
 
@@ -11,12 +11,12 @@ class SendWeeklyDigest extends Command
     /**
      * The name and signature of the console command.
      */
-    protected $signature = 'email:weekly-digest {--school= : Specific school ID to send to}';
+    protected $signature = 'email:weekly-digest {--tenant= : Specific tenant ID to send to}';
 
     /**
      * The console command description.
      */
-    protected $description = 'Send weekly digest emails to all school admins';
+    protected $description = 'Send weekly digest emails to all tenant admins';
 
     /**
      * Execute the console command.
@@ -25,18 +25,18 @@ class SendWeeklyDigest extends Command
     {
         $this->info('Starting weekly digest emails...');
 
-        $query = School::query();
+        $query = Tenant::query();
         
-        if ($schoolId = $this->option('school')) {
-            $query->where('id', $schoolId);
+        if ($tenantId = $this->option('tenant')) {
+            $query->where('id', $tenantId);
         }
 
-        $schools = $query->where('subscription_status', '!=', 'expired')->get();
+        $tenants = $query->where('subscription_status', '!=', 'expired')->get();
         $sent = 0;
 
-        foreach ($schools as $school) {
-            $this->line("Sending digest to: {$school->name}");
-            EmailService::sendWeeklyDigest($school);
+        foreach ($tenants as $tenant) {
+            $this->line("Sending digest to: {$tenant->name}");
+            EmailService::sendWeeklyDigest($tenant);
             $sent++;
         }
 

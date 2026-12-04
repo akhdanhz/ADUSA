@@ -16,48 +16,30 @@ class CategoryAssignmentController extends Controller
     {
         $user = auth()->user();
 
-        // Only admin_sekolah can manage auto-assignments
-        if (!$user->hasRole('admin_sekolah') && !$user->isSuperAdmin()) {
+        // Only admin_tenant can manage auto-assignments
+        if (!$user->hasRole('admin_tenant') && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        $assignments = CategoryAssignment::where('school_id', $user->school_id)
+        $assignments = CategoryAssignment::where('tenant_id', $user->tenant_id)
             ->with('assignedUser')
             ->orderBy('category')
             ->get();
 
         // Get available staff for assignment
-        $staff = User::where('school_id', $user->school_id)
-            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+        $staff = User::where('tenant_id', $user->tenant_id)
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->orderBy('name')
             ->get();
 
         // All available categories
         $categories = [
-            'perilaku' => 'Perilaku',
-            'akademik' => 'Akademik',
-            'kehadiran' => 'Kehadiran',
-            'bullying' => 'Bullying',
-            'konseling' => 'Konseling',
-            'kesehatan' => 'Kesehatan',
             'fasilitas' => 'Fasilitas',
-            'prestasi' => 'Prestasi',
-            'keamanan' => 'Keamanan',
-            'ekstrakurikuler' => 'Ekstrakurikuler',
+            'akademik' => 'Akademik',
             'sosial' => 'Sosial',
-            'keuangan' => 'Keuangan',
-            'kebersihan' => 'Kebersihan',
-            'kantin' => 'Kantin',
-            'transportasi' => 'Transportasi',
-            'teknologi' => 'Teknologi',
-            'guru' => 'Guru',
-            'kurikulum' => 'Kurikulum',
-            'perpustakaan' => 'Perpustakaan',
-            'laboratorium' => 'Laboratorium',
-            'olahraga' => 'Olahraga',
-            'keagamaan' => 'Keagamaan',
-            'saran' => 'Saran',
-            'lainnya' => 'Lainnya',
+            'keamanan' => 'Keamanan',
+            'administrasi' => 'Administrasi',
+            'aspirasi' => 'Aspirasi',
         ];
 
         return view('settings.auto-assignment', compact('assignments', 'staff', 'categories'));
@@ -70,29 +52,23 @@ class CategoryAssignmentController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->hasRole('admin_sekolah') && !$user->isSuperAdmin()) {
+        if (!$user->hasRole('admin_tenant') && !$user->isSuperAdmin()) {
             abort(403);
         }
 
         $validated = $request->validate([
             'category' => [
                 'required',
-                Rule::in([
-                    'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                    'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                    'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                    'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium',
-                    'olahraga', 'keagamaan', 'saran', 'lainnya'
-                ]),
+                Rule::in(\App\Models\Report::CATEGORIES),
             ],
             'assigned_user_id' => ['nullable', 'exists:users,id'],
         ]);
 
-        // Verify assigned user belongs to same school
+        // Verify assigned user belongs to same tenant
         if ($validated['assigned_user_id']) {
             $assignedUser = User::where('id', $validated['assigned_user_id'])
-                ->where('school_id', $user->school_id)
-                ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+                ->where('tenant_id', $user->tenant_id)
+                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                 ->first();
 
             if (!$assignedUser) {
@@ -101,7 +77,7 @@ class CategoryAssignmentController extends Controller
         }
 
         CategoryAssignment::setAssignment(
-            $user->school_id,
+            $user->tenant_id,
             $validated['category'],
             $validated['assigned_user_id']
         );
@@ -116,11 +92,11 @@ class CategoryAssignmentController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->hasRole('admin_sekolah') && !$user->isSuperAdmin()) {
+        if (!$user->hasRole('admin_tenant') && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        if ($assignment->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($assignment->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 

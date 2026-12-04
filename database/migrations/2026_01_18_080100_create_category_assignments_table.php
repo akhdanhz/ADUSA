@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('category_assignments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
             $table->string('category'); // Report category
             $table->foreignId('assigned_user_id')->nullable()->constrained('users')->onDelete('set null');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            // Unique constraint: one assignment per category per school
-            $table->unique(['school_id', 'category']);
+            // Unique constraint: one assignment per category per tenant
+            $table->unique(['tenant_id', 'category']);
         });
     }
 

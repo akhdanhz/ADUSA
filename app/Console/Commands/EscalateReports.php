@@ -42,7 +42,7 @@ class EscalateReports extends Command
             ->get();
 
         foreach ($pendingReports as $report) {
-            $hoursElapsed = now()->diffInHours($report->created_at);
+            $hoursElapsed = (int) $report->created_at->diffInHours(now()); // Carbon 3: signed result, so measure created_at -> now
             $currentLevel = $report->escalation_level;
 
             // Check if report should be escalated to next level
@@ -80,7 +80,7 @@ class EscalateReports extends Command
         foreach ($recipients as $recipient) {
             \App\Models\Notification::create([
                 'user_id' => $recipient->id,
-                'school_id' => $report->school_id,
+                'tenant_id' => $report->tenant_id,
                 'title' => $this->getEscalationTitle($level),
                 'message' => $this->getEscalationMessage($report, $level),
                 'type' => 'escalation',
@@ -92,12 +92,12 @@ class EscalateReports extends Command
         }
 
         // Send email notification for escalated report
-        $hoursPending = now()->diffInHours($report->created_at);
+        $hoursPending = (int) $report->created_at->diffInHours(now());
         \App\Services\EmailService::notifyReportEscalated($report, $hoursPending);
 
         Log::warning("Report escalated", [
             'report_id' => $report->id,
-            'school_id' => $report->school_id,
+            'tenant_id' => $report->tenant_id,
             'level' => $level,
             'hours_pending' => $hoursPending,
         ]);
@@ -108,14 +108,14 @@ class EscalateReports extends Command
      */
     protected function getEscalationRecipients(Report $report, int $level): \Illuminate\Support\Collection
     {
-        $query = User::where('school_id', $report->school_id);
+        $query = User::where('tenant_id', $report->tenant_id);
 
         if ($level === 1) {
-            // Level 1: Notify all staf_kesiswaan and admin_sekolah
-            $query->whereIn('role', ['staf_kesiswaan', 'admin_sekolah']);
+            // Level 1: Notify all staff_tenant and admin_tenant
+            $query->whereIn('role', ['staff_tenant', 'admin_tenant']);
         } else {
-            // Level 2: Notify manajemen_sekolah (Kepala Sekolah) and admin_sekolah
-            $query->whereIn('role', ['manajemen_sekolah', 'admin_sekolah']);
+            // Level 2: Notify admin_tenant
+            $query->whereIn('role', ['admin_tenant']);
         }
 
         return $query->get();
@@ -127,8 +127,8 @@ class EscalateReports extends Command
     protected function getEscalationTitle(int $level): string
     {
         return match ($level) {
-            1 => 'Laporan Perlu Penanganan Segera',
-            2 => 'URGENT: Laporan Belum Ditangani > 12 Jam',
+            1 => 'Aduan Perlu Penanganan Segera',
+            2 => 'URGENT: Aduan Belum Ditangani > 12 Jam',
             default => 'Escalated Report',
         };
     }
@@ -138,11 +138,11 @@ class EscalateReports extends Command
      */
     protected function getEscalationMessage(Report $report, int $level): string
     {
-        $hours = now()->diffInHours($report->created_at);
+        $hours = (int) $report->created_at->diffInHours(now());
         
         return match ($level) {
-            1 => "Laporan \"{$report->title}\" sudah menunggu {$hours} jam tanpa penanganan. Mohon segera ditindaklanjuti.",
-            2 => "PENTING: Laporan \"{$report->title}\" sudah {$hours} jam belum ada tindak lanjut. Eskalasi ke Kepala Sekolah.",
+            1 => "Aduan \"{$report->title}\" sudah menunggu {$hours} jam tanpa penanganan. Mohon segera ditindaklanjuti.",
+            2 => "PENTING: Aduan \"{$report->title}\" sudah {$hours} jam belum ada tindak lanjut. Eskalasi ke Admin Perguruan Tinggi.",
             default => "Report #{$report->id} has been escalated.",
         };
     }

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -133,10 +133,10 @@
 </head>
 <body>
     <div class="header">
-        <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">📄 ADUSA - Sistem Pelaporan Digital</p>
-        <h1>{{ $school->name }}</h1>
+        <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">ADUSA - Sistem Pelaporan Digital</p>
+        <h1>{{ $tenant->name }}</h1>
         <h2>Raport Perilaku Mahasiswa</h2>
-        <p>{{ $school->address ?? 'Alamat Perguruan Tinggi' }}</p>
+        <p>{{ $tenant->address ?? 'Alamat Perguruan Tinggi' }}</p>
     </div>
 
     <div class="section">
@@ -148,7 +148,7 @@
             </div>
             <div class="info-row">
                 <div class="info-label">NIM</div>
-                <div class="info-value">: {{ $user->nip_nisn ?? '-' }}</div>
+                <div class="info-value">: {{ $user->identity_number ?? '-' }}</div>
             </div>
             <div class="info-row">
                 <div class="info-label">Email</div>
@@ -167,11 +167,11 @@
             <tr>
                 <td>
                     <div class="stats-number">{{ $stats['total_reports'] }}</div>
-                    <div class="stats-label">Laporan Dikirim</div>
+                    <div class="stats-label">Aduan Dikirim</div>
                 </td>
                 <td>
                     <div class="stats-number">{{ $stats['reports_about'] }}</div>
-                    <div class="stats-label">Laporan Terkait</div>
+                    <div class="stats-label">Aduan Terkait</div>
                 </td>
                 <td>
                     <div class="stats-number">{{ $stats['by_classification']['positif'] ?? 0 }}</div>
@@ -187,7 +187,7 @@
 
     @if($reportsAbout->count() > 0)
     <div class="section">
-        <div class="section-title">Riwayat Laporan Terkait Mahasiswa</div>
+        <div class="section-title">Riwayat Aduan Terkait Mahasiswa</div>
         <table class="report-table">
             <thead>
                 <tr>
@@ -216,7 +216,7 @@
         </table>
         @if($reportsAbout->count() > 15)
         <p style="margin-top: 10px; font-size: 10px; color: #666;">
-            * Menampilkan 15 dari {{ $reportsAbout->count() }} laporan
+            * Menampilkan 15 dari {{ $reportsAbout->count() }} aduan
         </p>
         @endif
     </div>
@@ -227,7 +227,7 @@
         
         <div class="signature-box">
             <p>{{ now()->translatedFormat('d F Y') }}</p>
-            <p>Dosen BK / Wali Kelas</p>
+            <p>Dosen BK / Dosen Wali</p>
             <div class="signature-line"></div>
             <p>(_______________________)</p>
         </div>

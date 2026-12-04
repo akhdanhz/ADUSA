@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Baru</title>
+    <title>Aduan Baru</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f5f5f5; }
         .container { max-width: 600px; margin: 0 auto; background: #fff; }
@@ -26,11 +26,11 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Laporan Baru Diterima</h1>
+            <h1>Aduan Baru Diterima</h1>
         </div>
         <div class="content">
             <div class="alert-box">
-                <strong>Perhatian!</strong> Ada laporan baru yang memerlukan perhatian Anda.
+                <strong>Perhatian!</strong> Ada aduan baru yang memerlukan perhatian Anda.
             </div>
             
             <div class="report-details">
@@ -45,19 +45,19 @@
                 </p>
                 <p><span class="label">Waktu:</span> {{ $report->created_at->format('d/m/Y H:i') }}</p>
                 <p><span class="label">Klasifikasi AI:</span> 
-                    <span class="badge badge-{{ $report->ai_classification ?? 'netral' }}">{{ ucfirst($report->ai_classification ?? 'Netral') }}</span>
+                    <span class="badge badge-{{ $report->ai_sentiment ?? 'netral' }}">{{ ucfirst($report->ai_sentiment ?? 'Netral') }}</span>
                 </p>
-                <p style="margin-top: 15px;"><span class="label">Isi Laporan:</span></p>
+                <p style="margin-top: 15px;"><span class="label">Isi Aduan:</span></p>
                 <p style="background: #fff; padding: 15px; border-radius: 4px; border: 1px solid #e5e7eb;">{{ Str::limit($report->content, 300) }}</p>
             </div>
             
             <p style="text-align: center;">
-                <a href="{{ url('/reports/' . $report->id) }}" class="btn">Lihat Detail Laporan</a>
+                <a href="{{ url('/reports/' . $report->id) }}" class="btn">Lihat Detail Aduan</a>
             </p>
         </div>
         <div class="footer">
             <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
-            <p>{{ $report->school->name ?? 'ADUSA' }}</p>
+            <p>{{ $report->tenant->name ?? 'ADUSA' }}</p>
         </div>
     </div>
 </body>

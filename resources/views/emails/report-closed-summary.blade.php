@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Selesai</title>
+    <title>Aduan Selesai</title>
     <style>
         body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #1f2937; line-height: 1.6; }
         .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-top: 20px; margin-bottom: 20px; }
@@ -37,7 +37,7 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>Laporan Selesai</h1>
+            <h1>Aduan Selesai</h1>
             <p>Terima kasih atas partisipasi Anda</p>
             <div class="status-badge">Kasus Ditutup</div>
         </div>
@@ -45,7 +45,7 @@
         <!-- Content -->
         <div class="content">
             <p>Halo {{ $report->user->name }},</p>
-            <p>Laporan yang Anda ajukan telah selesai ditangani oleh tim kami. Berikut adalah ringkasan penyelesaian laporan tersebut.</p>
+            <p>Aduan yang Anda ajukan telah selesai ditangani oleh tim kami. Berikut adalah ringkasan penyelesaian aduan tersebut.</p>
 
             <div class="report-card">
                 <div class="report-title">{{ $report->title }}</div>
@@ -78,18 +78,18 @@
                 <div class="actions-list">
                     @foreach($actionsTaken as $action)
                         <div class="action-item">
-                            <span class="check-icon">✓</span>
+                            <span class="check-icon">&bull;</span>
                             <div style="font-size: 14px; color: #065f46;">{{ $action }}</div>
                         </div>
                     @endforeach
                 </div>
             @else
                 <div style="background-color: #f3f4f6; border-radius: 8px; padding: 15px; text-align: center; color: #6b7280; font-size: 14px;">
-                    Laporan telah ditandai selesai tanpa catatan tindakan spesifik.
+                    Aduan telah ditandai selesai tanpa catatan tindakan spesifik.
                 </div>
             @endif
 
-            <a href="{{ route('reports.show', $report) }}" class="btn">Lihat Detail Laporan</a>
+            <a href="{{ route('reports.show', $report) }}" class="btn">Lihat Detail Aduan</a>
         </div>
 
         <!-- Footer -->

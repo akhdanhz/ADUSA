@@ -18,9 +18,17 @@ class AuthController extends Controller
     /**
      * Show login form.
      */
-    public function showLogin()
+    public function showLogin(Request $request)
     {
-        return view('auth.login');
+        if (Auth::check()) {
+            return redirect($this->getRedirectPath(Auth::user()));
+        }
+
+        return response()
+            ->view('auth.login', [
+                'rememberedUsername' => $request->cookie('remembered_username'),
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
@@ -93,20 +101,27 @@ class AuthController extends Controller
             return redirect()->route('approval.notice');
         }
 
-        // Check school subscription (except super_admin)
-        // if (!$user->isSuperAdmin() && $user->school && !$user->school->isSubscriptionActive()) {
+        // Check tenant subscription (except super_admin)
+        // if (!$user->isSuperAdmin() && $user->tenant && !$user->tenant->isSubscriptionActive()) {
         //     throw ValidationException::withMessages([
-        //         'username' => ['Langganan sekolah Anda telah berakhir. Hubungi admin.'],
+        //         'username' => ['Langganan kampus Anda telah berakhir. Hubungi admin.'],
         //     ]);
         // }
 
         // Success - reset failed attempts and login
         $user->resetFailedAttempts();
-        Auth::login($user, $request->boolean('remember'));
+        $remember = $request->boolean('remember');
+        Auth::login($user, $remember);
 
-        $request->session()->regenerate();
+        $redirect = redirect()->intended($this->getRedirectPath($user));
 
-        return redirect()->intended($this->getRedirectPath($user));
+        if ($remember) {
+            $redirect->withCookie(cookie('remembered_username', $loginValue, 60 * 24 * 30));
+        } else {
+            $redirect->withoutCookie('remembered_username');
+        }
+
+        return $redirect;
     }
 
     /**
@@ -116,11 +131,9 @@ class AuthController extends Controller
     {
         return match ($user->role) {
             'super_admin' => route('dashboard.super-admin'),
-            'admin_sekolah' => route('dashboard.admin-sekolah'),
-            'manajemen_sekolah' => route('dashboard.manajemen-sekolah'),
-            'staf_kesiswaan' => route('dashboard.staf-kesiswaan'),
-            'guru' => route('dashboard.guru'),
-            'siswa' => route('dashboard.siswa'),
+            'admin_tenant' => route('dashboard.admin-tenant'),
+            'staff_tenant' => route('dashboard.staff-tenant'),
+            'mahasiswa' => route('dashboard.mahasiswa'),
             default => route('dashboard'),
         };
     }

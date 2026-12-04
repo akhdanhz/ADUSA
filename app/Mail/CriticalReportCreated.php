@@ -29,7 +29,7 @@ class CriticalReportCreated extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Laporan Critical Baru - ' . $this->report->title,
+            subject: 'Aduan Critical Baru - ' . $this->report->title,
         );
     }
 

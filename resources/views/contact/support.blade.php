@@ -21,7 +21,7 @@
     <div class="max-w-4xl mx-auto">
         <div class="grid lg:grid-cols-3 gap-8">
             <!-- Contact Form (Main) -->
-            <div class="lg:col-span-2">
+            <div class="lg:col-span-2 min-w-0">
                 <div class="card">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -39,11 +39,11 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tipe Pesan <span class="text-red-500">*</span></label>
                             <select name="type" required class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
-                                <option value="inquiry">💬 Pertanyaan Umum</option>
-                                <option value="support">🔧 Dukungan Teknis</option>
-                                <option value="feedback">💡 Masukan & Saran</option>
-                                <option value="complaint">⚠️ Keluhan</option>
-                                <option value="other">📝 Lainnya</option>
+                                <option value="inquiry">Pertanyaan Umum</option>
+                                <option value="support">Dukungan Teknis</option>
+                                <option value="feedback">Masukan & Saran</option>
+                                <option value="complaint">Keluhan</option>
+                                <option value="other">Lainnya</option>
                             </select>
                         </div>
 

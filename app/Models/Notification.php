@@ -8,7 +8,7 @@ class Notification extends Model
 {
     protected $fillable = [
         'user_id',
-        'school_id',
+        'tenant_id',
         'type',
         'title',
         'message',
@@ -26,9 +26,9 @@ class Notification extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function school()
+    public function tenant()
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Tenant::class);
     }
 
     /**
@@ -66,19 +66,19 @@ class Notification extends Model
      */
     public static function notifyReportSubmitted(Report $report): void
     {
-        // Notify school admins and BK teachers
-        $users = User::where('school_id', $report->school_id)
-            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+        // Notify tenant admins and staff_tenant
+        $users = User::where('tenant_id', $report->tenant_id)
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->where('id', '!=', $report->user_id)
             ->get();
 
         foreach ($users as $user) {
             self::create([
                 'user_id' => $user->id,
-                'school_id' => $report->school_id,
+                'tenant_id' => $report->tenant_id,
                 'type' => 'report_submitted',
-                'title' => 'Laporan Baru',
-                'message' => "Laporan '{$report->title}' telah dikirim oleh {$report->user->name}",
+                'title' => 'Aduan Baru',
+                'message' => "Aduan '{$report->title}' telah dikirim oleh {$report->user->name}",
                 'data' => ['report_id' => $report->id],
             ]);
         }

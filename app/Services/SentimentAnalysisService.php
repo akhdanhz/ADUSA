@@ -14,7 +14,7 @@ class SentimentAnalysisService
     public function __construct()
     {
         $this->apiKey = (string) config('services.gemini.api_key', '');
-        $this->model = (string) config('services.gemini.model', 'gemini-3.6-flash');
+        $this->model = (string) config('services.gemini.model', 'gemini-3.8-flash');
         // Use v1 API (v1beta deprecated for some models)
         $this->endpoint = "https://generativelanguage.googleapis.com/v1/models/{$this->model}:generateContent";
     }
@@ -50,7 +50,7 @@ class SentimentAnalysisService
                 'generationConfig' => [
                     'temperature' => 0.1,
                     'topP' => 0.8,
-                    'maxOutputTokens' => 256,
+                    'maxOutputTokens' => 2048,
                 ],
             ]);
 
@@ -107,7 +107,7 @@ class SentimentAnalysisService
                 'generationConfig' => [
                     'temperature' => 0.2,
                     'topP' => 0.8,
-                    'maxOutputTokens' => 300,
+                    'maxOutputTokens' => 2048,
                 ],
             ]);
 
@@ -138,20 +138,20 @@ class SentimentAnalysisService
     protected function buildFullPrompt(string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di sekolah Indonesia.
+Anda adalah sistem AI untuk menganalisis aduan di kampus Indonesia.
 
-Analisis laporan berikut dan berikan:
-1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti laporan. Jangan awali dengan "Laporan" atau "Tentang".
+Analisis aduan berikut dan berikan:
+1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti aduan. Jangan awali dengan "Aduan" atau "Tentang".
 2. **Sentimen**: positif/negatif/netral
-3. **Kategori**: Pilih SATU dari: [perilaku, akademik, kehadiran, bullying, konseling, kesehatan, fasilitas, prestasi, keamanan, ekstrakurikuler, sosial, keuangan, kebersihan, kantin, transportasi, teknologi, guru, kurikulum, perpustakaan, laboratorium, olahraga, keagamaan, saran, lainnya]
+3. **Kategori**: Pilih SATU dari: [fasilitas, akademik, sosial, keamanan, administrasi, aspirasi]
 4. **Urgency**: Tentukan tingkat urgensi:
    - **critical**: JIKA mengandung ancaman nyawa, bunuh diri, senjata tajam, narkoba, kebakaran, kekerasan fisik berat, pelecehan seksual.
    - **high**: JIKA mengandung bullying verbal parah, pencurian, perkelahian, merokok, bolos massal, kerusakan fasilitas berbahaya.
-   - **normal**: Laporan informasi biasa, saran, kehilangan barang kecil, keluhan ringan.
+   - **normal**: Aduan informasi biasa, saran, kehilangan barang kecil, keluhan ringan.
 5. **Confidence**: 0.0-1.0
 
 ---
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 ---
 
@@ -191,16 +191,10 @@ PROMPT;
             }
 
             // Validate category
-            $validCategories = [
-                'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium',
-                'olahraga', 'keagamaan', 'saran', 'lainnya'
-            ];
-            $category = strtolower($parsed['category'] ?? 'lainnya');
+            $validCategories = \App\Models\Report::CATEGORIES;
+            $category = strtolower($parsed['category'] ?? 'aspirasi');
             if (!in_array($category, $validCategories)) {
-                $category = 'lainnya';
+                $category = 'aspirasi';
             }
 
             // Validate urgency
@@ -233,7 +227,7 @@ PROMPT;
         return [
             'title' => \Str::limit($content, 50),
             'sentiment' => 'netral',
-            'category' => 'lainnya',
+            'category' => 'aspirasi',
             'confidence' => 0.0,
         ];
     }
@@ -244,49 +238,31 @@ PROMPT;
     protected function buildPrompt(string $title, string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di sekolah Indonesia.
+Anda adalah sistem AI untuk menganalisis aduan di kampus Indonesia.
 
-Analisis laporan berikut dan tentukan:
-1. **Sentimen**: Apakah laporan ini bersifat positif, negatif, atau netral?
-   - positif: Laporan tentang prestasi, penghargaan, perilaku baik
-   - negatif: Laporan tentang pelanggaran, masalah, keluhan
-   - netral: Laporan informatif tanpa sentimen jelas
+Analisis aduan berikut dan tentukan:
+1. **Sentimen**: Apakah aduan ini bersifat positif, negatif, atau netral?
+   - positif: Aduan tentang prestasi, penghargaan, perilaku baik
+   - negatif: Aduan tentang pelanggaran, masalah, keluhan
+   - netral: Aduan informatif tanpa sentimen jelas
 
 2. **Kategori**: Pilih SATU kategori yang paling sesuai:
-   - perilaku: Terkait sikap, kedisiplinan, tata tertib, sopan santun
-   - akademik: Terkait nilai, tugas, prestasi belajar, remedial
-   - kehadiran: Terkait absensi, keterlambatan, bolos, izin
-   - bullying: Terkait perundungan, intimidasi, kekerasan fisik/verbal
-   - konseling: Terkait masalah psikologis, butuh bimbingan, curhat
-   - kesehatan: Terkait kesehatan fisik/mental, sakit, izin sakit, P3K
-   - fasilitas: Terkait fasilitas sekolah, kerusakan, saran perbaikan
-   - prestasi: Terkait pencapaian, penghargaan, lomba, kejuaraan
-   - keamanan: Terkait keamanan sekolah, kehilangan barang, pencurian
-   - ekstrakurikuler: Terkait kegiatan ekskul, klub, organisasi siswa
-   - sosial: Terkait hubungan sosial, konflik antar siswa, pertemanan
-   - keuangan: Terkait SPP, beasiswa, bantuan keuangan, pembayaran
-   - kebersihan: Terkait kebersihan lingkungan, sanitasi, sampah
-   - kantin: Terkait makanan, harga, kebersihan kantin, jajanan
-   - transportasi: Terkait bus sekolah, antar-jemput, parkir, kendaraan
-   - teknologi: Terkait internet, komputer, lab IT, e-learning, gadget
-   - guru: Terkait feedback/laporan tentang pengajar, metode mengajar
-   - kurikulum: Terkait materi pelajaran, jadwal, ujian, PR
-   - perpustakaan: Terkait koleksi buku, layanan perpustakaan, peminjaman
-   - laboratorium: Terkait lab IPA, kimia, fisika, komputer, peralatan lab
-   - olahraga: Terkait kegiatan olahraga, lapangan, peralatan, cedera
-   - keagamaan: Terkait kegiatan rohani, tempat ibadah, toleransi
-   - saran: Saran umum untuk perbaikan sekolah, ide, masukan
-   - lainnya: Tidak termasuk kategori di atas
+   - fasilitas: Terkait fasilitas kampus, kerusakan, kebersihan, kantin, transportasi/parkir, perpustakaan, laboratorium, jaringan/teknologi
+   - akademik: Terkait nilai, tugas, perkuliahan, kurikulum, jadwal, ujian, kehadiran, prestasi, dosen
+   - sosial: Terkait hubungan sosial, perilaku, perundungan, konseling, kesehatan, kegiatan organisasi/keagamaan
+   - keamanan: Terkait keamanan kampus, kehilangan barang, pencurian, ancaman
+   - administrasi: Terkait layanan administrasi, keuangan/UKT, beasiswa, pembayaran, surat-menyurat
+   - aspirasi: Saran umum, ide, masukan, dan hal lain yang tidak termasuk kategori di atas
 
 ---
 JUDUL: {$title}
 
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 ---
 
 Berikan jawaban dalam format JSON berikut (HANYA JSON, tanpa teks lain):
-{"sentiment": "positif|negatif|netral", "category": "perilaku|akademik|kehadiran|bullying|konseling|kesehatan|fasilitas|prestasi|keamanan|ekstrakurikuler|sosial|keuangan|kebersihan|kantin|transportasi|teknologi|guru|kurikulum|perpustakaan|laboratorium|olahraga|keagamaan|saran|lainnya", "confidence": 0.0-1.0}
+{"sentiment": "positif|negatif|netral", "category": "fasilitas|akademik|sosial|keamanan|administrasi|aspirasi", "confidence": 0.0-1.0}
 PROMPT;
     }
 
@@ -321,16 +297,10 @@ PROMPT;
             }
 
             // Validate and normalize category
-            $validCategories = [
-                'perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling',
-                'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler',
-                'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi',
-                'teknologi', 'guru', 'kurikulum', 'perpustakaan', 'laboratorium',
-                'olahraga', 'keagamaan', 'saran', 'lainnya'
-            ];
-            $category = strtolower($parsed['category'] ?? 'lainnya');
+            $validCategories = \App\Models\Report::CATEGORIES;
+            $category = strtolower($parsed['category'] ?? 'aspirasi');
             if (!in_array($category, $validCategories)) {
-                $category = 'lainnya';
+                $category = 'aspirasi';
             }
 
             $confidence = floatval($parsed['confidence'] ?? 0.5);
@@ -354,7 +324,7 @@ PROMPT;
     {
         return [
             'sentiment' => 'netral',
-            'category' => 'lainnya',
+            'category' => 'aspirasi',
             'confidence' => 0.0,
         ];
     }
@@ -380,17 +350,17 @@ PROMPT;
     public function generateTitle(string $content): string
     {
         if (empty($this->apiKey)) {
-            return 'Laporan Baru';
+            return 'Aduan Baru';
         }
 
         try {
             $prompt = <<<PROMPT
-Anda adalah asisten admin sekolah.
-Buatlah JUDUL SANGAT SINGKAT (maksimal 5-7 kata) yang merangkum isi laporan berikut.
+Anda adalah asisten admin kampus.
+Buatlah JUDUL SANGAT SINGKAT (maksimal 5-7 kata) yang merangkum isi aduan berikut.
 Judul harus formal, objektif, dan langsung pada inti masalah.
-Jangan gunakan kata "Laporan" atau "Tentang" di awal.
+Jangan gunakan kata "Aduan" atau "Tentang" di awal.
 
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 
 JUDUL SINGKAT:
@@ -416,11 +386,11 @@ PROMPT;
 
             if ($response->failed()) {
                 Log::error('Gemini Title Generation Failed', ['status' => $response->status()]);
-                return 'Laporan Baru'; // Fallback
+                return 'Aduan Baru'; // Fallback
             }
 
             $result = $response->json();
-            $title = $result['candidates'][0]['content']['parts'][0]['text'] ?? 'Laporan Baru';
+            $title = $result['candidates'][0]['content']['parts'][0]['text'] ?? 'Aduan Baru';
             
             // Clean up title
             $title = trim(str_replace(['"', "'", "*"], '', $title));
@@ -430,7 +400,7 @@ PROMPT;
 
         } catch (\Throwable $e) {
             Log::error('Title Generation Error', ['error' => $e->getMessage()]);
-            return 'Laporan Baru';
+            return 'Aduan Baru';
         }
     }
 }

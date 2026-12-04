@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Profil {{ $student->name }}">
+<x-layouts.app title="Profil {{ $student->name }}">
     <div class="mb-6">
         <a href="{{ route('student-cases.index') }}" class="text-primary-600 hover:text-primary-700 text-sm inline-flex items-center mb-4">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -19,7 +19,7 @@
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $student->name }}</h1>
                     <p class="text-gray-500 dark:text-gray-400">{{ $student->username }} • {{ $student->email }}</p>
                     <div class="flex items-center gap-4 mt-2 text-sm">
-                        <span class="text-gray-600 dark:text-gray-400">NIM: {{ $student->nip_nisn ?? '-' }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">NIM: {{ $student->identity_number ?? '-' }}</span>
                         <span class="text-gray-600 dark:text-gray-400">{{ $student->phone ?? '-' }}</span>
                     </div>
                 </div>
@@ -49,11 +49,11 @@
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
             <p class="text-2xl font-bold text-gray-900">{{ $stats['total_reports'] }}</p>
-            <p class="text-xs text-gray-500">Total Laporan</p>
+            <p class="text-xs text-gray-500">Total Aduan</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
             <p class="text-2xl font-bold text-red-600">{{ $stats['negative_reports'] }}</p>
-            <p class="text-xs text-gray-500">Laporan Negatif</p>
+            <p class="text-xs text-gray-500">Aduan Negatif</p>
         </div>
     </div>
 
@@ -77,8 +77,8 @@
                         <span>{{ $case->followUps->count() }} tindak lanjut</span>
                     </div>
                     @if($case->isResolved())
-                    <div class="mt-2 text-xs text-green-600">
-                        ✓ {{ $case->outcome_label }}
+                    <div class="mt-2 text-xs text-green-600 flex items-center">
+                        <span class="inline-block w-2 h-2 rounded-full bg-green-500 mr-1.5"></span>{{ $case->outcome_label }}
                     </div>
                     @endif
                 </a>
@@ -93,7 +93,7 @@
 
         <!-- Reports Timeline -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 class="font-semibold text-gray-900 mb-4">Laporan Terkait</h3>
+            <h3 class="font-semibold text-gray-900 mb-4">Aduan Terkait</h3>
             @if($reports->count() > 0)
             <div class="space-y-3 max-h-96 overflow-y-auto">
                 @foreach($reports as $report)
@@ -113,7 +113,7 @@
             </div>
             @else
             <div class="text-center py-8 text-gray-500">
-                <p>Belum ada laporan terkait.</p>
+                <p>Belum ada aduan terkait.</p>
             </div>
             @endif
         </div>
@@ -135,7 +135,7 @@
             @foreach($trend as $t)
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-lg
                 {{ $t === 'positif' ? 'bg-green-100' : ($t === 'negatif' ? 'bg-red-100' : 'bg-gray-100') }}">
-                {{ $t === 'positif' ? '😊' : ($t === 'negatif' ? '😟' : '😐') }}
+                {{ $t === 'positif' ? '+' : ($t === 'negatif' ? '-' : '•') }}
             </div>
             @endforeach
             <span class="text-sm text-gray-500 ml-4">→ Terbaru</span>
@@ -146,9 +146,9 @@
         @endphp
         <p class="text-center text-sm text-gray-600 mt-4">
             @if($positiveCount > $negativeCount)
-            <span class="text-green-600 font-medium">📈 Tren membaik</span> - Lebih banyak laporan positif akhir-akhir ini.
+            <span class="text-green-600 font-medium">Tren membaik</span> - Lebih banyak aduan positif akhir-akhir ini.
             @elseif($negativeCount > $positiveCount)
-            <span class="text-red-600 font-medium">📉 Perlu perhatian</span> - Beberapa laporan negatif tercatat.
+            <span class="text-red-600 font-medium">Perlu perhatian</span> - Beberapa aduan negatif tercatat.
             @else
             <span class="text-gray-600 font-medium">→ Stabil</span> - Tidak ada perubahan signifikan.
             @endif

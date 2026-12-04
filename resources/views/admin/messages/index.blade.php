@@ -86,8 +86,8 @@
                                             @endif
                                         </div>
                                         <div class="text-sm text-gray-500 dark:text-gray-400">{{ $message->email }}</div>
-                                        @if($message->school_name)
-                                            <div class="text-xs text-gray-400 dark:text-gray-500">{{ $message->school_name }}</div>
+                                        @if($message->tenant_name)
+                                            <div class="text-xs text-gray-400 dark:text-gray-500">{{ $message->tenant_name }}</div>
                                         @endif
                                     </div>
                                 </div>

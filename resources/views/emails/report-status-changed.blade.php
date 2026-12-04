@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Laporan Diperbarui</title>
+    <title>Status Aduan Diperbarui</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f5f5f5; }
         .container { max-width: 600px; margin: 0 auto; background: #fff; }
@@ -28,11 +28,11 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Status Laporan Diperbarui</h1>
+            <h1>Status Aduan Diperbarui</h1>
         </div>
         <div class="content">
             <p>Halo <strong>{{ $report->user->name }}</strong>,</p>
-            <p>Status laporan Anda telah diperbarui:</p>
+            <p>Status aduan Anda telah diperbarui:</p>
             
             <div class="status-change">
                 <div class="status-box status-{{ $oldStatus }}">{{ ucfirst($oldStatus) }}</div>
@@ -49,17 +49,17 @@
             
             @if($newStatus === 'selesai')
             <div style="background: #dcfce7; border-left: 4px solid #16a34a; padding: 15px; margin: 20px 0; border-radius: 4px;">
-                <strong>✅ Selamat!</strong> Laporan Anda telah selesai ditangani.
+                <strong>Selamat!</strong> Aduan Anda telah selesai ditangani.
             </div>
             @endif
             
             <p style="text-align: center;">
-                <a href="{{ url('/reports/' . $report->id) }}" class="btn">Lihat Detail Laporan</a>
+                <a href="{{ url('/reports/' . $report->id) }}" class="btn">Lihat Detail Aduan</a>
             </p>
         </div>
         <div class="footer">
             <p>Email ini dikirim secara otomatis oleh sistem ADUSA.</p>
-            <p>{{ $report->school->name ?? 'ADUSA' }}</p>
+            <p>{{ $report->tenant->name ?? 'ADUSA' }}</p>
         </div>
     </div>
 </body>

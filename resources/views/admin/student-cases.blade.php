@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Semua Kasus Mahasiswa">
+<x-layouts.app title="Semua Kasus Mahasiswa">
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Semua Kasus Mahasiswa</h1>
         <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Pantau kasus penanganan mahasiswa dari semua perguruan tinggi</p>
@@ -32,10 +32,10 @@
                     class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
             </div>
             <div>
-                <select name="school_id" class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
+                <select name="tenant_id" class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
                     <option value="">Semua Perguruan Tinggi</option>
-                    @foreach($schools as $school)
-                        <option value="{{ $school->id }}" {{ request('school_id') == $school->id ? 'selected' : '' }}>{{ $school->name }}</option>
+                    @foreach($tenants as $tenant)
+                        <option value="{{ $tenant->id }}" {{ request('tenant_id') == $tenant->id ? 'selected' : '' }}>{{ $tenant->name }}</option>
                     @endforeach
                 </select>
             </div>
@@ -85,8 +85,8 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <a href="{{ route('admin.school.detail', $case->school) }}" class="text-primary-600 hover:text-primary-700 font-medium text-sm">
-                                {{ $case->school->name ?? '-' }}
+                            <a href="{{ route('admin.tenant.detail', $case->tenant) }}" class="text-primary-600 hover:text-primary-700 font-medium text-sm">
+                                {{ $case->tenant->name ?? '-' }}
                             </a>
                         </td>
                         <td class="px-6 py-4 text-gray-600 dark:text-gray-400">{{ $case->student->name ?? '-' }}</td>
@@ -123,7 +123,7 @@
     <!-- Export Button -->
     <div class="mt-4">
         <a href="{{ route('admin.export.csv', 'cases') }}" class="btn-secondary text-sm">
-            📁 Export Semua Kasus (CSV)
+            Export Semua Kasus (CSV)
         </a>
     </div>
 </x-layouts.app>

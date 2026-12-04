@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Penanganan Mahasiswa">
+<x-layouts.app title="Penanganan Mahasiswa">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Penanganan Mahasiswa</h1>
@@ -119,16 +119,16 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Prioritas <span class="text-red-500">*</span></label>
                     <select name="priority" required class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
-                        <option value="low">🟢 Rendah</option>
-                        <option value="medium" selected>🟡 Sedang</option>
-                        <option value="high">🟠 Tinggi</option>
-                        <option value="critical">🔴 Kritis</option>
+                        <option value="low">Rendah</option>
+                        <option value="medium" selected>Sedang</option>
+                        <option value="high">Tinggi</option>
+                        <option value="critical">Kritis</option>
                     </select>
                 </div>
                 
                 <!-- Report Selection -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Laporan untuk Digabung</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Aduan untuk Digabung</label>
                     @if($availableReports->count() > 0)
                     <div class="max-h-48 overflow-y-auto border border-gray-200 rounded-lg divide-y">
                         @foreach($availableReports as $report)
@@ -159,10 +159,10 @@
                         </label>
                         @endforeach
                     </div>
-                    <p class="text-xs text-gray-500 mt-1">Laporan yang dipilih akan otomatis berubah status menjadi "Diproses"</p>
+                    <p class="text-xs text-gray-500 mt-1">Aduan yang dipilih akan otomatis berubah status menjadi "Diproses"</p>
                     @else
                     <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg text-center">
-                        <p class="text-gray-500 text-sm">Tidak ada laporan yang tersedia untuk ditautkan</p>
+                        <p class="text-gray-500 text-sm">Tidak ada aduan yang tersedia untuk ditautkan</p>
                     </div>
                     @endif
                 </div>

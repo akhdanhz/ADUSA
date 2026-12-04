@@ -194,21 +194,21 @@ return [
             'max' => 'Nama maksimal :max karakter.',
         ],
         'join_code' => [
-            'required' => 'Kode sekolah wajib diisi.',
-            'exists' => 'Kode sekolah tidak ditemukan atau tidak aktif.',
+            'required' => 'Kode kampus wajib diisi.',
+            'exists' => 'Kode kampus tidak ditemukan atau tidak aktif.',
         ],
         'role' => [
             'required' => 'Peran wajib dipilih.',
             'in' => 'Peran yang dipilih tidak valid.',
         ],
-        'school_name' => [
-            'required' => 'Nama sekolah wajib diisi.',
-            'max' => 'Nama sekolah maksimal :max karakter.',
+        'tenant_name' => [
+            'required' => 'Nama kampus wajib diisi.',
+            'max' => 'Nama kampus maksimal :max karakter.',
         ],
-        'school_email' => [
-            'required' => 'Email sekolah wajib diisi.',
-            'email' => 'Format email sekolah tidak valid.',
-            'unique' => 'Email sekolah sudah terdaftar.',
+        'tenant_email' => [
+            'required' => 'Email kampus wajib diisi.',
+            'email' => 'Format email kampus tidak valid.',
+            'unique' => 'Email kampus sudah terdaftar.',
         ],
         'admin_name' => [
             'required' => 'Nama admin wajib diisi.',
@@ -252,12 +252,12 @@ return [
         'address' => 'Alamat',
         'city' => 'Kota',
         'province' => 'Provinsi',
-        'join_code' => 'Kode Sekolah',
+        'join_code' => 'Kode Kampus',
         'role' => 'Peran',
-        'nip_nisn' => 'NIP/NISN',
-        'school_name' => 'Nama Sekolah',
-        'school_email' => 'Email Sekolah',
-        'npsn' => 'NPSN',
+        'identity_number' => 'NIP/NIM',
+        'tenant_name' => 'Nama Kampus',
+        'tenant_email' => 'Email Kampus',
+        'institution_code' => 'Kode PT',
         'admin_name' => 'Nama Admin',
         'admin_email' => 'Email Admin',
         'admin_username' => 'Username Admin',

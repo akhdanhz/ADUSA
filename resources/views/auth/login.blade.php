@@ -23,7 +23,7 @@
                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
                 </svg>
                 <div>
-                    <p class="font-medium">Oops! Ada kesalahan:</p>
+                    <p class="font-medium">Login gagal:</p>
                     <ul class="mt-1 list-disc list-inside space-y-1">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -45,7 +45,7 @@
                 type="text" 
                 id="username" 
                 name="username" 
-                value="{{ old('username') }}"
+                value="{{ old('username', $rememberedUsername ?? '') }}"
                 class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('username') border-danger-500 @enderror"
                 placeholder="Masukkan username, email, atau no. HP"
                 required
@@ -86,6 +86,12 @@
         </div>
 
 <script>
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
     function togglePassword(inputId) {
         const input = document.getElementById(inputId);
         const eye = document.getElementById('eye-icon-' + inputId);
@@ -111,6 +117,8 @@
                 <input 
                     type="checkbox" 
                     name="remember" 
+                    value="1"
+                    {{ (old('remember') || !empty($rememberedUsername)) ? 'checked' : '' }}
                     class="w-4 h-4 text-primary-500 border-gray-300 rounded focus:ring-primary-500"
                 >
                 <span class="ml-2 text-gray-600">Ingat Saya</span>
@@ -134,7 +142,7 @@
         <h3 class="text-sm font-medium text-gray-500 text-center mb-4">Belum memiliki akun?</h3>
         
         <div class="grid grid-cols-2 gap-3">
-            <!-- Join School (Student/Teacher) -->
+            <!-- Join Tenant (Student/Lecturer) -->
             <a href="{{ route('register.join') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-primary-500 hover:bg-green-50/50 transition-all group">
                 <div class="h-8 w-8 rounded-full bg-primary-100 text-primary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -145,7 +153,7 @@
                 <span class="text-[10px] text-gray-500 text-center">Gabung Perguruan Tinggi</span>
             </a>
 
-            <!-- Register New School -->
+            <!-- Register New Tenant -->
             <a href="{{ route('register') }}" class="flex flex-col items-center justify-center p-3 border border-gray-200 rounded-xl hover:border-secondary-500 hover:bg-cyan-50/50 transition-all group">
                 <div class="h-8 w-8 rounded-full bg-secondary-100 text-secondary-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

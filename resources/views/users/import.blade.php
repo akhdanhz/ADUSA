@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Import Pengguna">
+<x-layouts.app title="Import Pengguna">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Import Pengguna</h1>
@@ -54,7 +54,7 @@
                 <p class="font-semibold text-secondary-800 dark:text-secondary-200">
                     {{ count(session('import_errors')) }} baris gagal diimport:
                 </p>
-                <div class="mt-3 max-h-48 overflow-y-auto">
+                <div class="mt-3 max-h-48 overflow-y-auto overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead class="text-left text-secondary-700 dark:text-secondary-300">
                             <tr>
@@ -160,11 +160,11 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nama</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Huruf dan spasi saja</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, dosen, staf_kesiswaan, manajemen_sekolah</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nip_nisn</td><td class="px-3 py-2">✓</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">nama</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Huruf dan spasi saja</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, staff_tenant, admin_tenant</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">identity_number</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">telepon</td><td class="px-3 py-2">-</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format +62...</td></tr>
                     </tbody>
                 </table>

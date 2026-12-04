@@ -15,8 +15,8 @@ return new class extends Migration
             $table->timestamp('escalated_at')->nullable()->after('status');
             $table->tinyInteger('escalation_level')->default(0)->after('escalated_at');
             // Level 0 = Not escalated
-            // Level 1 = Escalated to Staf Kesiswaan (after 5 hours)
-            // Level 2 = Escalated to Kepala Sekolah (after 12 hours)
+            // Level 1 = Escalated to Staf Kemahasiswaan (after 5 hours)
+            // Level 2 = Escalated to Pimpinan (after 12 hours)
         });
     }
 

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('qr_codes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('tenant_id')->constrained()->cascadeOnDelete();
             $table->string('code')->unique(); // Unique identifier for the QR
             $table->string('location_name'); // e.g. "Kantin", "Toilet Lt 1"
             $table->text('description')->nullable();

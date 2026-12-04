@@ -11,6 +11,7 @@ class ReportComment extends Model
         'report_id',
         'user_id',
         'content',
+        'attachment_path',
         'type',
         'is_private',
     ];
@@ -87,7 +88,7 @@ class ReportComment extends Model
     public function scopeVisibleTo($query, $user)
     {
         // Staff can see all comments, others only see non-private
-        if ($user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan']) || $user->isSuperAdmin()) {
+        if ($user->hasAnyRole(['admin_tenant', 'staff_tenant']) || $user->isSuperAdmin()) {
             return $query;
         }
 

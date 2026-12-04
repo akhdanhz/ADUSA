@@ -17,8 +17,8 @@ class StudentCaseController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
-        $query = StudentCase::with(['student', 'counselor'])
-            ->where('school_id', $user->school_id);
+        $query = StudentCase::with(['student', 'handler'])
+            ->where('tenant_id', $user->tenant_id);
 
         // Filter by status
         if ($request->filled('status')) {
@@ -45,13 +45,13 @@ class StudentCaseController extends Controller
         $cases = $query->latest()->paginate(10);
 
         // Get available reports for creating case (student reports)
-        $availableReports = Report::where('school_id', $user->school_id)
+        $availableReports = Report::where('tenant_id', $user->tenant_id)
             ->where('status', '!=', 'selesai')
             ->where(function ($q) {
                 // Reports about students OR no accused
                 $q->whereDoesntHave('accusedUsers')
                   ->orWhereDoesntHave('accusedUsers', function ($sub) {
-                      $sub->whereIn('role', ['guru', 'staf_kesiswaan']);
+                      $sub->whereIn('role', ['staff_tenant']);
                   });
             })
             ->whereDoesntHave('studentCases') // Not already in a case
@@ -78,9 +78,9 @@ class StudentCaseController extends Controller
         ]);
 
         $case = StudentCase::create([
-            'school_id' => $user->school_id,
+            'tenant_id' => $user->tenant_id,
             'student_id' => null, // No longer required
-            'counselor_id' => $user->id,
+            'handler_id' => $user->id,
             'title' => $validated['title'],
             'summary' => $validated['summary'],
             'priority' => $validated['priority'],
@@ -90,7 +90,7 @@ class StudentCaseController extends Controller
         // Link selected reports and update their status
         if (!empty($validated['report_ids'])) {
             $reports = Report::whereIn('id', $validated['report_ids'])
-                ->where('school_id', $user->school_id)
+                ->where('tenant_id', $user->tenant_id)
                 ->get();
             
             foreach ($reports as $report) {
@@ -114,14 +114,14 @@ class StudentCaseController extends Controller
         $user = auth()->user();
 
         // Authorization
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        $studentCase->load(['student', 'counselor', 'reports.user', 'followUps.user']);
+        $studentCase->load(['student', 'handler', 'reports.user', 'followUps.user']);
 
         // Get available reports that could be linked (not yet linked to this case)
-        $unlinkedReports = Report::where('school_id', $user->school_id)
+        $unlinkedReports = Report::where('tenant_id', $user->tenant_id)
             ->whereDoesntHave('studentCases', function ($query) use ($studentCase) {
                 $query->where('student_case_id', $studentCase->id);
             })
@@ -139,7 +139,7 @@ class StudentCaseController extends Controller
     {
         $user = auth()->user();
 
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -162,7 +162,7 @@ class StudentCaseController extends Controller
     {
         $user = auth()->user();
 
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -187,7 +187,7 @@ class StudentCaseController extends Controller
             }
         }
 
-        return back()->with('success', 'Kasus berhasil ditandai selesai. Semua laporan terkait juga ditandai selesai.');
+        return back()->with('success', 'Kasus berhasil ditandai selesai. Semua aduan terkait juga ditandai selesai.');
     }
 
     /**
@@ -197,7 +197,7 @@ class StudentCaseController extends Controller
     {
         $user = auth()->user();
 
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -206,9 +206,20 @@ class StudentCaseController extends Controller
             'type' => ['required', Rule::in(array_keys(CaseFollowUp::TYPES))],
             'notes' => ['required', 'string', 'min:10', 'max:1000'],
             'action_taken' => ['nullable', 'string', 'max:500'],
+            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
             'next_steps' => ['nullable', 'string', 'max:500'],
             'next_follow_up_date' => ['nullable', 'date', 'after:follow_up_date'],
+        ], [
+            'attachment.mimes' => 'Lampiran bukti harus berformat JPG, PNG, WEBP, atau PDF.',
+            'attachment.max' => 'Ukuran lampiran maksimal 10MB.',
         ]);
+
+        $attachmentPath = null;
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $folder = 'case_follow_ups/' . ($studentCase->tenant_id ?? 'global');
+            $attachmentPath = $file->store($folder, 'public');
+        }
 
         $studentCase->followUps()->create([
             'user_id' => $user->id,
@@ -216,6 +227,7 @@ class StudentCaseController extends Controller
             'type' => $validated['type'],
             'notes' => $validated['notes'],
             'action_taken' => $validated['action_taken'],
+            'attachment_path' => $attachmentPath,
             'next_steps' => $validated['next_steps'],
             'next_follow_up_date' => $validated['next_follow_up_date'],
         ]);
@@ -235,7 +247,7 @@ class StudentCaseController extends Controller
     {
         $user = auth()->user();
 
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -243,9 +255,9 @@ class StudentCaseController extends Controller
             'report_id' => ['required', 'exists:reports,id'],
         ]);
 
-        // Verify report belongs to same school
+        // Verify report belongs to same tenant
         $report = Report::where('id', $validated['report_id'])
-            ->where('school_id', $user->school_id)
+            ->where('tenant_id', $user->tenant_id)
             ->firstOrFail();
 
         $studentCase->reports()->syncWithoutDetaching([$report->id]);
@@ -255,7 +267,7 @@ class StudentCaseController extends Controller
             $report->update(['status' => 'diproses']);
         }
 
-        return back()->with('success', 'Laporan berhasil ditautkan ke kasus.');
+        return back()->with('success', 'Aduan berhasil ditautkan ke kasus.');
     }
 
     /**
@@ -265,22 +277,22 @@ class StudentCaseController extends Controller
     {
         $user = auth()->user();
 
-        if ($student->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($student->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        if ($student->role !== 'siswa') {
+        if ($student->role !== 'mahasiswa') {
             abort(404);
         }
 
         $cases = StudentCase::where('student_id', $student->id)
-            ->with(['counselor', 'followUps'])
+            ->with(['handler', 'followUps'])
             ->latest()
             ->get();
 
         $reports = Report::where('user_id', $student->id)
             ->orWhere(function ($q) use ($student) {
-                $q->where('school_id', $student->school_id)
+                $q->where('tenant_id', $student->tenant_id)
                   ->whereRaw("content LIKE ?", ["%{$student->name}%"]);
             })
             ->latest()
@@ -299,48 +311,48 @@ class StudentCaseController extends Controller
     }
 
     /**
-     * Reassign case to a different counselor.
+     * Reassign case to a different handler.
      */
     public function reassignCase(Request $request, StudentCase $studentCase)
     {
         $user = auth()->user();
 
         // Only admin and manajemen can reassign
-        if (!$user->hasAnyRole(['admin_sekolah', 'manajemen_sekolah']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        if ($studentCase->school_id !== $user->school_id && !$user->isSuperAdmin()) {
+        if ($studentCase->tenant_id !== $user->tenant_id && !$user->isSuperAdmin()) {
             abort(403);
         }
 
         $validated = $request->validate([
-            'counselor_id' => ['required', 'exists:users,id'],
+            'handler_id' => ['required', 'exists:users,id'],
         ]);
 
-        // Verify new counselor is from same school and has appropriate role
-        $newCounselor = \App\Models\User::where('id', $validated['counselor_id'])
-            ->where('school_id', $studentCase->school_id)
-            ->whereIn('role', ['admin_sekolah', 'manajemen_sekolah', 'staf_kesiswaan'])
+        // Verify new handler is from same tenant and has appropriate role
+        $newHandler = \App\Models\User::where('id', $validated['handler_id'])
+            ->where('tenant_id', $studentCase->tenant_id)
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->first();
 
-        if (!$newCounselor) {
-            return back()->withErrors(['counselor_id' => 'Konselor tidak valid atau tidak memiliki akses.']);
+        if (!$newHandler) {
+            return back()->withErrors(['handler_id' => 'Konselor tidak valid atau tidak memiliki akses.']);
         }
 
-        $oldCounselorId = $studentCase->counselor_id;
-        $studentCase->update(['counselor_id' => $validated['counselor_id']]);
+        $oldHandlerId = $studentCase->handler_id;
+        $studentCase->update(['handler_id' => $validated['handler_id']]);
 
-        // Notify new counselor
+        // Notify new handler
         \App\Models\Notification::create([
-            'user_id' => $validated['counselor_id'],
-            'school_id' => $studentCase->school_id,
+            'user_id' => $validated['handler_id'],
+            'tenant_id' => $studentCase->tenant_id,
             'type' => 'case_assigned',
             'title' => 'Kasus Ditugaskan',
             'message' => "Anda ditugaskan untuk menangani kasus '{$studentCase->title}'",
             'data' => ['case_id' => $studentCase->id],
         ]);
 
-        return back()->with('success', 'Kasus berhasil ditugaskan ulang ke ' . $newCounselor->name);
+        return back()->with('success', 'Kasus berhasil ditugaskan ulang ke ' . $newHandler->name);
     }
 }

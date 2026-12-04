@@ -44,7 +44,7 @@
         <!-- Join Code -->
         <div>
             <label for="join_code" class="block text-sm font-medium text-gray-700 mb-1">
-                NPSN *
+                Kode PT *
             </label>
             <input type="text" id="join_code" name="join_code" value="{{ old('join_code', request('code')) }}"
                 class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm uppercase @error('join_code') border-danger-500 @enderror"
@@ -63,9 +63,8 @@
             <select id="role" name="role" required
                 class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('role') border-danger-500 @enderror">
                 <option value="">Pilih Peran...</option>
-                <option value="siswa" {{ old('role') == 'siswa' ? 'selected' : '' }}>Mahasiswa</option>
-                <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>Dosen</option>
-                <option value="staf_kesiswaan" {{ old('role') == 'staf_kesiswaan' ? 'selected' : '' }}>Tenaga Kemahasiswaan</option>
+                <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa (Pengadu)</option>
+                <option value="staff_tenant" {{ old('role') == 'staff_tenant' ? 'selected' : '' }}>Pengelola Aduan Institusi</option>
             </select>
             @error('role')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
@@ -114,13 +113,13 @@
 
         <!-- NIK/NIM (Optional) -->
         <div>
-            <label for="nip_nisn" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="identity_number" class="block text-sm font-medium text-gray-700 mb-1">
                 NIM / NIK <span class="text-gray-400 font-normal">(Opsional)</span>
             </label>
-            <input type="text" id="nip_nisn" name="nip_nisn" value="{{ old('nip_nisn') }}"
-                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('nip_nisn') border-danger-500 @enderror"
+            <input type="text" id="identity_number" name="identity_number" value="{{ old('identity_number') }}"
+                class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('identity_number') border-danger-500 @enderror"
                 placeholder="Masukkan NIM atau NIK">
-            @error('nip_nisn')
+            @error('identity_number')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>
             @enderror
         </div>

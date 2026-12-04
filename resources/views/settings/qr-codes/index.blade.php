@@ -1,11 +1,11 @@
-﻿<x-layouts.app title="QR Code Settings">
+<x-layouts.app title="QR Code Settings">
     <div class="space-y-6">
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
                     <div
-                        class="w-10 h-10 bg-gradient-to-br from-primary-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M14 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M4 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z M14 17h6 M17 14v6" />
@@ -28,10 +28,10 @@
             <!-- Create Form -->
             <div class="lg:col-span-1">
                 <div
-                    class="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg border border-gray-200 p-6 sticky top-6">
+                    class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sticky top-6">
                     <div class="flex items-center gap-3 mb-6">
                         <div
-                            class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                            class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 4v16m8-8H4" />
@@ -46,7 +46,7 @@
                         <div>
                             <x-forms.label>Nama Lokasi</x-forms.label>
                             <x-forms.input name="location_name" placeholder="Contoh: Kantin, Toilet Lt 1" required />
-                            <p class="text-xs text-gray-500 mt-1">Nama lokasi yang akan muncul otomatis di laporan.</p>
+                            <p class="text-xs text-gray-500 mt-1">Nama lokasi yang akan muncul otomatis di aduan.</p>
                         </div>
 
                         <div>
@@ -54,7 +54,7 @@
                             <select name="default_category"
                                 class="w-full rounded-lg border-gray-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm transition-colors">
                                 <option value="">- Pilih Kategori -</option>
-                                @foreach(['perilaku', 'akademik', 'kehadiran', 'bullying', 'konseling', 'kesehatan', 'fasilitas', 'prestasi', 'keamanan', 'ekstrakurikuler', 'sosial', 'keuangan', 'kebersihan', 'kantin', 'transportasi', 'teknologi', 'dosen', 'kurikulum', 'perpustakaan', 'laboratorium', 'olahraga', 'keagamaan', 'saran', 'lainnya'] as $cat)
+                                @foreach(\App\Models\Report::CATEGORIES as $cat)
                                     <option value="{{ $cat }}">{{ ucfirst($cat) }}</option>
                                 @endforeach
                             </select>
@@ -69,7 +69,7 @@
                         </div>
 
                         <button type="submit"
-                            class="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all transform hover:scale-[1.02]">
+                            class="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 4v16m8-8H4" />
@@ -81,9 +81,9 @@
             </div>
 
             <!-- List -->
-            <div class="lg:col-span-2">
-                <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
-                    <div class="p-6 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+            <div class="lg:col-span-2 min-w-0">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="p-6 border-b border-gray-200 bg-gray-50">
                         <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
                             <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

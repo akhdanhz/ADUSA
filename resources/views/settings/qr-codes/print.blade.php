@@ -62,7 +62,7 @@
         </div>
 
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-400 uppercase tracking-widest">{{ $qrCode->school->name }}</h2>
+            <h2 class="text-xl font-bold text-gray-400 uppercase tracking-widest">{{ $qrCode->tenant->name }}</h2>
             <h1 class="text-3xl font-black text-gray-900 mt-2">{{ $qrCode->location_name }}</h1>
             @if($qrCode->default_category)
                 <span class="inline-block mt-2 px-3 py-1 bg-gray-100 rounded-full text-sm font-semibold text-gray-600">

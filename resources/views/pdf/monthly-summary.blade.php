@@ -154,10 +154,10 @@
 
 <body>
     <div class="header">
-        <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">📄 ADUSA - Sistem
+        <p style="font-size: 10px; color: #3b82f6; font-weight: bold; margin-bottom: 5px;">ADUSA - Sistem
             Pelaporan Digital</p>
-        <h1>{{ $school->name }}</h1>
-        <h2>Ringkasan Laporan {{ $type === 'semester' ? 'Semester' : 'Bulanan' }}</h2>
+        <h1>{{ $tenant->name }}</h1>
+        <h2>Ringkasan Aduan {{ $type === 'semester' ? 'Semester' : 'Bulanan' }}</h2>
     </div>
 
     <div class="period-box">
@@ -173,7 +173,7 @@
             <tr>
                 <td>
                     <div class="stats-number">{{ $stats['total'] }}</div>
-                    <div class="stats-label">Total Laporan</div>
+                    <div class="stats-label">Total Aduan</div>
                 </td>
                 <td>
                     <div class="stats-number green">{{ $stats['completed'] }}</div>
@@ -243,7 +243,7 @@
     </table>
 
     <div class="section">
-        <div class="section-title">Klasifikasi Laporan</div>
+        <div class="section-title">Klasifikasi Aduan</div>
         <table class="stats-grid">
             <tr>
                 <td style="background: #dcfce7;">
@@ -264,7 +264,7 @@
 
     @if($reports->count() > 0)
         <div class="section">
-            <div class="section-title">Daftar Laporan Terbaru</div>
+            <div class="section-title">Daftar Aduan Terbaru</div>
             <table class="data-table">
                 <thead>
                     <tr>
@@ -289,7 +289,7 @@
             </table>
             @if($reports->count() > 20)
                 <p style="margin-top: 10px; font-size: 10px; color: #666;">
-                    * Menampilkan 20 dari {{ $reports->count() }} laporan
+                    * Menampilkan 20 dari {{ $reports->count() }} aduan
                 </p>
             @endif
         </div>
