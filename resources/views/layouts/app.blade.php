@@ -29,7 +29,7 @@
     <title>{{ $title ?? 'Dashboard' }} - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
     <script>
@@ -88,9 +88,6 @@
 
             <!-- Navigation -->
             <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
-                @php
-                    $subscriptionExpired = session('subscription_expired') && auth()->user()->role !== 'admin_tenant';
-                @endphp
                 <div class="space-y-1">
                     <!-- Dashboard - Always accessible -->
                     <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('dashboard*') ? 'bg-gray-800 text-white' : '' }}">
@@ -100,21 +97,12 @@
                         Dashboard
                     </a>
 
-                    @if($subscriptionExpired)
-                    <!-- Show disabled state message -->
-                    <div class="px-4 py-3 text-gray-500 text-sm">
-                        <svg class="w-5 h-5 mr-3 inline-block text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                        Fitur terkunci
-                    </div>
-                    @else
                     <!-- Reports -->
                     <a href="{{ route('reports.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('reports*') ? 'bg-gray-800 text-white' : '' }}">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
-                        Laporan
+                        Aduan
                     </a>
 
                     @if(auth()->user()->hasAnyRole(['admin_tenant']))
@@ -127,7 +115,7 @@
                     </a>
                     @endif
 
-                    @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']))
+                    @if(auth()->user()->hasAnyRole(['admin_tenant']))
                     <!-- Analytics -->
                     <a href="{{ route('analytics.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,7 +125,7 @@
                     </a>
                     @endif
 
-                    @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']))
+                    @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']))
                     <!-- Student Cases -->
                     <a href="{{ route('student-cases.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('student-cases*') ? 'bg-gray-800 text-white' : '' }}">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,36 +135,10 @@
                     </a>
                     @endif
 
-                    {{--
-                    @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']))
-                    <!-- Lecturer Cases -->
-                    <a href="{{ route('lecturer-cases.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('lecturer-cases*') ? 'bg-gray-800 text-white' : '' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                        </svg>
-                        Penanganan Dosen
-                    </a>
-
-                    @endif
-                    --}}
-
-                    {{--
-                    <!-- Leaderboard -->
-                    @if(auth()->user()->isAdminTenant() || auth()->user()->isPimpinan() || auth()->user()->isLecturer() || auth()->user()->isMahasiswa())
-                    <a href="{{ route('leaderboard.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('leaderboard*') ? 'bg-gray-800 text-white' : '' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
-                        </svg>
-                        Papan Peringkat
-                    </a>
-                    @endif
-                    --}}
-                    @endif {{-- End of subscriptionExpired else block --}}
-
                     @if(auth()->user()->isSuperAdmin())
                     <!-- Super Admin Menu -->
                     <div class="pt-4 mt-4 border-t border-gray-800">
-                        <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Admin Sistem</p>
+                        <p class="px-4 text-xs font-semibold text-gray-400 mb-2">Admin Sistem</p>
                         
                         <a href="{{ route('admin.analytics') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
                             <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,13 +172,6 @@
                             @if($unreadMsgCount > 0)
                                 <span class="ml-auto bg-red-500 text-white text-xs rounded-full px-2 py-0.5">{{ $unreadMsgCount }}</span>
                             @endif
-                        </a>
-
-                        <a href="{{ route('admin.packages') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                            </svg>
-                            Paket & Promosi
                         </a>
 
                         <a href="{{ route('admin.audit-logs') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
@@ -262,13 +217,6 @@
                             QR Codes
                         </a>
 
-                        <a href="{{ route('subscriptions.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                            </svg>
-                            Langganan
-                        </a>
-
                         <a href="{{ route('contact.support') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
                             <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -278,7 +226,7 @@
                     </div>
                     @endif
 
-                    @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']))
+                    @if(auth()->user()->hasAnyRole(['admin_tenant']))
                     <!-- Audit Logs (Admin & Manajemen) -->
                     <div class="pt-4 mt-4 border-t border-gray-800">
                         <a href="{{ route('audit.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('audit.*') ? 'bg-gray-800 text-white' : '' }}">
@@ -294,7 +242,7 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 lg:ml-64 overflow-x-hidden">
+        <div class="flex-1 min-w-0 lg:ml-64 overflow-x-hidden">
             <!-- Top Header -->
             <header class="sticky top-0 z-40 bg-white border-b border-gray-200 h-16">
                 <div class="flex items-center justify-between h-full px-4 lg:px-8">
@@ -466,7 +414,7 @@
             </header>
 
             <!-- Page Content -->
-            <main class="p-4 lg:p-8">
+            <main class="p-4 lg:p-8 min-w-0 w-full">
                 <!-- Toast Notifications Container -->
                 <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-3 max-w-md"></div>
 

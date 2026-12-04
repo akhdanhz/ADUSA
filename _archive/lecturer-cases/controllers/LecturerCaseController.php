@@ -52,7 +52,7 @@ class LecturerCaseController extends Controller
             ->where('status', '!=', 'selesai')
             ->whereHas('accusedUsers', function ($q) {
                 // Reports about lecturers
-                $q->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
+                $q->whereIn('role', ['staff_tenant']);
             })
             ->whereDoesntHave('lecturerCases') // Not already in a case
             ->with('user')
@@ -193,7 +193,7 @@ class LecturerCaseController extends Controller
             }
         }
 
-        return back()->with('success', 'Kasus berhasil diselesaikan. Semua laporan terkait juga ditandai selesai.');
+        return back()->with('success', 'Kasus berhasil diselesaikan. Semua aduan terkait juga ditandai selesai.');
     }
 
     /**
@@ -256,7 +256,7 @@ class LecturerCaseController extends Controller
             $report->update(['status' => 'diproses']);
         }
 
-        return back()->with('success', 'Laporan berhasil ditautkan ke kasus.');
+        return back()->with('success', 'Aduan berhasil ditautkan ke kasus.');
     }
 
     /**
@@ -271,7 +271,7 @@ class LecturerCaseController extends Controller
         }
 
         // Only allow viewing profiles of lecturers/staff
-        if (!in_array($lecturer->role, ['dosen', 'staf_kemahasiswaan'])) {
+        if (!in_array($lecturer->role, ['staff_tenant'])) {
             abort(404);
         }
 
@@ -307,7 +307,7 @@ class LecturerCaseController extends Controller
         $user = auth()->user();
 
         // Only admin and manajemen can reassign
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -322,7 +322,7 @@ class LecturerCaseController extends Controller
         // Verify new handler is from same tenant and has appropriate role
         $newHandler = User::where('id', $validated['handler_id'])
             ->where('tenant_id', $lecturerCase->tenant_id)
-            ->whereIn('role', ['admin_tenant', 'pimpinan'])
+            ->whereIn('role', ['admin_tenant'])
             ->first();
 
         if (!$newHandler) {

@@ -6,8 +6,8 @@
 
     <!-- Filters -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
-        <form method="GET" class="flex flex-wrap gap-4">
-            <div class="w-40">
+        <form method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:flex gap-3">
+            <div class="w-full lg:w-44">
                 <select name="action" class="w-full px-4 py-2 border border-gray-200 rounded-lg">
                     <option value="">Semua Aksi</option>
                     @foreach($actions as $action)
@@ -15,15 +15,15 @@
                     @endforeach
                 </select>
             </div>
-            <div class="w-40">
+            <div class="w-full lg:w-40">
                 <input type="date" name="date_from" value="{{ request('date_from') }}"
                     class="w-full px-4 py-2 border border-gray-200 rounded-lg" placeholder="Dari">
             </div>
-            <div class="w-40">
+            <div class="w-full lg:w-40">
                 <input type="date" name="date_to" value="{{ request('date_to') }}"
                     class="w-full px-4 py-2 border border-gray-200 rounded-lg" placeholder="Sampai">
             </div>
-            <button type="submit" class="btn-secondary py-2">Filter</button>
+            <button type="submit" class="btn-secondary w-full lg:w-auto py-2">Filter</button>
         </form>
     </div>
 
@@ -39,11 +39,11 @@
                         </svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
                             <p class="font-medium text-gray-900">{{ $log->description }}</p>
-                            <span class="text-sm text-gray-500">{{ $log->created_at->format('d/m/Y H:i:s') }}</span>
+                            <span class="text-xs sm:text-sm text-gray-500">{{ $log->created_at->format('d/m/Y H:i:s') }}</span>
                         </div>
-                        <div class="flex items-center gap-4 mt-1 text-sm text-gray-500">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-gray-500">
                             <span>{{ $log->user?->name ?? 'System' }}</span>
                             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $log->action_color }}">
                                 {{ ucfirst($log->action) }}

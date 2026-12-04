@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tentang ADUSA - Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern">
-    <title>Tentang ADUSA - Sistem Laporan Mahasiswa Digital</title>
+    <meta name="description" content="Tentang ADUSA - Sistem Informasi Aduan Digital untuk Perguruan Tinggi Modern">
+    <title>Tentang ADUSA - Sistem Aduan Mahasiswa Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -91,7 +91,7 @@
                     Tentang <span class="gradient-text">ADUSA</span>
                 </h1>
                 <p class="text-xl text-white/70 max-w-3xl mx-auto">
-                    Sistem Informasi Laporan Digital untuk Perguruan Tinggi Modern
+                    Sistem Informasi Aduan Digital untuk Perguruan Tinggi Modern
                 </p>
             </div>
 
@@ -99,13 +99,13 @@
             <div class="bg-white/5 border border-white/10 rounded-3xl p-10 mb-8">
                 <h2 class="text-3xl font-bold mb-6 text-white">Apa itu ADUSA?</h2>
                 <p class="text-white/80 leading-relaxed text-lg mb-4">
-                    <strong class="text-white">ADUSA</strong> (Sistem Informasi Laporan Digital) adalah platform berbasis web yang dikembangkan 
+                    <strong class="text-white">ADUSA</strong> (Sistem Informasi Aduan Digital) adalah platform berbasis web yang dikembangkan 
                     untuk mengatasi isu di perguruan tinggi. Sistem ini bertujuan untuk memodernisasi dan menyederhanakan proses 
                     pelaporan di lingkungan perguruan tinggi, menggantikan metode konvensional dengan solusi digital yang cepat, 
                     transparan, dan akurat.
                 </p>
                 <p class="text-white/80 leading-relaxed text-lg">
-                    Dengan ADUSA, mahasiswa, dosen, maupun staf dapat mengirimkan laporan (akademik, sarana prasarana, 
+                    Dengan ADUSA, mahasiswa, dosen, maupun staf dapat mengirimkan aduan (akademik, sarana prasarana, 
                     atau kedisiplinan) secara real-time dan memantau status tindak lanjutnya.
                 </p>
             </div>
@@ -121,7 +121,7 @@
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold mb-2 text-white">Pelaporan Mudah & Cepat</h3>
-                        <p class="text-white/70">Antarmuka yang ramah pengguna (user-friendly) untuk membuat laporan baru.</p>
+                        <p class="text-white/70">Antarmuka yang ramah pengguna (user-friendly) untuk membuat aduan baru.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -131,7 +131,7 @@
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold mb-2 text-white">Keamanan & Privasi</h3>
-                        <p class="text-white/70">Data pelapor dan isi laporan dijaga kerahasiaannya.</p>
+                        <p class="text-white/70">Data pelapor dan isi aduan dijaga kerahasiaannya.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -151,7 +151,7 @@
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold mb-2 text-white">Dashboard Admin</h3>
-                        <p class="text-white/70">Panel kontrol terpusat untuk memverifikasi dan menindaklanjuti laporan masuk.</p>
+                        <p class="text-white/70">Panel kontrol terpusat untuk memverifikasi dan menindaklanjuti aduan masuk.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -161,7 +161,7 @@
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold mb-2 text-white">Notifikasi Status</h3>
-                        <p class="text-white/70">Pelacakan status laporan (Terkirim, Diproses, Selesai).</p>
+                        <p class="text-white/70">Pelacakan status aduan (Terkirim, Diproses, Selesai).</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-6">
@@ -171,7 +171,7 @@
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold mb-2 text-white">Manajemen Arsip</h3>
-                        <p class="text-white/70">Penyimpanan riwayat laporan digital yang terorganisir.</p>
+                        <p class="text-white/70">Penyimpanan riwayat aduan digital yang terorganisir.</p>
                     </div>
                 </div>
             </div>

@@ -63,9 +63,8 @@
             <select id="role" name="role" required
                 class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all text-sm @error('role') border-danger-500 @enderror">
                 <option value="">Pilih Peran...</option>
-                <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
-                <option value="dosen" {{ old('role') == 'dosen' ? 'selected' : '' }}>Dosen</option>
-                <option value="staf_kemahasiswaan" {{ old('role') == 'staf_kemahasiswaan' ? 'selected' : '' }}>Tenaga Kemahasiswaan</option>
+                <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa (Pengadu)</option>
+                <option value="staff_tenant" {{ old('role') == 'staff_tenant' ? 'selected' : '' }}>Pengelola Aduan Institusi</option>
             </select>
             @error('role')
                 <p class="mt-1 text-xs text-danger-600">{{ $message }}</p>

@@ -16,7 +16,7 @@ class CriticalReportController extends Controller
         $user = auth()->user();
         
         // Only admins can access this endpoint
-        if (!$user->hasAnyRole(['super_admin', 'admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
+        if (!$user->hasAnyRole(['super_admin', 'admin_tenant', 'staff_tenant'])) {
             return response()->json(['hasNew' => false, 'reports' => []]);
         }
 

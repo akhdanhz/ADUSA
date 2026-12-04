@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Dokumentasi Laporan #{{ $report->id }}</title>
+    <title>Dokumentasi Aduan #{{ $report->id }}</title>
     <style>
         * {
             margin: 0;
@@ -149,22 +149,22 @@
 <body>
     <div class="header">
         <h1>{{ $tenant?->name ?? 'SISTEM PELAPORAN PERGURUAN TINGGI (ADUSA)' }}</h1>
-        <h2>DOKUMENTASI DETAIL LAPORAN & TINDAK LANJUT (#{{ $report->id }})</h2>
+        <h2>DOKUMENTASI DETAIL ADUAN & TINDAK LANJUT (#{{ $report->id }})</h2>
         @if($tenant?->address || $tenant?->email)
             <p>{{ $tenant->address }} {{ $tenant->email ? '• ' . $tenant->email : '' }}</p>
         @endif
     </div>
 
-    <!-- 1. Informasi Umum Laporan -->
+    <!-- 1. Informasi Umum Aduan -->
     <div class="section">
-        <div class="section-title">1. Informasi Laporan</div>
+        <div class="section-title">1. Informasi Aduan</div>
         <table class="info-table">
             <tr>
-                <td class="label">Judul Laporan</td>
+                <td class="label">Judul Aduan</td>
                 <td colspan="3"><strong>{{ $report->title }}</strong></td>
             </tr>
             <tr>
-                <td class="label">ID Laporan</td>
+                <td class="label">ID Aduan</td>
                 <td>#{{ $report->id }}</td>
                 <td class="label">Tanggal Dikirim</td>
                 <td>{{ $report->created_at->translatedFormat('d F Y, H:i') }} WIB</td>
@@ -240,15 +240,15 @@
         </table>
     </div>
 
-    <!-- 3. Isi / Kronologi Laporan -->
+    <!-- 3. Isi / Kronologi Aduan -->
     <div class="section">
-        <div class="section-title">3. Isi & Kronologi Laporan</div>
+        <div class="section-title">3. Isi & Kronologi Aduan</div>
         <div class="content-box">{{ $report->content }}</div>
 
         @if($reportAttachmentBase64)
             <div style="margin-top: 8px;">
-                <div style="font-size: 9px; font-weight: bold; color: #475569;">Lampiran Bukti Laporan:</div>
-                <img src="{{ $reportAttachmentBase64 }}" class="attachment-img" alt="Lampiran Laporan">
+                <div style="font-size: 9px; font-weight: bold; color: #475569;">Lampiran Bukti Aduan:</div>
+                <img src="{{ $reportAttachmentBase64 }}" class="attachment-img" alt="Lampiran Aduan">
             </div>
         @elseif($report->attachment_path)
             <div style="margin-top: 6px; font-size: 9px; color: #475569;">
@@ -263,7 +263,7 @@
             <div class="section-title">4. Klasifikasi & Analisis Kronologi (Internal Petugas)</div>
             <table class="info-table" style="margin-bottom: 6px;">
                 <tr>
-                    <td class="label">Sentimen Laporan</td>
+                    <td class="label">Sentimen Aduan</td>
                     <td>{{ ucfirst($report->getClassification() ?? 'netral') }}</td>
                     <td class="label">Kategori Klasifikasi</td>
                     <td>{{ ucfirst($report->getCategory()) }}</td>
@@ -304,7 +304,7 @@
             </div>
         @empty
             <div class="content-box" style="color: #64748b; text-align: center;">
-                Belum ada catatan tindak lanjut atau aksi penyelesaian pada laporan ini.
+                Belum ada catatan tindak lanjut atau aksi penyelesaian pada aduan ini.
             </div>
         @endforelse
     </div>
@@ -314,3 +314,4 @@
     </div>
 </body>
 </html>
+

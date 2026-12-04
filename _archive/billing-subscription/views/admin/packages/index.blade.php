@@ -88,7 +88,7 @@
 
     <!-- Packages Section -->
     <div class="card">
-        <div class="flex justify-between items-center mb-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Paket Langganan</h2>
             <a href="{{ route('admin.packages.create') }}" class="btn-primary text-sm">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -135,7 +135,7 @@
 
                         <div class="text-xs text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                             <p>Max {{ $package->max_users }} pengguna</p>
-                            <p>Max {{ $package->max_reports_per_month }} laporan/bulan</p>
+                            <p>Max {{ $package->max_reports_per_month }} aduan/bulan</p>
                         </div>
 
                         <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
@@ -162,7 +162,7 @@
 
     <!-- Promotions Section -->
     <div class="card">
-        <div class="flex justify-between items-center mb-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Kode Promosi</h2>
             <a href="{{ route('admin.promotions.create') }}" class="btn-primary text-sm">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

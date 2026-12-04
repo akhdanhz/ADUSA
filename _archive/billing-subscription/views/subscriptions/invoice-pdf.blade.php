@@ -206,7 +206,7 @@
             <div class="billing-from">
                 <div class="section-title">Diterbitkan Atas Nama</div>
                 <div class="company-name">ADUSA System</div>
-                <div class="info-text">Platform Manajemen Laporan Perguruan Tinggi</div>
+                <div class="info-text">Platform Manajemen Aduan Perguruan Tinggi</div>
                 <div class="info-text">support@adusa.systems</div>
             </div>
             <div class="billing-to">

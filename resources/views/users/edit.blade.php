@@ -55,9 +55,8 @@
                 </label>
                 <select id="role" name="role" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('role') border-danger-500 @enderror">
-                    <option value="pimpinan" {{ old('role', $user->role) == 'pimpinan' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
-                    <option value="staf_kemahasiswaan" {{ old('role', $user->role) == 'staf_kemahasiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
-                    <option value="dosen" {{ old('role', $user->role) == 'dosen' ? 'selected' : '' }}>Dosen</option>
+                    <option value="admin_tenant" {{ old('role', $user->role) == 'admin_tenant' ? 'selected' : '' }}>Admin Perguruan Tinggi</option>
+                    <option value="staff_tenant" {{ old('role', $user->role) == 'staff_tenant' ? 'selected' : '' }}>Pengelola Aduan Institusi</option>
                     <option value="mahasiswa" {{ old('role', $user->role) == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
                 @error('role')

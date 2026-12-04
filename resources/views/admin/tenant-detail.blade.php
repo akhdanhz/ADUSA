@@ -6,12 +6,12 @@
             </svg>
             Kembali ke Daftar Perguruan Tinggi
         </a>
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $tenant->name }}</h1>
                 <p class="text-gray-600 dark:text-gray-400 mt-1">Detail informasi perguruan tinggi</p>
             </div>
-            @if($tenant->subscription_status === 'suspended')
+            @if($tenant->isSuspended())
             <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-red-100 text-red-700">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
@@ -24,14 +24,14 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Main Info -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 min-w-0 space-y-6">
             <!-- Tenant Info -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Informasi Perguruan Tinggi</h3>
-                <dl class="grid grid-cols-2 gap-4">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Email</dt>
-                        <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->email }}</dd>
+                        <dd class="font-medium text-gray-900 dark:text-gray-100 break-all">{{ $tenant->email }}</dd>
                     </div>
                     <div>
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Kode PT</dt>
@@ -45,99 +45,11 @@
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Kota</dt>
                         <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->city ?? '-' }}, {{ $tenant->province ?? '-' }}</dd>
                     </div>
-                    <div class="col-span-2">
+                    <div class="sm:col-span-2">
                         <dt class="text-sm text-gray-500 dark:text-gray-400">Alamat</dt>
                         <dd class="font-medium text-gray-900 dark:text-gray-100">{{ $tenant->address ?? '-' }}</dd>
                     </div>
                 </dl>
-            </div>
-
-            <!-- Subscription Details -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Detail Langganan</h3>
-                
-                @if($currentSubscription)
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Paket Aktif</dt>
-                        <dd class="font-semibold text-gray-900 dark:text-gray-100">{{ $currentSubscription->package->name ?? 'N/A' }}</dd>
-                    </div>
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Status</dt>
-                        <dd>
-                            <span class="{{ $currentSubscription->status_color }} px-2.5 py-0.5 rounded-full text-xs font-medium">
-                                {{ ucfirst($currentSubscription->status) }}
-                            </span>
-                        </dd>
-                    </div>
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Berlaku Hingga</dt>
-                        <dd class="font-semibold text-gray-900 dark:text-gray-100">{{ $currentSubscription->expires_at?->format('d/m/Y') ?? '-' }}</dd>
-                    </div>
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Sisa Hari</dt>
-                        <dd class="font-semibold text-gray-900 dark:text-gray-100">{{ $currentSubscription->remaining_days }} hari</dd>
-                    </div>
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Dibayar</dt>
-                        <dd class="font-semibold text-gray-900 dark:text-gray-100">Rp {{ number_format($currentSubscription->amount_paid ?? 0, 0, ',', '.') }}</dd>
-                    </div>
-                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Mulai</dt>
-                        <dd class="font-semibold text-gray-900 dark:text-gray-100">{{ $currentSubscription->starts_at?->format('d/m/Y') ?? '-' }}</dd>
-                    </div>
-                </div>
-                @else
-                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-center mb-4">
-                    <svg class="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                    </svg>
-                    <p class="text-gray-500 dark:text-gray-400">Tidak ada langganan aktif</p>
-                </div>
-                @endif
-
-                <!-- Manual Update Subscription -->
-                <div class="border-t border-gray-100 dark:border-gray-700 pt-4 mt-4">
-                    <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Update Manual</h4>
-                    <form method="POST" action="{{ route('admin.tenant.update-subscription', $tenant) }}" class="flex flex-wrap gap-3">
-                        @csrf
-                        @method('PUT')
-                        <select name="subscription_status" class="px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm">
-                            <option value="trial" {{ $tenant->subscription_status === 'trial' ? 'selected' : '' }}>Trial</option>
-                            <option value="active" {{ $tenant->subscription_status === 'active' ? 'selected' : '' }}>Active</option>
-                            <option value="expired" {{ $tenant->subscription_status === 'expired' ? 'selected' : '' }}>Expired</option>
-                            <option value="suspended" {{ $tenant->subscription_status === 'suspended' ? 'selected' : '' }}>Suspended</option>
-                        </select>
-                        <input type="date" name="trial_ends_at" value="{{ $tenant->trial_ends_at?->format('Y-m-d') }}" 
-                            class="px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm" placeholder="Trial End Date">
-                        <button type="submit" class="btn-secondary text-sm">Update Status</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Payment History -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Riwayat Pembayaran</h3>
-                @if($payments && $payments->count() > 0)
-                <div class="space-y-3">
-                    @foreach($payments as $payment)
-                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                        <div>
-                            <p class="font-medium text-gray-900 dark:text-gray-100">Rp {{ number_format($payment->amount, 0, ',', '.') }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ $payment->created_at->format('d/m/Y H:i') }}</p>
-                        </div>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                            @if($payment->status === 'paid') bg-green-100 text-green-700
-                            @elseif($payment->status === 'pending') bg-secondary-100 text-secondary-700
-                            @else bg-red-100 text-red-700 @endif">
-                            {{ ucfirst($payment->status) }}
-                        </span>
-                    </div>
-                    @endforeach
-                </div>
-                @else
-                <p class="text-gray-500 dark:text-gray-400 text-center py-6">Belum ada pembayaran</p>
-                @endif
             </div>
 
             <!-- Users -->
@@ -168,7 +80,7 @@
 
             <!-- Recent Reports -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Laporan Terbaru</h3>
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aduan Terbaru</h3>
                 @if($recentReports->count() > 0)
                 <div class="space-y-3">
                     @foreach($recentReports as $report)
@@ -179,7 +91,7 @@
                     @endforeach
                 </div>
                 @else
-                <p class="text-gray-500 dark:text-gray-400 text-center py-6">Belum ada laporan</p>
+                <p class="text-gray-500 dark:text-gray-400 text-center py-6">Belum ada aduan</p>
                 @endif
             </div>
         </div>
@@ -190,17 +102,11 @@
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Status Akun</h3>
                 <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
-                    @if($tenant->subscription_status === 'active') bg-green-100 text-green-700
-                    @elseif($tenant->subscription_status === 'trial') bg-secondary-100 text-secondary-700
-                    @elseif($tenant->subscription_status === 'suspended') bg-red-100 text-red-700
-                    @else bg-gray-100 text-gray-700 @endif">
-                    {{ ucfirst($tenant->subscription_status) }}
+                    {{ $tenant->isSuspended() ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
+                    {{ $tenant->isSuspended() ? 'Dinonaktifkan' : 'Aktif' }}
                 </span>
-                @if($tenant->trial_ends_at && $tenant->subscription_status === 'trial')
-                <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Trial berakhir: {{ $tenant->trial_ends_at->format('d/m/Y') }}</p>
-                @endif
-                
-                @if($tenant->subscription_status === 'suspended' && isset($tenant->settings['suspended_at']))
+
+                @if($tenant->isSuspended() && isset($tenant->settings['suspended_at']))
                 <div class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
                     <p class="text-sm text-red-700 dark:text-red-300">
                         <strong>Dinonaktifkan:</strong> {{ \Carbon\Carbon::parse($tenant->settings['suspended_at'])->format('d/m/Y H:i') }}
@@ -221,12 +127,8 @@
                         <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->users->count() }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-600 dark:text-gray-400">Total Laporan</span>
+                        <span class="text-gray-600 dark:text-gray-400">Total Aduan</span>
                         <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $reportsCount }}</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-gray-600 dark:text-gray-400">Langganan</span>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->subscriptions->count() }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Terdaftar</span>
@@ -239,7 +141,7 @@
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aksi</h3>
                 
-                @if($tenant->subscription_status === 'suspended')
+                @if($tenant->isSuspended())
                 <form method="POST" action="{{ route('admin.tenant.toggle-status', $tenant) }}" class="mb-3">
                     @csrf
                     <input type="hidden" name="action" value="activate">

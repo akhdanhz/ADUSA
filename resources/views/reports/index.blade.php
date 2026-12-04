@@ -1,12 +1,12 @@
-<x-layouts.app title="Laporan">
+<x-layouts.app title="Aduan">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Laporan</h1>
+            <h1 class="text-2xl font-bold text-gray-900">Aduan</h1>
             <p class="text-gray-600 mt-1">
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
-                    Semua laporan perguruan tinggi
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
+                    Semua aduan perguruan tinggi
                 @else
-                    Laporan yang telah Anda kirim
+                    Aduan yang telah Anda kirim
                 @endif
             </p>
         </div>
@@ -19,12 +19,12 @@
                 </svg>
                 Export PDF Dokumentasi
             </a>
-            @if(auth()->user()->hasAnyRole(['dosen', 'mahasiswa', 'staf_kemahasiswaan']))
+            @if(auth()->user()->hasAnyRole(['mahasiswa', 'staff_tenant']))
             <a href="{{ route('reports.create') }}" class="btn-primary inline-flex items-center">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
-                Buat Laporan
+                Buat Aduan
             </a>
             @endif
         </div>
@@ -38,20 +38,20 @@
                 <div class="flex-1">
                     <input type="text" name="search" value="{{ request('search') }}"
                         class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500"
-                        placeholder="Cari judul atau isi laporan...">
+                        placeholder="Cari judul atau isi aduan...">
                 </div>
                 
-                <div class="flex gap-4">
-                    <div class="w-40">
-                        <select name="urgency" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
+                <div class="grid grid-cols-2 lg:flex gap-3">
+                    <div class="w-full lg:w-40">
+                        <select name="urgency" class="w-full px-3 sm:px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 text-sm sm:text-base">
                             <option value="">Semua Urgency</option>
                             <option value="critical" {{ request('urgency') == 'critical' ? 'selected' : '' }}>Critical</option>
                             <option value="high" {{ request('urgency') == 'high' ? 'selected' : '' }}>High</option>
                             <option value="normal" {{ request('urgency') == 'normal' ? 'selected' : '' }}>Normal</option>
                         </select>
                     </div>
-                    <div class="w-40">
-                        <select name="status" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
+                    <div class="w-full lg:w-40">
+                        <select name="status" class="w-full px-3 sm:px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 text-sm sm:text-base">
                             <option value="">Semua Status</option>
                             <option value="dikirim" {{ request('status') == 'dikirim' ? 'selected' : '' }}>Dikirim</option>
                             <option value="diproses" {{ request('status') == 'diproses' ? 'selected' : '' }}>Diproses</option>
@@ -61,13 +61,15 @@
                     </div>
                 </div>
                 
-                <button type="button" @click="showAdvanced = !showAdvanced" class="px-4 py-2 text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
-                    </svg>
-                    <span>Filter</span>
-                </button>
-                <button type="submit" class="btn-secondary py-2">Cari</button>
+                <div class="flex gap-3">
+                    <button type="button" @click="showAdvanced = !showAdvanced" class="flex-1 lg:flex-initial justify-center px-4 py-2 text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        <span>Filter</span>
+                    </button>
+                    <button type="submit" class="btn-secondary flex-1 lg:flex-initial py-2">Cari</button>
+                </div>
             </div>
 
             <!-- Advanced Filters Section -->
@@ -97,7 +99,7 @@
                 </div>
 
                 <!-- Reporter Filter (Admin Only) -->
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                 <div>
                     <label class="block text-xs font-medium text-gray-500 mb-1">Pelapor</label>
                     <select name="reporter_id" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
@@ -134,7 +136,7 @@
                             
                             <!-- Urgency Badge -->
                             @if($report->urgency === 'critical')
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white shrink-0 animate-pulse">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white shrink-0">
                                     KRITIS
                                 </span>
                             @elseif($report->urgency === 'high')
@@ -215,7 +217,7 @@
                         
                         <!-- Urgency Badge Mobile -->
                         @if($report->urgency === 'critical')
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white animate-pulse">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white">
                                 KRITIS
                             </span>
                         @elseif($report->urgency === 'high')
@@ -269,8 +271,8 @@
                 <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
-                <p class="font-medium text-lg">Belum ada laporan</p>
-                <p class="text-sm mt-1">Laporan yang dikirim akan muncul di sini</p>
+                <p class="font-medium text-lg">Belum ada aduan</p>
+                <p class="text-sm mt-1">Aduan yang dikirim akan muncul di sini</p>
             </div>
             @endforelse
         </div>

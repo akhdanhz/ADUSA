@@ -41,7 +41,7 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Message Content -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 min-w-0 space-y-6">
             <!-- Original Message -->
             <div class="card">
                 <div class="flex items-start space-x-4 mb-6">

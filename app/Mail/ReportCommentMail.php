@@ -32,7 +32,7 @@ class ReportCommentMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Komentar Baru pada Laporan - ' . $this->report->title,
+            subject: 'Komentar Baru pada Aduan - ' . $this->report->title,
         );
     }
 

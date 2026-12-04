@@ -4,142 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ADUSA - Sistem manajemen laporan digital untuk perguruan tinggi modern.">
+    <meta name="description" content="ADUSA - Sistem manajemen aduan digital untuk perguruan tinggi modern.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>ADUSA - Sistem Laporan Mahasiswa Digital</title>
+    <title>ADUSA - Sistem Aduan Mahasiswa Digital</title>
     <link rel="icon" type="image/png" href="{{ asset('icon-adusa.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
+        html, body {
+            overflow-x: clip;
+        }
+
         /* Hide Google Translate top banner */
         body { top: 0 !important; }
         .skiptranslate iframe { display: none !important; }
         .goog-te-banner-frame.skiptranslate { display: none !important; }
 
-        /* Modern Aurora Gradient Background */
-        .aurora-bg {
-            background: linear-gradient(135deg, #00296b 0%, #003f88 25%, #00509d 50%, #003f88 75%, #00296b 100%);
+        /* Hero Surface */
+        .hero-surface {
+            background-color: #020617;
+            background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 80, 157, 0.32) 0%, transparent 70%);
             position: relative;
-            overflow: hidden;
         }
 
-        .aurora-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -50%;
-            width: 200%;
-            height: 100%;
-            background:
-                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 80, 157, 0.3) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(253, 197, 0, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 50% 30% at 40% 80%, rgba(71, 145, 255, 0.2) 0%, transparent 50%);
-            animation: aurora 15s ease-in-out infinite;
-        }
-
-        @keyframes aurora {
-
-            0%,
-            100% {
-                transform: translateX(0) rotate(0deg);
-                opacity: 1;
-            }
-
-            25% {
-                transform: translateX(5%) rotate(1deg);
-                opacity: 0.8;
-            }
-
-            50% {
-                transform: translateX(-5%) rotate(-1deg);
-                opacity: 1;
-            }
-
-            75% {
-                transform: translateX(3%) rotate(0.5deg);
-                opacity: 0.9;
-            }
-        }
-
-        /* Floating Elements */
-        .float-slow {
-            animation: floatSlow 8s ease-in-out infinite;
-        }
-
-        .float-medium {
-            animation: floatMedium 6s ease-in-out infinite;
-        }
-
-        .float-fast {
-            animation: floatFast 4s ease-in-out infinite;
-        }
-
-        @keyframes floatSlow {
-
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-20px) rotate(3deg);
-            }
-        }
-
-        @keyframes floatMedium {
-
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-15px) rotate(-2deg);
-            }
-        }
-
-        @keyframes floatFast {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        /* Gradient Text */
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, #a3c9ff 50%, #fdc500 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Glass Card */
+        /* Surface Card */
         .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.16);
         }
 
-        /* Modern Button Glow */
+        /* Primary CTA Button */
         .btn-glow {
-            position: relative;
-            background: linear-gradient(135deg, #00509d 0%, #fdc500 100%);
-            box-shadow: 0 0 30px rgba(0, 80, 157, 0.4);
-            transition: all 0.3s ease;
+            background-color: #00509d;
+            transition: background-color 0.2s ease;
         }
 
         .btn-glow:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 50px rgba(253, 197, 0, 0.6);
+            background-color: #003f88;
         }
 
         /* Bento Grid */
@@ -150,18 +55,18 @@
         }
 
         .bento-item {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: border-color 0.2s ease;
         }
 
         .bento-item:hover {
-            transform: translateY(-8px);
+            border-color: rgba(117, 173, 255, 0.35);
         }
 
         /* Scroll Reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(16px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
         }
 
         .reveal.active {
@@ -169,14 +74,12 @@
             transform: translateY(0);
         }
 
-        /* Noise Texture */
-        .noise::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-            opacity: 0.02;
-            pointer-events: none;
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -196,7 +99,6 @@
                 <div class="hidden md:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
                     <a href="#home" class="text-gray-300 hover:text-white font-medium transition-colors">Home</a>
                     <a href="#features" class="text-gray-300 hover:text-white font-medium transition-colors">Fitur</a>
-                    <a href="#pricing" class="text-gray-300 hover:text-white font-medium transition-colors">Harga</a>
                     <a href="#faq" class="text-gray-300 hover:text-white font-medium transition-colors">FAQ</a>
                     <a href="#contact" class="text-gray-300 hover:text-white font-medium transition-colors">Kontak</a>
                 </div>
@@ -229,7 +131,6 @@
             <div class="px-4 py-4 space-y-3">
                 <a href="#home" class="block text-gray-300 hover:text-white font-medium py-2">Home</a>
                 <a href="#features" class="block text-gray-300 hover:text-white font-medium py-2">Fitur</a>
-                <a href="#pricing" class="block text-gray-300 hover:text-white font-medium py-2">Harga</a>
                 <a href="#faq" class="block text-gray-300 hover:text-white font-medium py-2">FAQ</a>
                 <a href="#contact" class="block text-gray-300 hover:text-white font-medium py-2">Kontak</a>
                 <hr class="border-white/10 my-3">
@@ -241,140 +142,101 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="aurora-bg noise min-h-screen flex items-center relative">
-        <!-- Floating Orbs -->
-        <div class="absolute top-32 left-20 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl float-slow"></div>
-        <div class="absolute bottom-32 right-20 w-80 h-80 bg-primary-500/20 rounded-full blur-3xl float-medium"></div>
-        <div class="absolute top-1/2 left-1/3 w-48 h-48 bg-secondary-500/10 rounded-full blur-2xl float-fast"></div>
-
-        <!-- Grid Pattern -->
-        <div
-            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,black_40%,transparent_100%)]">
-        </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-40">
+    <section id="home" class="hero-surface min-h-[88vh] flex items-center relative border-b border-slate-800/80">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-36">
             <div class="text-center max-w-4xl mx-auto">
-                <!-- Badge -->
-                <div class="inline-flex items-center px-4 py-2 glass-card rounded-full mb-8 reveal">
-                    <span class="flex h-2 w-2 mr-2">
-                        <span
-                            class="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-primary-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
-                    </span>
-                    <span class="text-gray-300 text-sm font-medium">Platform Terpercaya 500+ Perguruan Tinggi</span>
-                </div>
-
                 <!-- Headline -->
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8 reveal">
-                    <span class="text-white">Kelola Laporan</span><br>
-                    <span class="gradient-text">Mahasiswa Tanpa Ribet</span>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6 text-white">
+                    Kelola Aduan Mahasiswa Secara Terstruktur
                 </h1>
 
                 <!-- Subheadline -->
-                <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto reveal">
-                    Sistem manajemen laporan digital yang membantu perguruan tinggi memproses, melacak, dan menangani pelanggaran
-                    mahasiswa dengan efisien dan terstruktur.
+                <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Sistem manajemen aduan digital yang membantu perguruan tinggi memproses, melacak, dan menindaklanjuti aduan mahasiswa dengan alur yang jelas.
                 </p>
 
                 <!-- CTAs -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <a href="/register"
-                        class="btn-glow text-white font-semibold text-lg py-4 px-10 rounded-2xl inline-flex items-center justify-center group">
+                        class="btn-glow text-white font-semibold text-base sm:text-lg py-4 px-8 rounded-xl inline-flex items-center justify-center">
                         Daftar Perguruan Tinggi Baru
-                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
                     </a>
                     <a href="/register/join"
-                        class="bg-white/95 hover:bg-white text-primary-700 font-semibold text-lg py-4 px-10 rounded-2xl inline-flex items-center justify-center transition-all shadow-lg hover:shadow-xl">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                        </svg>
+                        class="bg-white hover:bg-slate-100 text-primary-700 font-semibold text-base sm:text-lg py-4 px-8 rounded-xl inline-flex items-center justify-center transition-colors">
                         Gabung ke Perguruan Tinggi
                     </a>
                 </div>
 
-                <!-- Stats -->
-                <div class="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-white/20 reveal">
-                    <div class="text-center">
-                        <div class="text-4xl font-bold text-white">500+</div>
-                        <div class="text-white/70 mt-2 text-sm uppercase tracking-wider">Perguruan Tinggi</div>
+                <!-- Factual Capabilities -->
+                <div class="grid sm:grid-cols-3 gap-6 mt-14 pt-10 border-t border-slate-800 text-left">
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="text-sm font-semibold text-white">Multi-Tenant Kampus</div>
+                        <div class="text-slate-400 mt-1 text-sm">Data tiap perguruan tinggi terisolasi dengan kode gabung mandiri.</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-4xl font-bold text-white">50K+</div>
-                        <div class="text-white/70 mt-2 text-sm uppercase tracking-wider">Laporan</div>
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="text-sm font-semibold text-white">Smart Triage & Eskalasi</div>
+                        <div class="text-slate-400 mt-1 text-sm">Klasifikasi kategori, urgensi otomatis, dan eskalasi SLA berkala.</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-4xl font-bold text-white">99.9%</div>
-                        <div class="text-white/70 mt-2 text-sm uppercase tracking-wider">Uptime</div>
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="text-sm font-semibold text-white">Dokumentasi PDF</div>
+                        <div class="text-slate-400 mt-1 text-sm">Riwayat progres 4 tahap dan bukti tindak lanjut siap ekspor PDF.</div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-            <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-        </div>
     </section>
 
     <!-- Features Section - Bento Grid -->
-    <section id="features" class="py-32 relative">
+    <section id="features" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
-                <div class="inline-flex items-center px-4 py-2 glass-card rounded-full mb-6">
-                    <span class="text-primary-400 text-sm font-medium inline-flex items-center gap-1"><svg class="w-4 h-4"
-                            fill="currentColor" viewBox="0 0 20 20">
-                            <path
-                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg> Fitur Unggulan</span>
-                </div>
-                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                    Semua yang Anda <span class="gradient-text">Butuhkan</span>
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-4 text-white">
+                    Semua yang Anda Butuhkan
                 </h2>
-                <p class="text-xl text-white/70">
-                    Fitur lengkap untuk mengelola laporan mahasiswa dari awal hingga selesai
+                <p class="text-lg text-slate-300">
+                    Fitur lengkap untuk mengelola aduan mahasiswa dari awal hingga selesai.
                 </p>
             </div>
 
             <!-- Bento Grid -->
             <div class="bento-grid">
                 <!-- Main Feature -->
-                <div class="bento-item col-span-12 lg:col-span-8 glass-card rounded-3xl p-8 lg:p-12 reveal">
-                    <div class="flex flex-col lg:flex-row gap-8">
+                <div class="bento-item col-span-12 lg:col-span-8 glass-card rounded-2xl p-8 lg:p-10 reveal">
+                    <div class="flex flex-col lg:flex-row gap-8 items-center">
                         <div class="flex-1">
                             <div
-                                class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-500 rounded-2xl flex items-center justify-center mb-6">
-                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                class="w-12 h-12 bg-primary-500/15 text-primary-400 border border-primary-500/25 rounded-xl flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                 </svg>
                             </div>
-                            <h3 class="text-2xl lg:text-3xl font-bold mb-4">Dashboard Analytics Real-time</h3>
-                            <p class="text-white/70 text-lg mb-6">
-                                Pantau semua laporan, tren pelanggaran, dan progress penanganan dalam satu dashboard
-                                yang intuitif.
+                            <h3 class="text-2xl font-bold mb-3 text-white">Dashboard Analitik & Triage</h3>
+                            <p class="text-slate-300 text-base mb-5">
+                                Pantau aduan masuk, tingkat urgensi, kategori keluhan, dan progres penanganan dari satu panel terpusat.
                             </p>
-                            <div class="flex flex-wrap gap-3">
-                                <span class="px-4 py-2 bg-white/5 rounded-lg text-sm text-gray-300">Grafik
-                                    Interaktif</span>
-                                <span class="px-4 py-2 bg-white/5 rounded-lg text-sm text-gray-300">Export PDF</span>
-                                <span class="px-4 py-2 bg-white/5 rounded-lg text-sm text-gray-300">Filter
-                                    Canggih</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-medium text-slate-200">Grafik Tren</span>
+                                <span class="px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-medium text-slate-200">Export PDF</span>
+                                <span class="px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-medium text-slate-200">Filter Multi-Kriteria</span>
                             </div>
                         </div>
-                        <div
-                            class="flex-1 w-full rounded-2xl overflow-hidden shadow-2xl relative border border-white/10 bg-slate-950/40 flex items-center justify-center">
-                            <div class="w-full relative" style="height:0;padding-bottom:100%;">
-                                <iframe src="https://giphy.com/embed/ww9Z3l8wl4szKyRIro" width="100%" height="100%"
-                                    style="position:absolute;top:0;left:0;" frameBorder="0"
-                                    class="giphy-embed w-full h-full rounded-2xl" allowFullScreen></iframe>
+                        <div class="flex-1 w-full rounded-xl border border-slate-700/80 bg-slate-950 p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                <span class="text-xs font-semibold text-slate-300">Alur Status Aduan</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-primary-500/20 text-primary-300 font-medium">Real-time</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                                <div class="p-2 rounded-lg bg-primary-500/20 border border-primary-500/40 text-white font-semibold">1. Dikirim</div>
+                                <div class="p-2 rounded-lg bg-primary-500/20 border border-primary-500/40 text-white font-semibold">2. Diproses</div>
+                                <div class="p-2 rounded-lg bg-primary-500/20 border border-primary-500/40 text-white font-semibold">3. Tindak Lanjut</div>
+                                <div class="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-400">4. Selesai</div>
+                            </div>
+                            <div class="space-y-2 text-xs text-slate-400 pt-1">
+                                <div class="flex justify-between"><span>Kategori Terdeteksi</span><span class="text-slate-200 font-medium">Fasilitas</span></div>
+                                <div class="flex justify-between"><span>Tingkat Urgensi</span><span class="text-secondary-400 font-medium">High</span></div>
+                                <div class="flex justify-between"><span>Lampiran Bukti</span><span class="text-slate-200 font-medium">Terverifikasi</span></div>
                             </div>
                         </div>
                     </div>
@@ -404,7 +266,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Multi-Role Access</h3>
-                    <p class="text-white/70">Super Admin, Admin Perguruan Tinggi, Dosen, dan Tenaga Kemahasiswaan dengan akses yang berbeda.
+                    <p class="text-white/70">Super Admin, Admin Perguruan Tinggi, Pengelola Aduan Institusi, dan Mahasiswa dengan akses yang berbeda.
                     </p>
                 </div>
 
@@ -418,7 +280,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Notifikasi Real-time</h3>
-                    <p class="text-white/70">Notifikasi in-app, email, dan WhatsApp untuk update status laporan.</p>
+                    <p class="text-white/70">Notifikasi in-app, email, dan WhatsApp untuk update status aduan.</p>
                 </div>
 
                 <!-- Tracking -->
@@ -431,312 +293,9 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Status Tracking</h3>
-                    <p class="text-white/70">Lacak progress setiap laporan dari laporan masuk hingga selesai ditangani.
+                    <p class="text-white/70">Lacak progress setiap aduan dari aduan masuk hingga selesai ditangani.
                     </p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="py-32 relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary-950/30 to-transparent"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-                <div class="inline-flex items-center px-4 py-2 glass-card rounded-full mb-6">
-                    <span class="text-primary-400 text-sm font-medium inline-flex items-center gap-1"><svg class="w-4 h-4"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg> Harga Transparan</span>
-                </div>
-                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                    Pilih Paket <span class="gradient-text">Terbaik</span>
-                </h2>
-                <p class="text-xl text-white/70">
-                    Mulai gratis dengan trial 7 hari, upgrade kapan saja. Tanpa biaya tersembunyi.
-                </p>
-            </div>
-
-            <!-- Trial Banner -->
-            <div
-                class="glass-card rounded-3xl p-8 mb-12 reveal border border-primary-500/30 bg-gradient-to-r from-primary-500/10 to-primary-500/10">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="flex items-center gap-4">
-                        <div
-                            class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-500 rounded-2xl flex items-center justify-center text-3xl">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-white">Coba Gratis 7 Hari!</h3>
-                            <p class="text-white/70">Akses semua fitur premium tanpa kartu kredit. Daftar sekarang dan
-                                mulai transformasi perguruan tinggi Anda.</p>
-                        </div>
-                    </div>
-                    <a href="/register"
-                        class="flex-shrink-0 bg-gradient-to-r from-primary-500 to-primary-500 hover:from-primary-600 hover:to-primary-600 text-white font-semibold text-lg py-4 px-8 rounded-2xl transition-all shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40">
-                        Daftar Perguruan Tinggi Gratis
-                    </a>
-                </div>
-            </div>
-
-            <!-- Pricing Cards -->
-            <div class="grid md:grid-cols-3 gap-8">
-                @forelse($packages ?? [] as $index => $package)
-                    @php
-                        $isPopular = $index === 1; // Second package is "popular"
-                        $features = is_array($package->features) ? $package->features : [];
-                    @endphp
-                    <div
-                        class="relative glass-card rounded-3xl p-8 reveal bento-item flex flex-col {{ $isPopular ? 'border-2 border-primary-500/50' : '' }}">
-                        @if($isPopular)
-                            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-                                <span
-                                    class="bg-gradient-to-r from-primary-500 to-primary-500 text-white text-sm font-semibold px-4 py-1 rounded-full">
-                                    Paling Populer
-                                </span>
-                            </div>
-                        @endif
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold mb-2">{{ $package->name }}</h3>
-                            <p class="text-white/70">{{ $package->description }}</p>
-                        </div>
-                        <div class="mb-6">
-                            @if($package->price == 0)
-                                <span class="text-5xl font-bold">Gratis</span>
-                            @else
-                                <span class="text-5xl font-bold">Rp {{ number_format($package->price / 1000) }}K</span>
-                                <span class="text-white/70">/bulan</span>
-                            @endif
-                        </div>
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Hingga {{ $package->max_users }} pengguna
-                            </li>
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                {{ $package->max_reports_per_month }} laporan/bulan
-                            </li>
-                            @foreach($features as $feature)
-                                <li class="flex items-center text-gray-300">
-                                    <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    {{ $feature }}
-                                </li>
-                            @endforeach
-                        </ul>
-                        <a href="/register"
-                            class="block w-full {{ $isPopular ? 'btn-glow' : 'glass-card hover:bg-white/10' }} text-center text-white font-semibold py-4 rounded-2xl transition-colors mt-auto">
-                            {{ $package->price == 0 ? 'Mulai Gratis' : 'Pilih Paket Ini' }}
-                        </a>
-                    </div>
-                @empty
-                    <!-- Fallback static cards if no packages -->
-                    <div class="glass-card rounded-3xl p-8 reveal bento-item flex flex-col">
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold mb-2">Starter</h3>
-                            <p class="text-white/70">Untuk perguruan tinggi kecil</p>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-5xl font-bold">Rp 99K</span>
-                            <span class="text-white/70">/bulan</span>
-                        </div>
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                25 pengguna
-                            </li>
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                50 laporan/bulan
-                            </li>
-                        </ul>
-                        <a href="/register"
-                            class="block w-full glass-card text-center text-white font-semibold py-4 rounded-2xl hover:bg-white/10 transition-colors mt-auto">
-                            Mulai Trial
-                        </a>
-                    </div>
-                    <div
-                        class="relative glass-card rounded-3xl p-8 reveal bento-item flex flex-col border-2 border-primary-500/50">
-                        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-                            <span
-                                class="bg-gradient-to-r from-primary-500 to-primary-500 text-white text-sm font-semibold px-4 py-1 rounded-full">
-                                Paling Populer
-                            </span>
-                        </div>
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold mb-2">Professional</h3>
-                            <p class="text-white/70">Untuk perguruan tinggi menengah</p>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-5xl font-bold">Rp 249K</span>
-                            <span class="text-white/70">/bulan</span>
-                        </div>
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                100 pengguna
-                            </li>
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                200 laporan/bulan
-                            </li>
-                        </ul>
-                        <a href="/register"
-                            class="block w-full btn-glow text-center text-white font-semibold py-4 rounded-2xl mt-auto">
-                            Pilih Paket Ini
-                        </a>
-                    </div>
-                    <div class="glass-card rounded-3xl p-8 reveal bento-item flex flex-col">
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold mb-2">Enterprise</h3>
-                            <p class="text-white/70">Untuk perguruan tinggi besar</p>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-5xl font-bold">Rp 499K</span>
-                            <span class="text-white/70">/bulan</span>
-                        </div>
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                500 pengguna
-                            </li>
-                            <li class="flex items-center text-gray-300">
-                                <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                1000 laporan/bulan
-                            </li>
-                        </ul>
-                        <a href="#contact"
-                            class="block w-full glass-card text-center text-white font-semibold py-4 rounded-2xl hover:bg-white/10 transition-colors mt-auto">
-                            Hubungi Kami
-                        </a>
-                    </div>
-                @endforelse
-
-                <!-- Custom/Enterprise Package -->
-                <div
-                    class="glass-card rounded-3xl p-8 reveal bento-item flex flex-col border-2 border-primary-500/50 relative overflow-hidden">
-                    <!-- Premium Badge -->
-                    <div
-                        class="absolute top-0 right-0 bg-gradient-to-br from-primary-500 to-secondary-500 text-white text-xs font-bold px-4 py-1 rounded-bl-2xl">
-                        PREMIUM
-                    </div>
-                    <div class="mb-6">
-                        <h3 class="text-xl font-bold mb-2">Custom Enterprise</h3>
-                        <p class="text-white/70">Untuk perguruan tinggi dengan kebutuhan khusus</p>
-                    </div>
-                    <div class="mb-6">
-                        <span
-                            class="text-4xl font-bold bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">Harga
-                            Custom</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 flex-grow">
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Unlimited pengguna
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Unlimited laporan/bulan
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Fitur custom sesuai kebutuhan
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Dedicated support 24/7
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Integrasi sistem custom
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <svg class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            On-premise deployment (opsional)
-                        </li>
-                    </ul>
-                    <a href="#contact"
-                        class="block w-full bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-center text-white font-semibold py-4 rounded-2xl transition-all mt-auto shadow-lg shadow-primary-500/25">
-                        Hubungi Kami
-                    </a>
-                </div>
-            </div>
-
-            <!-- Bottom Trial Reminder -->
-            <div class="text-center mt-12 reveal">
-                <p class="text-white/80 text-lg inline-flex items-center gap-2">
-                    <svg class="w-5 h-5 text-secondary-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                    Semua paket dimulai dengan <span class="text-primary-400 font-semibold">trial gratis 7 hari</span>
-                    tanpa kartu kredit!
-                </p>
             </div>
         </div>
     </section>
@@ -746,21 +305,12 @@
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary-950/20 to-transparent"></div>
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
-            <div class="text-center mb-16 reveal">
-                <div class="inline-flex items-center px-4 py-2 glass-card rounded-full mb-6">
-                    <span class="text-primary-400 text-sm font-medium inline-flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Tanya Jawab
-                    </span>
-                </div>
-                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                    Pertanyaan <span class="gradient-text">Umum</span>
+            <div class="text-center mb-14 reveal">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-4 text-white">
+                    Pertanyaan Umum
                 </h2>
-                <p class="text-xl text-white/70">
-                    Temukan jawaban untuk pertanyaan yang sering diajukan
+                <p class="text-lg text-slate-300">
+                    Temukan jawaban untuk pertanyaan yang sering diajukan.
                 </p>
             </div>
 
@@ -786,73 +336,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ Item 2 -->
-                <div class="glass-card rounded-2xl overflow-hidden faq-item">
-                    <button
-                        class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-white/5 transition-colors">
-                        <span class="text-lg font-semibold text-white pr-8">Bagaimana cara pembayaran untuk
-                            berlangganan?</span>
-                        <svg class="faq-icon w-6 h-6 text-primary-400 flex-shrink-0 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-answer hidden">
-                        <div class="px-6 pb-6 text-white/70">
-                            <p>Kami menerima berbagai metode pembayaran untuk kemudahan Anda: transfer bank (BCA,
-                                Mandiri, BNI, BRI), e-wallet (GoPay, OVO, Dana), dan kartu kredit/debit. Pembayaran
-                                dilakukan secara bulanan atau tahunan (dengan diskon khusus). Setelah trial gratis 7
-                                hari berakhir, Anda akan menerima invoice untuk pembayaran pertama.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 3 -->
-                <div class="glass-card rounded-2xl overflow-hidden faq-item">
-                    <button
-                        class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-white/5 transition-colors">
-                        <span class="text-lg font-semibold text-white pr-8">Apakah bisa dicoba gratis dulu sebelum
-                            berlangganan?</span>
-                        <svg class="faq-icon w-6 h-6 text-primary-400 flex-shrink-0 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-answer hidden">
-                        <div class="px-6 pb-6 text-white/70">
-                            <p>Tentu saja! Kami menyediakan trial gratis selama 7 hari dengan akses penuh ke semua fitur
-                                premium. Tidak perlu kartu kredit untuk mendaftar trial. Anda bisa mengeksplorasi semua
-                                fitur, menambahkan pengguna, dan membuat laporan untuk merasakan langsung bagaimana
-                                ADUSA dapat membantu perguruan tinggi Anda. Setelah trial berakhir, Anda bebas memilih paket
-                                yang sesuai atau membatalkan tanpa biaya.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 4 -->
-                <div class="glass-card rounded-2xl overflow-hidden faq-item">
-                    <button
-                        class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-white/5 transition-colors">
-                        <span class="text-lg font-semibold text-white pr-8">Apa perbedaan antara paket Starter,
-                            Professional, dan Enterprise?</span>
-                        <svg class="faq-icon w-6 h-6 text-primary-400 flex-shrink-0 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-answer hidden">
-                        <div class="px-6 pb-6 text-white/70">
-                            <p>Perbedaan utama terletak pada jumlah pengguna dan laporan per bulan.
-                                <strong>Starter</strong> cocok untuk perguruan tinggi kecil (hingga 25 pengguna, 50
-                                laporan/bulan). <strong>Professional</strong> untuk perguruan tinggi menengah (hingga 100
-                                pengguna, 200 laporan/bulan) dengan fitur analytics lebih lengkap.
-                                <strong>Enterprise</strong> untuk perguruan tinggi besar (hingga 500 pengguna, 1000
-                                laporan/bulan) dengan prioritas support. Untuk kebutuhan khusus, tersedia paket
-                                <strong>Custom</strong> dengan unlimited users dan fitur custom.
-                            </p>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- FAQ Item 5 -->
                 <div class="glass-card rounded-2xl overflow-hidden faq-item">
@@ -869,7 +352,7 @@
                         <div class="px-6 pb-6 text-white/70">
                             <p>Sangat mudah! Klik tombol "Daftar Perguruan Tinggi Baru" jika Anda admin perguruan tinggi yang ingin
                                 membuat akun baru. Isi informasi perguruan tinggi dan data admin, lalu Anda langsung bisa
-                                mengakses dashboard. Untuk dosen, tenaga kemahasiswaan, atau mahasiswa yang ingin bergabung ke perguruan tinggi yang
+                                mengakses dashboard. Untuk pengelola aduan atau mahasiswa yang ingin bergabung ke perguruan tinggi yang
                                 sudah terdaftar, klik "Gabung ke Perguruan Tinggi" dan masukkan Kode PT yang diberikan oleh
                                 admin. Proses setup hanya membutuhkan waktu kurang dari 5 menit!</p>
                         </div>
@@ -941,17 +424,10 @@
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <!-- Contact Info -->
                 <div class="reveal">
-                    <div class="inline-flex items-center px-4 py-2 glass-card rounded-full mb-6">
-                        <span class="text-primary-400 text-sm font-medium inline-flex items-center gap-1"><svg
-                                class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg> Hubungi Kami</span>
-                    </div>
-                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                        Ada <span class="gradient-text">Pertanyaan?</span>
+                    <h2 class="text-3xl lg:text-5xl font-bold mb-4 text-white">
+                        Ada Pertanyaan?
                     </h2>
-                    <p class="text-xl text-white/70 mb-10">
+                    <p class="text-lg text-slate-300 mb-10">
                         Tim kami siap membantu Anda. Kirim pesan dan kami akan merespons secepatnya.
                     </p>
 
@@ -1078,7 +554,6 @@
                     <h4 class="text-white font-semibold mb-4">Produk</h4>
                     <ul class="space-y-3">
                         <li><a href="#features" class="text-white/70 hover:text-white transition-colors">Fitur</a></li>
-                        <li><a href="#pricing" class="text-white/70 hover:text-white transition-colors">Harga</a></li>
                         <li><a href="#faq" class="text-white/70 hover:text-white transition-colors">FAQ</a></li>
                         <li><a href="/register" class="text-white/70 hover:text-white transition-colors">Daftar</a></li>
                     </ul>
@@ -1103,19 +578,19 @@
             </div>
 
             <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">Â© {{ date('Y') }} ADUSA. All rights reserved.</p>
 
                 <div class="flex flex-col md:flex-row items-center gap-4">
                     <select id="language-selector" onchange="changeLanguage(this.value)"
                         class="bg-slate-900 border border-white/10 rounded-lg text-sm text-gray-400 focus:ring-primary-500 focus:border-primary-500 p-2 cursor-pointer">
                         <option value="">Bahasa Indonesia</option>
                         <option value="en">English</option>
-                        <option value="ja">Japanese (日本語)</option>
-                        <option value="zh-CN">Chinese (中文)</option>
+                        <option value="ja">Japanese (æ—¥æœ¬èªž)</option>
+                        <option value="zh-CN">Chinese (ä¸­æ–‡)</option>
                         <option value="de">German (Deutsch)</option>
-                        <option value="fr">French (Français)</option>
-                        <option value="ar">Arabic (العربية)</option>
-                        <option value="ru">Russian (Русский)</option>
+                        <option value="fr">French (FranÃ§ais)</option>
+                        <option value="ar">Arabic (Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©)</option>
+                        <option value="ru">Russian (Ð ÑƒÑÑÐºÐ¸Ð¹)</option>
                     </select>
                     <p class="text-gray-500 inline-flex items-center gap-1">AKHDAN HANIF ZUHAIRI </p>
                 </div>

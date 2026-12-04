@@ -1,13 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kebijakan Privasi ADUSA - Sistem Laporan Mahasiswa Digital">
+    <meta name="description" content="Kebijakan Privasi ADUSA - Sistem Aduan Mahasiswa Digital">
     <title>Kebijakan Privasi - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -105,7 +105,7 @@
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
                         <li><strong class="text-white">Informasi Akun:</strong> Nama, email, nomor telepon, dan informasi perguruan tinggi</li>
-                        <li><strong class="text-white">Informasi Laporan:</strong> Data laporan mahasiswa, kategori pelanggaran, dan status penanganan</li>
+                        <li><strong class="text-white">Informasi Aduan:</strong> Data aduan mahasiswa, kategori pelanggaran, dan status penanganan</li>
                         <li><strong class="text-white">Informasi Teknis:</strong> Alamat IP, jenis browser, sistem operasi, dan log aktivitas</li>
                         <li><strong class="text-white">Informasi Pembayaran:</strong> Data transaksi langganan (diproses melalui Midtrans)</li>
                     </ul>
@@ -118,8 +118,8 @@
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
                         <li>Menyediakan dan memelihara layanan ADUSA</li>
-                        <li>Memproses dan mengelola laporan mahasiswa</li>
-                        <li>Mengirimkan notifikasi terkait status laporan</li>
+                        <li>Memproses dan mengelola aduan mahasiswa</li>
+                        <li>Mengirimkan notifikasi terkait status aduan</li>
                         <li>Memproses pembayaran langganan</li>
                         <li>Meningkatkan keamanan dan mencegah penyalahgunaan</li>
                         <li>Menganalisis penggunaan untuk peningkatan layanan</li>

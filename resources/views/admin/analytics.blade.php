@@ -52,7 +52,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Laporan</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Aduan</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ number_format($stats['total_reports']) }}</p>
                     <p class="text-xs text-primary-600 mt-1">{{ $stats['this_month_reports'] }} bulan ini</p>
                 </div>
@@ -81,8 +81,8 @@
 
     <div class="grid lg:grid-cols-3 gap-6 mb-6">
         <!-- Reports Trend Chart -->
-        <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Tren Laporan (6 Bulan Terakhir)</h3>
+        <div class="lg:col-span-2 min-w-0 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Tren Aduan (6 Bulan Terakhir)</h3>
             <div class="relative h-48 w-full">
                 <canvas id="adminTrendChart"></canvas>
             </div>
@@ -90,7 +90,7 @@
 
         <!-- Reports by Category -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Laporan per Kategori</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aduan per Kategori</h3>
             <div class="space-y-3">
                 @php $totalCat = array_sum($reportsByCategory) ?: 1; @endphp
                 @foreach($reportsByCategory as $category => $count)
@@ -126,7 +126,7 @@
                     </div>
                     <div class="text-right">
                         <p class="font-semibold text-gray-900 dark:text-gray-100">{{ $tenant->reports_count }}</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">laporan</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">aduan</p>
                     </div>
                 </a>
                 @endforeach
@@ -135,7 +135,7 @@
 
         <!-- Recent Reports -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Laporan Terbaru</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aduan Terbaru</h3>
             <div class="space-y-3">
                 @foreach($recentReports as $report)
                 <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
@@ -167,13 +167,13 @@
                 Export Perguruan Tinggi (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'reports') }}" class="btn-secondary text-sm">
-                Export Laporan (CSV)
+                Export Aduan (CSV)
             </a>
             <a href="{{ route('admin.export.csv', 'cases') }}" class="btn-secondary text-sm">
                 Export Kasus (CSV)
             </a>
             <a href="{{ route('admin.export.pdf') }}" class="btn-primary text-sm">
-                Export Laporan Platform (PDF)
+                Export Aduan Platform (PDF)
             </a>
         </div>
     </div>
@@ -203,7 +203,7 @@
                     data: {
                         labels: @json($trendLabels),
                         datasets: [{
-                            label: 'Jumlah Laporan',
+                            label: 'Jumlah Aduan',
                             data: @json($trendData),
                             borderColor: '#10B981', // Primary color
                             backgroundColor: 'rgba(16, 185, 129, 0.1)',

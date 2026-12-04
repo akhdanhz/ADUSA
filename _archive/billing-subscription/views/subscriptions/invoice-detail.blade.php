@@ -35,7 +35,7 @@
                         <h3 class="text-sm font-semibold text-gray-500 uppercase mb-3">Diterbitkan Atas Nama</h3>
                         <div class="text-gray-900">
                             <p class="font-bold text-lg mb-1">ADUSA System</p>
-                            <p class="text-gray-600 text-sm">Platform Manajemen Laporan Perguruan Tinggi</p>
+                            <p class="text-gray-600 text-sm">Platform Manajemen Aduan Perguruan Tinggi</p>
                             <p class="text-gray-600 text-sm mt-2">support@adusa.systems</p>
                         </div>
                     </div>
@@ -57,7 +57,7 @@
                 <!-- Transaction Details -->
                 <div class="mb-8">
                     <h3 class="text-sm font-semibold text-gray-500 uppercase mb-4">Detail Transaksi</h3>
-                    <div class="bg-gray-50 rounded-xl p-6">
+                    <div class="bg-gray-50 rounded-xl p-6 overflow-x-auto">
                         <table class="w-full">
                             <thead>
                                 <tr class="border-b border-gray-200">

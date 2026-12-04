@@ -14,16 +14,6 @@ Schedule::command('email:weekly-digest')
     ->timezone('Asia/Jakarta')
     ->withoutOverlapping();
 
-Schedule::command('subscriptions:check-expiry')
-    ->dailyAt('09:00') // Every day at 9 AM
-    ->timezone('Asia/Jakarta')
-    ->withoutOverlapping();
-
-Schedule::command('subscriptions:activate-pending')
-    ->dailyAt('00:01') // Every day at 12:01 AM
-    ->timezone('Asia/Jakarta')
-    ->withoutOverlapping();
-
 // Auto-escalate pending reports every 15 minutes
 Schedule::command('reports:escalate')
     ->everyFifteenMinutes()

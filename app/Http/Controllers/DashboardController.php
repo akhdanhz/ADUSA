@@ -15,15 +15,7 @@ class DashboardController extends Controller
     public function index()
     {
         $user = auth()->user();
-        
-        // Check if subscription is expired - show expired view with role-appropriate content
-        if (session('subscription_expired')) {
-            return view('dashboard.expired', [
-                'reason' => session('subscription_expired_reason', 'subscription_expired'),
-                'isAdmin' => $user->role === 'admin_tenant',
-            ]);
-        }
-        
+
         $stats = $this->getStats($user);
         $recentReports = $this->getRecentReports($user);
 
@@ -32,7 +24,7 @@ class DashboardController extends Controller
         $categoryStats = [];
         $pendingUsersCount = 0;
 
-        if ($user->hasAnyRole(['super_admin', 'admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
+        if ($user->hasAnyRole(['super_admin', 'admin_tenant', 'staff_tenant'])) {
             $reportTrends = $this->getReportTrends($user);
             $categoryStats = $this->getCategoryStats($user);
         }
@@ -63,7 +55,7 @@ class DashboardController extends Controller
 
         $tenantId = $user->tenant_id;
 
-        if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
+        if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
             return [
                 'total_reports' => Report::where('tenant_id', $tenantId)->count(),
                 'new_reports' => Report::where('tenant_id', $tenantId)
@@ -208,7 +200,7 @@ class DashboardController extends Controller
             return $query->get();
         }
 
-        if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
+        if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
             return $query->where('tenant_id', $user->tenant_id)->get();
         }
 
@@ -228,17 +220,7 @@ class DashboardController extends Controller
         return $this->index();
     }
 
-    public function pimpinan()
-    {
-        return $this->index();
-    }
-
-    public function stafKemahasiswaan()
-    {
-        return $this->index();
-    }
-
-    public function dosen()
+    public function staffTenant()
     {
         return $this->index();
     }

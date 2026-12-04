@@ -31,9 +31,8 @@
             <div class="sm:w-48">
                 <select name="role" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Peran</option>
-                    <option value="pimpinan" {{ request('role') == 'pimpinan' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
-                    <option value="staf_kemahasiswaan" {{ request('role') == 'staf_kemahasiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
-                    <option value="dosen" {{ request('role') == 'dosen' ? 'selected' : '' }}>Dosen</option>
+                    <option value="admin_tenant" {{ request('role') == 'admin_tenant' ? 'selected' : '' }}>Admin Perguruan Tinggi</option>
+                    <option value="staff_tenant" {{ request('role') == 'staff_tenant' ? 'selected' : '' }}>Pengelola Aduan Institusi</option>
                     <option value="mahasiswa" {{ request('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
             </div>
@@ -58,14 +57,14 @@
             </h2>
         </div>
 
-        <div class="bg-white rounded-lg border border-secondary-100 overflow-hidden">
-            <table class="w-full">
+        <div class="bg-white rounded-lg border border-secondary-100 overflow-x-auto">
+            <table class="w-full min-w-[600px]">
                 <thead class="bg-secondary-50/50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Waktu Daftar</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500">Nama</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500">Peran</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500">Waktu Daftar</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -137,9 +136,9 @@
                         </div>
                     </div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ml-2
-                        @if($user->role === 'pimpinan') bg-purple-100 text-purple-700
-                        @elseif($user->role === 'staf_kemahasiswaan') bg-primary-100 text-primary-700
-                        @elseif($user->role === 'dosen') bg-green-100 text-green-700
+                        @if($user->role === 'admin_tenant') bg-slate-100 text-slate-700
+                        @elseif($user->role === 'staff_tenant') bg-primary-100 text-primary-700
+                        @elseif($user->role === 'mahasiswa') bg-green-100 text-green-700
                         @else bg-secondary-100 text-secondary-700 @endif">
                         {{ $user->getRoleDisplayName() }}
                     </span>
@@ -187,12 +186,12 @@
             <table class="w-full">
                 <thead class="bg-gray-50 border-b border-gray-100">
                     <tr>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Pengguna</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Username</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Peran</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Indeks Perilaku</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">NIK/NIM</th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500">Pengguna</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500">Username</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500">Peran</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500">Indeks Perilaku</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500">NIK/NIM</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -217,22 +216,22 @@
                         </td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                @if($user->role === 'pimpinan') bg-purple-100 text-purple-700
-                                @elseif($user->role === 'staf_kemahasiswaan') bg-primary-100 text-primary-700
-                                @elseif($user->role === 'dosen') bg-green-100 text-green-700
+                                @if($user->role === 'admin_tenant') bg-purple-100 text-purple-700
+                                @elseif($user->role === 'staff_tenant') bg-primary-100 text-primary-700
+                                @elseif($user->role === 'mahasiswa') bg-green-100 text-green-700
                                 @else bg-secondary-100 text-secondary-700 @endif">
                                 {{ $user->getRoleDisplayName() }}
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <div class="flex items-center space-x-2 text-xs font-medium">
-                                <span class="px-2 py-0.5 rounded bg-green-100 text-green-700" title="Laporan Positif">
+                                <span class="px-2 py-0.5 rounded bg-green-100 text-green-700" title="Aduan Positif">
                                     +{{ $user->positive_index }}
                                 </span>
-                                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600" title="Laporan Netral">
+                                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600" title="Aduan Netral">
                                     {{ $user->neutral_index }}
                                 </span>
-                                <span class="px-2 py-0.5 rounded bg-red-100 text-red-700" title="Laporan Negatif">
+                                <span class="px-2 py-0.5 rounded bg-red-100 text-red-700" title="Aduan Negatif">
                                     -{{ $user->negative_index }}
                                 </span>
                             </div>

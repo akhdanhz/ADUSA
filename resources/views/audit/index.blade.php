@@ -10,8 +10,8 @@
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
         <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-                <label class="block text-xs font-medium text-gray-500 mb-1">Cari Laporan/Action</label>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="ID Laporan atau Action..." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
+                <label class="block text-xs font-medium text-gray-500 mb-1">Cari Aduan/Action</label>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="ID Aduan atau Action..." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500">
             </div>
             <div>
                 <label class="block text-xs font-medium text-gray-500 mb-1">Action</label>
@@ -46,7 +46,7 @@
                         <th class="px-6 py-3 font-medium">Waktu</th>
                         <th class="px-6 py-3 font-medium">User</th>
                         <th class="px-6 py-3 font-medium">Action</th>
-                        <th class="px-6 py-3 font-medium">Laporan</th>
+                        <th class="px-6 py-3 font-medium">Aduan</th>
                         <th class="px-6 py-3 font-medium">Detail</th>
                         <th class="px-6 py-3 font-medium">IP Address</th>
                     </tr>

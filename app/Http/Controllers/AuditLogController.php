@@ -21,7 +21,7 @@ class AuditLogController extends Controller
                 abort(403);
             }
             // Only admin and manajemen can view audit logs
-            if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
+            if (!$user->hasAnyRole(['admin_tenant'])) {
                 abort(403);
             }
         }
@@ -41,7 +41,7 @@ class AuditLogController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -75,7 +75,7 @@ class AuditLogController extends Controller
 
         // Get users for filter
         $users = \App\Models\User::where('tenant_id', $user->tenant_id)
-            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->orderBy('name')
             ->get();
 

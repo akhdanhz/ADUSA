@@ -57,7 +57,7 @@
                 <h4 style="margin-top: 0; color: #166534;">Keuntungan Perpanjangan:</h4>
                 <ul style="margin: 0; padding-left: 20px;">
                     <li>Akses penuh ke semua fitur</li>
-                    <li>Data dan laporan tetap aman</li>
+                    <li>Data dan aduan tetap aman</li>
                     <li>Dukungan teknis prioritas</li>
                     <li>Update fitur terbaru</li>
                 </ul>

@@ -15,8 +15,8 @@
             <p class="text-2xl font-bold text-green-600">{{ $activeTenants }}</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-            <p class="text-sm text-gray-500">Trial</p>
-            <p class="text-2xl font-bold text-secondary-600">{{ $trialTenants }}</p>
+            <p class="text-sm text-gray-500">Dinonaktifkan</p>
+            <p class="text-2xl font-bold text-red-600">{{ $suspendedTenants }}</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
             <p class="text-sm text-gray-500">Total User</p>
@@ -36,8 +36,7 @@
                 <select name="status" class="w-full px-4 py-2 border border-gray-200 rounded-lg">
                     <option value="">Semua Status</option>
                     <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Aktif</option>
-                    <option value="trial" {{ request('status') == 'trial' ? 'selected' : '' }}>Trial</option>
-                    <option value="expired" {{ request('status') == 'expired' ? 'selected' : '' }}>Expired</option>
+                    <option value="suspended" {{ request('status') == 'suspended' ? 'selected' : '' }}>Dinonaktifkan</option>
                 </select>
             </div>
             <button type="submit" class="btn-secondary py-2">Filter</button>
@@ -71,10 +70,8 @@
                         <td class="px-6 py-4 text-gray-900 font-semibold">{{ $tenant->users_count }}</td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                @if($tenant->subscription_status === 'active') bg-green-100 text-green-700
-                                @elseif($tenant->subscription_status === 'trial') bg-secondary-100 text-secondary-700
-                                @else bg-red-100 text-red-700 @endif">
-                                {{ ucfirst($tenant->subscription_status) }}
+                                {{ $tenant->isSuspended() ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
+                                {{ $tenant->isSuspended() ? 'Dinonaktifkan' : 'Aktif' }}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-gray-600">{{ $tenant->created_at->format('d/m/Y') }}</td>

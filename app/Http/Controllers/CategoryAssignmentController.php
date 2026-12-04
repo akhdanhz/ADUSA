@@ -28,7 +28,7 @@ class CategoryAssignmentController extends Controller
 
         // Get available staff for assignment
         $staff = User::where('tenant_id', $user->tenant_id)
-            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->orderBy('name')
             ->get();
 
@@ -68,7 +68,7 @@ class CategoryAssignmentController extends Controller
         if ($validated['assigned_user_id']) {
             $assignedUser = User::where('id', $validated['assigned_user_id'])
                 ->where('tenant_id', $user->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                 ->first();
 
             if (!$assignedUser) {

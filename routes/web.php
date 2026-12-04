@@ -13,12 +13,8 @@ use Illuminate\Support\Facades\Route;
 
 // Landing Page
 Route::get('/', function () {
-    $packages = \App\Models\SubscriptionPackage::where('is_active', true)
-        ->where('is_trial', false)
-        ->orderBy('sort_order')
-        ->get();
     return response()
-        ->view('landing', compact('packages'))
+        ->view('landing')
         ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
 })->name('home');
 
@@ -39,11 +35,10 @@ Route::redirect('/school/profile', '/tenant/profile', 301);
 Route::redirect('/admin/schools', '/admin/tenants', 301);
 Route::redirect('/admin/schools/{school}', '/admin/tenants/{school}', 301);
 Route::redirect('/dashboard/admin-sekolah', '/dashboard/admin-tenant', 301);
-Route::redirect('/dashboard/manajemen-sekolah', '/dashboard/pimpinan', 301);
-Route::redirect('/dashboard/staf-kesiswaan', '/dashboard/staf-kemahasiswaan', 301);
-Route::redirect('/dashboard/guru', '/dashboard/dosen', 301);
+Route::redirect('/dashboard/manajemen-sekolah', '/dashboard/admin-tenant', 301);
+Route::redirect('/dashboard/staf-kesiswaan', '/dashboard/staff-tenant', 301);
+Route::redirect('/dashboard/guru', '/dashboard/mahasiswa', 301);
 Route::redirect('/dashboard/siswa', '/dashboard/mahasiswa', 301);
-Route::redirect('/pdf/teacher/{user}', '/pdf/lecturer/{user}', 301);
 
 // Authentication Routes
 Route::middleware('guest')->group(function () {
@@ -71,8 +66,6 @@ Route::get('/pending-approval', function () {
     return view('auth.pending-approval');
 })->name('approval.notice')->middleware('auth');
 
-// Midtrans Webhook (no auth required - called by Midtrans)
-Route::post('/webhook/midtrans', [\App\Http\Controllers\WebhookController::class, 'handle'])->name('webhook.midtrans');
 
 // API Routes (Authenticated)
 Route::middleware('auth')->prefix('api')->group(function () {
@@ -81,7 +74,7 @@ Route::middleware('auth')->prefix('api')->group(function () {
 
 
 // Protected Routes (Authenticated Users)
-Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
+Route::middleware(['auth', 'approved'])->group(function () {
     // Main Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -117,7 +110,7 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
     });
 
     // Audit Logs (Admin & Manajemen only)
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan')->group(function () {
+    Route::middleware(RoleMiddleware::class . ':admin_tenant')->group(function () {
         Route::get('/audit-logs', [\App\Http\Controllers\AuditLogController::class, 'index'])->name('audit.index');
         Route::get('/reports/{report}/audit', [\App\Http\Controllers\AuditLogController::class, 'show'])->name('audit.show');
     });
@@ -131,24 +124,16 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         ->middleware(RoleMiddleware::class . ':admin_tenant')
         ->name('dashboard.admin-tenant');
 
-    Route::get('/dashboard/pimpinan', [DashboardController::class, 'pimpinan'])
-        ->middleware(RoleMiddleware::class . ':pimpinan')
-        ->name('dashboard.pimpinan');
-
-    Route::get('/dashboard/staf-kemahasiswaan', [DashboardController::class, 'stafKemahasiswaan'])
-        ->middleware(RoleMiddleware::class . ':staf_kemahasiswaan')
-        ->name('dashboard.staf-kemahasiswaan');
-
-    Route::get('/dashboard/dosen', [DashboardController::class, 'dosen'])
-        ->middleware(RoleMiddleware::class . ':dosen')
-        ->name('dashboard.dosen');
+    Route::get('/dashboard/staff-tenant', [DashboardController::class, 'staffTenant'])
+        ->middleware(RoleMiddleware::class . ':staff_tenant')
+        ->name('dashboard.staff-tenant');
 
     Route::get('/dashboard/mahasiswa', [DashboardController::class, 'mahasiswa'])
         ->middleware(RoleMiddleware::class . ':mahasiswa')
         ->name('dashboard.mahasiswa');
 
     // Analytics for tenant admins
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan,super_admin')->group(function () {
+    Route::middleware(RoleMiddleware::class . ':admin_tenant,super_admin')->group(function () {
         Route::get('/analytics', [\App\Http\Controllers\AnalyticsController::class, 'index'])->name('analytics.index');
         Route::get('/analytics/export', [\App\Http\Controllers\AnalyticsController::class, 'export'])->name('analytics.export');
     });
@@ -193,15 +178,14 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
     });
 
     // Analytics - Admin & Pimpinan
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan')->group(function () {
+    Route::middleware(RoleMiddleware::class . ':admin_tenant')->group(function () {
         Route::get('/analytics', [\App\Http\Controllers\AnalyticsController::class, 'index'])->name('analytics.index');
         Route::get('/analytics/export', [\App\Http\Controllers\AnalyticsController::class, 'export'])->name('analytics.export');
     });
 
     // PDF Export - Admin, Pimpinan, Staf Kemahasiswaan
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan,staf_kemahasiswaan')->prefix('pdf')->group(function () {
+    Route::middleware(RoleMiddleware::class . ':admin_tenant,staff_tenant')->prefix('pdf')->group(function () {
         Route::get('/student/{user}', [\App\Http\Controllers\PdfExportController::class, 'studentReportCard'])->name('pdf.student');
-        Route::get('/lecturer/{user}', [\App\Http\Controllers\PdfExportController::class, 'lecturerReportCard'])->name('pdf.lecturer');
         Route::get('/monthly', [\App\Http\Controllers\PdfExportController::class, 'monthlySummary'])->name('pdf.monthly');
         Route::get('/analytics', [\App\Http\Controllers\PdfExportController::class, 'analyticsDashboard'])->name('pdf.analytics');
     });
@@ -212,36 +196,11 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::put('/tenant/profile', [\App\Http\Controllers\TenantController::class, 'updateProfile'])->name('tenant.profile.update');
     });
 
-    // Subscriptions Management - Admin Kampus only
-    Route::middleware(RoleMiddleware::class . ':admin_tenant')->prefix('subscriptions')->group(function () {
-        Route::get('/', [\App\Http\Controllers\SubscriptionController::class, 'index'])->name('subscriptions.index');
-        Route::get('/history', [\App\Http\Controllers\SubscriptionController::class, 'paymentHistory'])->name('subscriptions.history');
-
-        // Invoice routes
-        Route::get('/invoice/{orderId}/view', [\App\Http\Controllers\SubscriptionController::class, 'viewInvoice'])->name('subscriptions.invoice.view');
-        Route::get('/invoice/{orderId}/download', [\App\Http\Controllers\SubscriptionController::class, 'downloadInvoicePdf'])->name('subscriptions.invoice.download');
-        Route::get('/invoice/{payment}', [\App\Http\Controllers\SubscriptionController::class, 'downloadInvoice'])->name('subscriptions.invoice');
-
-        // Package selection and checkout (using PaymentController for Midtrans)
-        Route::get('/packages', [\App\Http\Controllers\SubscriptionController::class, 'selectPackage'])->name('subscriptions.packages');
-        Route::get('/checkout/{package}', [\App\Http\Controllers\PaymentController::class, 'checkout'])->name('subscriptions.checkout');
-        Route::post('/checkout/{package}', [\App\Http\Controllers\PaymentController::class, 'createTransaction'])->name('subscriptions.process');
-        Route::get('/waiting/{orderId}', [\App\Http\Controllers\PaymentController::class, 'waitingPayment'])->name('subscriptions.waiting');
-        Route::get('/check-status/{orderId}', [\App\Http\Controllers\PaymentController::class, 'checkStatus'])->name('subscriptions.check-status');
-        Route::post('/cancel/{orderId}', [\App\Http\Controllers\PaymentController::class, 'cancelTransaction'])->name('subscriptions.cancel');
-        Route::post('/unsubscribe', [\App\Http\Controllers\SubscriptionController::class, 'unsubscribe'])->name('subscriptions.unsubscribe');
-
-
-
-        // Promo validation
-        Route::post('/validate-promo', [\App\Http\Controllers\SubscriptionController::class, 'validatePromo'])->name('subscriptions.validate-promo');
-    });
-
 
 
 
     // Student Cases - Staf Kemahasiswaan, Manajemen, Admin
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan,staf_kemahasiswaan')->prefix('student-cases')->group(function () {
+    Route::middleware(RoleMiddleware::class . ':admin_tenant,staff_tenant')->prefix('student-cases')->group(function () {
         Route::get('/', [\App\Http\Controllers\StudentCaseController::class, 'index'])->name('student-cases.index');
         Route::post('/', [\App\Http\Controllers\StudentCaseController::class, 'store'])->name('student-cases.store');
         Route::get('/{studentCase}', [\App\Http\Controllers\StudentCaseController::class, 'show'])->name('student-cases.show');
@@ -252,23 +211,6 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::post('/{studentCase}/reassign', [\App\Http\Controllers\StudentCaseController::class, 'reassignCase'])->name('student-cases.reassign');
         Route::get('/student/{student}/profile', [\App\Http\Controllers\StudentCaseController::class, 'studentProfile'])->name('student-cases.student-profile');
     });
-
-    // HIDDEN: lecturer-cases feature is disabled for now (code retained). Remove the block comment to re-enable.
-    /*
-    // Lecturer Cases - Pimpinan and Admin only
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,pimpinan')->prefix('lecturer-cases')->group(function () {
-        Route::get('/', [\App\Http\Controllers\LecturerCaseController::class, 'index'])->name('lecturer-cases.index');
-        Route::post('/', [\App\Http\Controllers\LecturerCaseController::class, 'store'])->name('lecturer-cases.store');
-        Route::get('/{lecturerCase}', [\App\Http\Controllers\LecturerCaseController::class, 'show'])->name('lecturer-cases.show');
-        Route::patch('/{lecturerCase}', [\App\Http\Controllers\LecturerCaseController::class, 'update'])->name('lecturer-cases.update');
-        Route::post('/{lecturerCase}/resolve', [\App\Http\Controllers\LecturerCaseController::class, 'resolve'])->name('lecturer-cases.resolve');
-        Route::post('/{lecturerCase}/follow-ups', [\App\Http\Controllers\LecturerCaseController::class, 'addFollowUp'])->name('lecturer-cases.follow-ups.store');
-        Route::post('/{lecturerCase}/link-report', [\App\Http\Controllers\LecturerCaseController::class, 'linkReport'])->name('lecturer-cases.link-report');
-        Route::post('/{lecturerCase}/reassign', [\App\Http\Controllers\LecturerCaseController::class, 'reassignCase'])->name('lecturer-cases.reassign');
-        Route::get('/lecturer/{lecturer}/profile', [\App\Http\Controllers\LecturerCaseController::class, 'lecturerProfile'])->name('lecturer-cases.lecturer-profile');
-    });
-
-    */
     // Notifications
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'all'])->name('notifications.index');
     Route::post('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
@@ -287,7 +229,6 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::get('/tenants', [\App\Http\Controllers\AdminController::class, 'tenants'])->name('admin.tenants');
         Route::get('/tenants/{tenant}', [\App\Http\Controllers\AdminController::class, 'tenantDetail'])->name('admin.tenant.detail');
         Route::post('/tenants/{tenant}/toggle-status', [\App\Http\Controllers\AdminController::class, 'toggleTenantStatus'])->name('admin.tenant.toggle-status');
-        Route::put('/tenants/{tenant}/subscription', [\App\Http\Controllers\AdminController::class, 'updateTenantSubscription'])->name('admin.tenant.update-subscription');
         Route::get('/audit-logs', [\App\Http\Controllers\AdminController::class, 'auditLogs'])->name('admin.audit-logs');
         Route::get('/backup', [\App\Http\Controllers\AdminController::class, 'backup'])->name('admin.backup');
 
@@ -304,28 +245,5 @@ Route::middleware(['auth', 'approved', 'subscription'])->group(function () {
         Route::post('/messages/{message}/read', [\App\Http\Controllers\ContactController::class, 'markAsRead'])->name('admin.messages.read');
         Route::post('/messages/{message}/reply', [\App\Http\Controllers\ContactController::class, 'reply'])->name('admin.messages.reply');
         Route::put('/messages/{message}/status', [\App\Http\Controllers\ContactController::class, 'updateStatus'])->name('admin.messages.status');
-        Route::get('/messages/{message}/replies', [\App\Http\Controllers\ContactController::class, 'getAdminReplies'])->name('admin.messages.replies');
-
-        // Package & Promotion Management
-        Route::get('/packages', [\App\Http\Controllers\Admin\PackageController::class, 'index'])->name('admin.packages');
-        Route::post('/packages/sync', [\App\Http\Controllers\Admin\PackageController::class, 'syncPackages'])->name('admin.packages.sync');
-
-        // Package CRUD
-        Route::get('/packages/create', [\App\Http\Controllers\Admin\PackageController::class, 'createPackage'])->name('admin.packages.create');
-        Route::post('/packages', [\App\Http\Controllers\Admin\PackageController::class, 'storePackage'])->name('admin.packages.store');
-        Route::get('/packages/{package}/edit', [\App\Http\Controllers\Admin\PackageController::class, 'editPackage'])->name('admin.packages.edit');
-        Route::put('/packages/{package}', [\App\Http\Controllers\Admin\PackageController::class, 'updatePackage'])->name('admin.packages.update');
-        Route::post('/packages/{package}/toggle', [\App\Http\Controllers\Admin\PackageController::class, 'togglePackage'])->name('admin.packages.toggle');
-        Route::delete('/packages/{package}', [\App\Http\Controllers\Admin\PackageController::class, 'deletePackage'])->name('admin.packages.delete');
-        Route::post('/packages/reorder', [\App\Http\Controllers\Admin\PackageController::class, 'reorderPackages'])->name('admin.packages.reorder');
-
-        // Promotion CRUD
-        Route::get('/promotions/create', [\App\Http\Controllers\Admin\PackageController::class, 'createPromotion'])->name('admin.promotions.create');
-        Route::post('/promotions', [\App\Http\Controllers\Admin\PackageController::class, 'storePromotion'])->name('admin.promotions.store');
-        Route::get('/promotions/{promotion}/edit', [\App\Http\Controllers\Admin\PackageController::class, 'editPromotion'])->name('admin.promotions.edit');
-        Route::put('/promotions/{promotion}', [\App\Http\Controllers\Admin\PackageController::class, 'updatePromotion'])->name('admin.promotions.update');
-        Route::post('/promotions/{promotion}/toggle', [\App\Http\Controllers\Admin\PackageController::class, 'togglePromotion'])->name('admin.promotions.toggle');
-        Route::delete('/promotions/{promotion}', [\App\Http\Controllers\Admin\PackageController::class, 'deletePromotion'])->name('admin.promotions.delete');
-        Route::post('/promotions/validate', [\App\Http\Controllers\Admin\PackageController::class, 'validatePromoCode'])->name('admin.promotions.validate');
-    });
+        Route::get('/messages/{message}/replies', [\App\Http\Controllers\ContactController::class, 'getAdminReplies'])->name('admin.messages.replies');    });
 });

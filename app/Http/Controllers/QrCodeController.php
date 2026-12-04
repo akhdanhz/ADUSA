@@ -11,7 +11,7 @@ class QrCodeController extends Controller
     public function index()
     {
         $user = auth()->user();
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
+        if (!$user->hasAnyRole(['admin_tenant'])) {
             abort(403);
         }
 
@@ -26,7 +26,7 @@ class QrCodeController extends Controller
     public function store(Request $request)
     {
         $user = auth()->user();
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
+        if (!$user->hasAnyRole(['admin_tenant'])) {
             abort(403);
         }
 
@@ -50,7 +50,7 @@ class QrCodeController extends Controller
     public function show(QrCode $qrCode)
     {
         $user = auth()->user();
-        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
+        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant'])) {
             abort(403);
         }
 
@@ -60,7 +60,7 @@ class QrCodeController extends Controller
     public function destroy(QrCode $qrCode)
     {
         $user = auth()->user();
-        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant', 'pimpinan'])) {
+        if ($user->tenant_id !== $qrCode->tenant_id || !$user->hasAnyRole(['admin_tenant'])) {
             abort(403);
         }
 

@@ -29,7 +29,7 @@ class ReportSubmittedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[e-Report] Laporan Baru: ' . $this->report->title,
+            subject: '[e-Report] Aduan Baru: ' . $this->report->title,
         );
     }
 

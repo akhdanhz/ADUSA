@@ -22,18 +22,11 @@ class Tenant extends Model
         'logo',
         'website',
         'settings',
-        'subscription_status',
-        'trial_ends_at',
-        'has_used_trial',
-        'trial_used_at',
         'allow_benchmarking',
     ];
 
     protected $casts = [
         'settings' => 'array',
-        'trial_ends_at' => 'datetime',
-        'trial_used_at' => 'datetime',
-        'has_used_trial' => 'boolean',
         'allow_benchmarking' => 'boolean',
     ];
 
@@ -71,11 +64,11 @@ class Tenant extends Model
     }
 
     /**
-     * Get lecturers of this tenant.
+     * Get staff handlers of this tenant.
      */
-    public function lecturers(): HasMany
+    public function staff(): HasMany
     {
-        return $this->hasMany(User::class)->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
+        return $this->hasMany(User::class)->where('role', 'staff_tenant');
     }
 
     /**
@@ -87,19 +80,11 @@ class Tenant extends Model
     }
 
     /**
-     * Get all subscriptions for this tenant.
+     * Check if tenant is suspended.
      */
-    public function subscriptions(): HasMany
+    public function isSuspended(): bool
     {
-        return $this->hasMany(Subscription::class);
-    }
-
-    /**
-     * Check if subscription is active.
-     */
-    public function isSubscriptionActive(): bool
-    {
-        return in_array($this->subscription_status, ['trial', 'active']);
+        return !empty($this->settings['suspended_at']);
     }
 
     /**
@@ -111,73 +96,5 @@ class Tenant extends Model
             'primary_color' => '#22c55e',
             'secondary_color' => '#3b82f6',
         ];
-    }
-
-    /**
-     * Check if tenant is eligible for trial package.
-     * Eligible if: within 7 days of registration AND hasn't used trial before.
-     */
-    public function isEligibleForTrial(): bool
-    {
-        // Already used trial flag
-        if ($this->has_used_trial) {
-            return false;
-        }
-
-        // Check if any trial subscription exists in history (fallback for existing data)
-        $hasTrialHistory = $this->subscriptions()
-            ->where('payment_method', 'trial')
-            ->exists();
-
-        if ($hasTrialHistory) {
-            // Self-heal: mark as used
-            $this->markTrialAsUsed();
-            return false;
-        }
-
-        // Check if within 7 days of registration
-        $daysSinceRegistration = $this->getDaysSinceRegistration();
-        return $daysSinceRegistration <= 7;
-    }
-
-    /**
-     * Check if tenant has used trial before.
-     */
-    public function hasUsedTrial(): bool
-    {
-        return $this->has_used_trial;
-    }
-
-    /**
-     * Get days since tenant registration.
-     */
-    public function getDaysSinceRegistration(): int
-    {
-        return (int) $this->created_at->diffInDays(now());
-    }
-
-    /**
-     * Mark trial as used.
-     */
-    public function markTrialAsUsed(): void
-    {
-        $this->update([
-            'has_used_trial' => true,
-            'trial_used_at' => now(),
-        ]);
-    }
-
-    /**
-     * Get days remaining for trial eligibility.
-     * Returns 0 if already used trial or past 7 days.
-     */
-    public function getTrialEligibilityDaysRemaining(): int
-    {
-        if ($this->has_used_trial) {
-            return 0;
-        }
-
-        $daysSinceRegistration = $this->getDaysSinceRegistration();
-        return max(0, 7 - $daysSinceRegistration);
     }
 }

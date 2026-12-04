@@ -40,26 +40,10 @@ class ReportController extends Controller
 
         // Filter by tenant for non-super admins
         if (!$user->isSuperAdmin()) {
-            if ($user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])) {
-                // Tenant staff can see tenant reports based on visibility rules
+            if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
                 $query->where('tenant_id', $user->tenant_id);
-
-                // staf_kemahasiswaan cannot see reports about lecturers (checks multi-accused)
-                if ($user->role === 'staf_kemahasiswaan') {
-                    $query->where(function ($q) {
-                        // Can see: reports with no accused OR reports where all accused are students
-                        $q->whereDoesntHave('accusedUsers')  // No accused = general report
-                            ->orWhere(function ($sub) {
-                                // Has accused but none are lecturers
-                                $sub->whereDoesntHave('accusedUsers', function ($accused) {
-                                    $accused->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
-                                });
-                            });
-                    });
-                }
-                // pimpinan and admin_tenant can see all reports
             } else {
-                // Lecturers and students see only their own reports
+                // Students see only their own reports
                 $query->where('user_id', $user->id);
             }
         }
@@ -105,7 +89,7 @@ class ReportController extends Controller
         }
 
         // 3. Reporter Filter (Admin Only)
-        if ($request->filled('reporter_id') && $user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan', 'super_admin'])) {
+        if ($request->filled('reporter_id') && $user->hasAnyRole(['admin_tenant', 'staff_tenant', 'super_admin'])) {
             $query->where('user_id', $request->reporter_id);
         }
 
@@ -166,11 +150,11 @@ class ReportController extends Controller
             'is_anonymous' => ['nullable', 'boolean'],
             'device_fingerprint' => ['nullable', 'string', 'max:64'],
         ], [
-            'title.required' => 'Judul laporan wajib diisi.',
-            'title.min' => 'Judul laporan minimal 5 karakter.',
+            'title.required' => 'Judul aduan wajib diisi.',
+            'title.min' => 'Judul aduan minimal 5 karakter.',
             'title.max' => 'Judul maksimal 100 karakter.',
-            'content.min' => 'Isi laporan minimal 20 karakter.',
-            'content.max' => 'Isi laporan maksimal 2000 karakter.',
+            'content.min' => 'Isi aduan minimal 20 karakter.',
+            'content.max' => 'Isi aduan maksimal 2000 karakter.',
             'attachment.mimes' => 'File harus JPG, PNG, atau PDF.',
             'attachment.max' => 'Ukuran file maksimal 10MB.',
         ]);
@@ -182,7 +166,7 @@ class ReportController extends Controller
         if ($isAnonymous && $deviceFingerprint) {
             $ip = $request->ip();
             if (!AnonymousReportLimit::canSubmitAnonymous($deviceFingerprint, $ip)) {
-                return back()->withErrors(['is_anonymous' => 'Anda telah mencapai batas maksimal 2 laporan anonim per hari.'])->withInput();
+                return back()->withErrors(['is_anonymous' => 'Anda telah mencapai batas maksimal 2 aduan anonim per hari.'])->withInput();
             }
         }
 
@@ -310,9 +294,9 @@ class ReportController extends Controller
 
         // IMPORTANT: Check if assigned user can actually handle this report
         // staf_kemahasiswaan cannot handle reports about lecturers/staff
-        if ($autoAssignedUser && $autoAssignedUser->role === 'staf_kemahasiswaan' && !empty($accusedUserIds)) {
+        if ($autoAssignedUser && $autoAssignedUser->role === 'staff_tenant' && !empty($accusedUserIds)) {
             $hasLecturerAccused = User::whereIn('id', $accusedUserIds)
-                ->whereIn('role', ['dosen', 'staf_kemahasiswaan'])
+                ->whereIn('role', ['staff_tenant'])
                 ->exists();
 
             if ($hasLecturerAccused) {
@@ -329,8 +313,8 @@ class ReportController extends Controller
                 'user_id' => $autoAssignedUser->id,
                 'tenant_id' => $report->tenant_id,
                 'type' => 'report_assigned',
-                'title' => 'Laporan Ditugaskan (Auto)',
-                'message' => "Anda ditugaskan untuk menangani laporan '{$report->title}' (kategori: {$finalCategory})",
+                'title' => 'Aduan Ditugaskan (Auto)',
+                'message' => "Anda ditugaskan untuk menangani aduan '{$report->title}' (kategori: {$finalCategory})",
                 'data' => ['report_id' => $report->id],
             ]);
 
@@ -358,7 +342,7 @@ class ReportController extends Controller
         if ($report->urgency === 'critical') {
             // Get admins
             $admins = \App\Models\User::where('tenant_id', $user->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                 ->whereNotNull('email')
                 ->get();
 
@@ -388,7 +372,7 @@ class ReportController extends Controller
         }
 
         return redirect()->route('reports.show', $report)
-            ->with('success', 'Laporan berhasil dikirim.');
+            ->with('success', 'Aduan berhasil dikirim.');
     }
 
     /**
@@ -404,13 +388,8 @@ class ReportController extends Controller
                 abort(403);
             }
             // Regular users can only view their own reports
-            if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && $user->id !== $report->user_id) {
+            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
                 abort(403);
-            }
-
-            // staf_kemahasiswaan cannot view reports about lecturers (multi-accused check)
-            if ($user->role === 'staf_kemahasiswaan' && $report->hasLecturerAccused()) {
-                abort(403, 'Anda tidak memiliki akses untuk melihat laporan tentang dosen.');
             }
         }
 
@@ -427,7 +406,7 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Only admin_tenant, pimpinan, staf_kemahasiswaan can update status
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -446,7 +425,7 @@ class ReportController extends Controller
                 ->exists();
 
             if (!$hasResolution) {
-                return back()->with('error', 'Laporan tidak bisa diselesaikan. Harap tambahkan minimal satu "Aksi/Resolusi" terlebih dahulu untuk mendokumentasikan penyelesaian kasus.');
+                return back()->with('error', 'Aduan tidak bisa diselesaikan. Harap tambahkan minimal satu "Aksi/Resolusi" terlebih dahulu untuk mendokumentasikan penyelesaian kasus.');
             }
         }
 
@@ -464,8 +443,8 @@ class ReportController extends Controller
                 'user_id' => $report->user_id,
                 'tenant_id' => $report->tenant_id,
                 'type' => 'report_updated',
-                'title' => 'Status Laporan Diperbarui',
-                'message' => "Laporan '{$report->title}' diubah dari {$oldStatus} menjadi {$validated['status']}",
+                'title' => 'Status Aduan Diperbarui',
+                'message' => "Aduan '{$report->title}' diubah dari {$oldStatus} menjadi {$validated['status']}",
                 'data' => ['report_id' => $report->id],
             ]);
 
@@ -493,7 +472,7 @@ class ReportController extends Controller
             );
         }
 
-        return back()->with('success', 'Status laporan berhasil diperbarui.');
+        return back()->with('success', 'Status aduan berhasil diperbarui.');
     }
 
     /**
@@ -503,7 +482,7 @@ class ReportController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -555,7 +534,7 @@ class ReportController extends Controller
 
         // Only allow deletion of non-processed reports
         if (!in_array($report->status, ['dikirim'])) {
-            return back()->with('error', 'Laporan yang sudah diproses tidak dapat dihapus.');
+            return back()->with('error', 'Aduan yang sudah diproses tidak dapat dihapus.');
         }
 
         // Delete attachment if exists
@@ -566,7 +545,7 @@ class ReportController extends Controller
         $report->delete();
 
         return redirect()->route('reports.index')
-            ->with('success', 'Laporan berhasil dihapus.');
+            ->with('success', 'Aduan berhasil dihapus.');
     }
 
     // /**
@@ -622,7 +601,7 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Only staff can add comments
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -683,8 +662,8 @@ class ReportController extends Controller
                 'user_id' => $report->user_id,
                 'tenant_id' => $report->tenant_id,
                 'type' => 'report_comment',
-                'title' => 'Komentar Baru pada Laporan',
-                'message' => "Ada komentar baru pada laporan '{$report->title}'",
+                'title' => 'Komentar Baru pada Aduan',
+                'message' => "Ada komentar baru pada aduan '{$report->title}'",
                 'data' => ['report_id' => $report->id],
             ]);
         }
@@ -704,7 +683,7 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Only admin, manajemen, and staf_kemahasiswaan can assign
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -720,7 +699,7 @@ class ReportController extends Controller
         // Verify assigned user is from same tenant and has appropriate role
         $assignedUser = User::where('id', $validated['assigned_to'])
             ->where('tenant_id', $report->tenant_id)
-            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->first();
 
         if (!$assignedUser) {
@@ -734,8 +713,8 @@ class ReportController extends Controller
             'user_id' => $validated['assigned_to'],
             'tenant_id' => $report->tenant_id,
             'type' => 'report_assigned',
-            'title' => 'Laporan Ditugaskan',
-            'message' => "Anda ditugaskan untuk menangani laporan '{$report->title}'",
+            'title' => 'Aduan Ditugaskan',
+            'message' => "Anda ditugaskan untuk menangani aduan '{$report->title}'",
             'data' => ['report_id' => $report->id],
         ]);
 
@@ -743,7 +722,7 @@ class ReportController extends Controller
         EmailService::notifyReportAssigned($report, $assignedUser);
 
 
-        return back()->with('success', 'Laporan berhasil ditugaskan ke ' . $assignedUser->name);
+        return back()->with('success', 'Aduan berhasil ditugaskan ke ' . $assignedUser->name);
     }
 
     /**
@@ -754,7 +733,7 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Only admin, manajemen, and staf_kemahasiswaan can unassign
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -765,7 +744,7 @@ class ReportController extends Controller
 
         $report->update(['assigned_to' => null]);
 
-        return back()->with('success', 'Penugasan laporan berhasil dihapus.');
+        return back()->with('success', 'Penugasan aduan berhasil dihapus.');
     }
 
     /**
@@ -780,7 +759,7 @@ class ReportController extends Controller
             if ($user->tenant_id !== $report->tenant_id) {
                 abort(403);
             }
-            if (!$user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) && $user->id !== $report->user_id) {
+            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
                 abort(403);
             }
         }
@@ -813,24 +792,13 @@ class ReportController extends Controller
     public function exportPdfList(Request $request)
     {
         $user = auth()->user();
-        $isStaff = $user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || $user->isSuperAdmin();
+        $isStaff = $user->hasAnyRole(['admin_tenant', 'staff_tenant']) || $user->isSuperAdmin();
 
         $query = Report::with(['user', 'tenant', 'assignedTo', 'comments']);
 
         if (!$user->isSuperAdmin()) {
             if ($isStaff) {
                 $query->where('tenant_id', $user->tenant_id);
-
-                if ($user->role === 'staf_kemahasiswaan') {
-                    $query->where(function ($q) {
-                        $q->whereDoesntHave('accusedUsers')
-                            ->orWhere(function ($sub) {
-                                $sub->whereDoesntHave('accusedUsers', function ($accused) {
-                                    $accused->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
-                                });
-                            });
-                    });
-                }
             } else {
                 $query->where('user_id', $user->id);
             }
@@ -908,7 +876,7 @@ class ReportController extends Controller
     public function exportPdfDetail(Report $report)
     {
         $user = auth()->user();
-        $isStaff = $user->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || $user->isSuperAdmin();
+        $isStaff = $user->hasAnyRole(['admin_tenant', 'staff_tenant']) || $user->isSuperAdmin();
 
         if (!$user->isSuperAdmin()) {
             if ($user->tenant_id !== $report->tenant_id) {
@@ -916,9 +884,6 @@ class ReportController extends Controller
             }
             if (!$isStaff && $user->id !== $report->user_id) {
                 abort(403);
-            }
-            if ($user->role === 'staf_kemahasiswaan' && $report->hasLecturerAccused()) {
-                abort(403, 'Anda tidak memiliki akses untuk melihat laporan tentang dosen.');
             }
         }
 

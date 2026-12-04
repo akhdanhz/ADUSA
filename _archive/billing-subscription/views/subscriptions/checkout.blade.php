@@ -36,7 +36,7 @@
                                 <p class="text-gray-500 dark:text-gray-400 text-sm mb-2">{{ $package->description ?? 'Paket langganan' }}</p>
                                 <div class="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400">
                                     <span>{{ $package->max_users }} pengguna</span>
-                                    <span>{{ $package->max_reports_per_month }} laporan/bulan</span>
+                                    <span>{{ $package->max_reports_per_month }} aduan/bulan</span>
                                     <span>{{ $package->duration_months }} bulan</span>
                                 </div>
                             </div>

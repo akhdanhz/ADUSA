@@ -1,4 +1,4 @@
-@if(auth()->check() && (auth()->user()->isAdminTenant() || auth()->user()->hasRole('pimpinan')))
+@if(auth()->check() && (auth()->user()->isAdminTenant() || auth()->user()->hasRole('admin_tenant')))
 <div id="chat-widget-container" class="fixed bottom-6 right-6 z-[9999] flex flex-col items-end space-y-4 font-sans print:hidden">
     
     <!-- Chat Window -->

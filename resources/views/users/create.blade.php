@@ -58,9 +58,8 @@
                 <select id="role" name="role" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('role') border-danger-500 @enderror">
                     <option value="">Pilih peran pengguna</option>
-                    <option value="pimpinan" {{ old('role') == 'pimpinan' ? 'selected' : '' }}>Manajemen Perguruan Tinggi</option>
-                    <option value="staf_kemahasiswaan" {{ old('role') == 'staf_kemahasiswaan' ? 'selected' : '' }}>Staf Kemahasiswaan</option>
-                    <option value="dosen" {{ old('role') == 'dosen' ? 'selected' : '' }}>Dosen</option>
+                    <option value="admin_tenant" {{ old('role') == 'admin_tenant' ? 'selected' : '' }}>Admin Perguruan Tinggi</option>
+                    <option value="staff_tenant" {{ old('role') == 'staff_tenant' ? 'selected' : '' }}>Pengelola Aduan Institusi</option>
                     <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                 </select>
                 @error('role')
@@ -71,12 +70,12 @@
             <!-- NIK/NIM -->
             <div>
                 <label for="identity_number" class="block text-sm font-medium text-gray-700 mb-2">
-                    NIK/NIM
+                    NIP/NIM
                 </label>
                 <input type="text" id="identity_number" name="identity_number" value="{{ old('identity_number') }}" 
                     maxlength="20" pattern="[0-9]*"
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('identity_number') border-danger-500 @enderror"
-                    placeholder="Masukkan NIK (dosen) atau NIM (mahasiswa)">
+                    placeholder="Masukkan NIP atau NIM">
                 <p class="mt-1 text-sm text-gray-500">Angka saja, maksimal 20 digit</p>
                 @error('identity_number')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>

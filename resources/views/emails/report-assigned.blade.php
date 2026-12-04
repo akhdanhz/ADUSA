@@ -86,16 +86,16 @@
 </head>
 <body>
     <div class="header">
-        <h1>Laporan Ditugaskan</h1>
+        <h1>Aduan Ditugaskan</h1>
     </div>
     
     <div class="content">
         <p>Halo <strong>{{ $assignedUser->name }}</strong>,</p>
         
-        <p>Anda telah ditugaskan untuk menangani laporan berikut:</p>
+        <p>Anda telah ditugaskan untuk menangani aduan berikut:</p>
         
         <div class="card">
-            <div class="label">Judul Laporan</div>
+            <div class="label">Judul Aduan</div>
             <div class="value"><strong>{{ $report->title }}</strong></div>
             
             <div class="label">Kategori</div>
@@ -112,7 +112,7 @@
                 @endif
             </div>
             
-            <div class="label">Isi Laporan</div>
+            <div class="label">Isi Aduan</div>
             <div class="value">{{ Str::limit($report->content, 200) }}</div>
             
             <div class="label">Dilaporkan oleh</div>
@@ -124,20 +124,20 @@
                 @endif
             </div>
             
-            <div class="label">Tanggal Laporan</div>
+            <div class="label">Tanggal Aduan</div>
             <div class="value">{{ $report->created_at->format('d F Y, H:i') }} WIB</div>
         </div>
         
         <center>
             <a href="{{ route('reports.show', $report) }}" class="btn">
-                Lihat Detail Laporan
+                Lihat Detail Aduan
             </a>
         </center>
         
         <p style="margin-top: 30px; color: #666; font-size: 14px;">
-            <strong>Catatan:</strong> Segera tindak lanjuti laporan ini sesuai dengan tingkat urgensinya.
+            <strong>Catatan:</strong> Segera tindak lanjuti aduan ini sesuai dengan tingkat urgensinya.
             @if($report->urgency === 'critical')
-                Laporan ini bersifat <strong>KRITIS</strong> dan memerlukan penanganan segera.
+                Aduan ini bersifat <strong>KRITIS</strong> dan memerlukan penanganan segera.
             @endif
         </p>
     </div>

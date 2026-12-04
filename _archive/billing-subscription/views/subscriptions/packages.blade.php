@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Pilih Paket')
 
@@ -57,7 +57,7 @@
                             <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
-                            <span class="text-gray-600 dark:text-gray-400"><strong>{{ $package->max_reports_per_month }}</strong> laporan/bulan</span>
+                            <span class="text-gray-600 dark:text-gray-400"><strong>{{ $package->max_reports_per_month }}</strong> aduan/bulan</span>
                         </li>
                         <li class="flex items-center">
                             <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

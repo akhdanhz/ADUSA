@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
-use App\Models\Payment;
 use App\Models\Report;
 use App\Models\Tenant;
 use App\Models\User;
@@ -30,22 +29,26 @@ class AdminController extends Controller
         }
 
         if ($request->filled('status')) {
-            $query->where('subscription_status', $request->status);
+            if ($request->status === 'suspended') {
+                $query->whereNotNull('settings->suspended_at');
+            } elseif ($request->status === 'active') {
+                $query->whereNull('settings->suspended_at');
+            }
         }
 
         $tenants = $query->orderByDesc('created_at')->paginate(15);
 
         // Stats
         $totalTenants = Tenant::count();
-        $activeTenants = Tenant::where('subscription_status', 'active')->count();
-        $trialTenants = Tenant::where('subscription_status', 'trial')->count();
+        $activeTenants = Tenant::whereNull('settings->suspended_at')->count();
+        $suspendedTenants = Tenant::whereNotNull('settings->suspended_at')->count();
         $totalUsers = User::whereNotNull('tenant_id')->count();
 
         return view('admin.tenants', compact(
             'tenants',
             'totalTenants',
             'activeTenants',
-            'trialTenants',
+            'suspendedTenants',
             'totalUsers'
         ));
     }
@@ -55,31 +58,18 @@ class AdminController extends Controller
      */
     public function tenantDetail(Tenant $tenant)
     {
-        $tenant->load(['users', 'subscriptions.package']);
-        
+        $tenant->load(['users']);
+
         $reportsCount = Report::where('tenant_id', $tenant->id)->count();
         $recentReports = Report::where('tenant_id', $tenant->id)
             ->latest()
             ->take(5)
             ->get();
-        
-        // Get current/active subscription
-        $currentSubscription = $tenant->subscriptions()
-            ->whereIn('status', ['active', 'pending'])
-            ->orderByDesc('expires_at')
-            ->first();
-        
-        // Get payment history
-        $payments = Payment::whereHas('subscription', function($q) use ($tenant) {
-            $q->where('tenant_id', $tenant->id);
-        })->orderByDesc('created_at')->take(5)->get();
 
         return view('admin.tenant-detail', compact(
-            'tenant', 
-            'reportsCount', 
-            'recentReports',
-            'currentSubscription',
-            'payments'
+            'tenant',
+            'reportsCount',
+            'recentReports'
         ));
     }
 
@@ -89,17 +79,14 @@ class AdminController extends Controller
     public function toggleTenantStatus(Request $request, Tenant $tenant)
     {
         $action = $request->input('action');
-        
+
         if ($action === 'suspend') {
-            $previousStatus = $tenant->subscription_status;
-            $tenant->subscription_status = 'suspended';
             $tenant->settings = array_merge($tenant->settings ?? [], [
                 'suspended_at' => now()->toISOString(),
                 'suspended_reason' => $request->input('reason', 'Account suspended by administrator'),
-                'previous_status' => $previousStatus,
             ]);
             $tenant->save();
-            
+
             // Log the action
             AuditLog::create([
                 'user_id' => auth()->id(),
@@ -108,19 +95,16 @@ class AdminController extends Controller
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),
             ]);
-            
+
             return back()->with('success', "Kampus {$tenant->name} berhasil dinonaktifkan.");
         }
-        
+
         if ($action === 'activate') {
-            $previousStatus = $tenant->settings['previous_status'] ?? 'active';
-            $tenant->subscription_status = $previousStatus !== 'suspended' ? $previousStatus : 'active';
-            
             $settings = $tenant->settings ?? [];
             unset($settings['suspended_at'], $settings['suspended_reason'], $settings['previous_status']);
             $tenant->settings = $settings;
             $tenant->save();
-            
+
             // Log the action
             AuditLog::create([
                 'user_id' => auth()->id(),
@@ -129,41 +113,11 @@ class AdminController extends Controller
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),
             ]);
-            
+
             return back()->with('success', "Kampus {$tenant->name} berhasil diaktifkan kembali.");
         }
-        
-        return back()->with('error', 'Aksi tidak valid.');
-    }
 
-    /**
-     * Super Admin - Manually update tenant subscription.
-     */
-    public function updateTenantSubscription(Request $request, Tenant $tenant)
-    {
-        $validated = $request->validate([
-            'subscription_status' => ['required', 'in:trial,active,expired,suspended'],
-            'trial_ends_at' => ['nullable', 'date'],
-        ]);
-        
-        $tenant->subscription_status = $validated['subscription_status'];
-        
-        if (isset($validated['trial_ends_at'])) {
-            $tenant->trial_ends_at = $validated['trial_ends_at'];
-        }
-        
-        $tenant->save();
-        
-        // Log the action
-        AuditLog::create([
-            'user_id' => auth()->id(),
-            'action' => 'tenant_subscription_updated',
-            'description' => "Tenant '{$tenant->name}' subscription updated to: {$validated['subscription_status']}",
-            'ip_address' => $request->ip(),
-            'user_agent' => $request->userAgent(),
-        ]);
-        
-        return back()->with('success', 'Status langganan berhasil diperbarui.');
+        return back()->with('error', 'Aksi tidak valid.');
     }
 
     /**
@@ -208,7 +162,6 @@ class AdminController extends Controller
             'total_tenants' => Tenant::count(),
             'total_users' => User::count(),
             'total_reports' => Report::count(),
-            'total_payments' => Payment::count(),
             'database_size' => $this->getDatabaseSize(),
             'last_backup' => null, // Would be from backup system
         ];
@@ -257,9 +210,8 @@ class AdminController extends Controller
         // Basic stats
         $stats = [
             'total_tenants' => Tenant::count(),
-            'active_tenants' => Tenant::where('subscription_status', 'active')->count(),
-            'trial_tenants' => Tenant::where('subscription_status', 'trial')->count(),
-            'suspended_tenants' => Tenant::where('subscription_status', 'suspended')->count(),
+            'active_tenants' => Tenant::whereNull('settings->suspended_at')->count(),
+            'suspended_tenants' => Tenant::whereNotNull('settings->suspended_at')->count(),
             'total_users' => User::count(),
             'total_reports' => Report::count(),
             'this_month_reports' => Report::where('created_at', '>=', $startOfMonth)->count(),
@@ -297,9 +249,6 @@ class AdminController extends Controller
 
         // Top tenants by reports
         $topTenants = Tenant::withCount('users')
-            ->with(['subscriptions' => function($q) {
-                $q->where('status', 'active')->latest();
-            }])
             ->get()
             ->map(function ($tenant) {
                 $tenant->reports_count = Report::where('tenant_id', $tenant->id)->count();
@@ -394,7 +343,7 @@ class AdminController extends Controller
             fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF)); // UTF-8 BOM
 
             if ($type === 'tenants') {
-                fputcsv($file, ['ID', 'Nama', 'Kode PT', 'Email', 'Telepon', 'Kota', 'Status', 'Jumlah User', 'Jumlah Laporan', 'Terdaftar']);
+                fputcsv($file, ['ID', 'Nama', 'Kode PT', 'Email', 'Telepon', 'Kota', 'Status', 'Jumlah User', 'Jumlah Aduan', 'Terdaftar']);
                 $tenants = Tenant::withCount('users')->get();
                 foreach ($tenants as $tenant) {
                     $reportsCount = Report::where('tenant_id', $tenant->id)->count();
@@ -405,7 +354,7 @@ class AdminController extends Controller
                         $tenant->email,
                         $tenant->phone,
                         $tenant->city,
-                        $tenant->subscription_status,
+                        $tenant->isSuspended() ? 'suspended' : 'active',
                         $tenant->users_count,
                         $reportsCount,
                         $tenant->created_at->format('d/m/Y'),
@@ -456,8 +405,7 @@ class AdminController extends Controller
     {
         $stats = [
             'total_tenants' => Tenant::count(),
-            'active_tenants' => Tenant::where('subscription_status', 'active')->count(),
-            'trial_tenants' => Tenant::where('subscription_status', 'trial')->count(),
+            'active_tenants' => Tenant::whereNull('settings->suspended_at')->count(),
             'total_users' => User::count(),
             'total_reports' => Report::count(),
             'total_cases' => \App\Models\StudentCase::count(),

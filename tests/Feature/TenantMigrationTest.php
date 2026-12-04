@@ -118,9 +118,8 @@ class TenantMigrationTest extends TestCase
     {
         $tenant = $this->makeTenant('Universitas A', '111111');
         $mhs = $this->makeUser($tenant, 'mahasiswa', 'mahasiswaa1');
-        $staf = $this->makeUser($tenant, 'staf_kemahasiswaan', 'stafkemahasiswaa');
+        $staf = $this->makeUser($tenant, 'staff_tenant', 'stafftenanta');
         $admin = $this->makeUser($tenant, 'admin_tenant', 'admintenanta');
-        $pimpinan = $this->makeUser($tenant, 'pimpinan', 'pimpinana');
 
         $fresh = $this->makeReport($tenant, $mhs);
         $over5 = $this->makeReport($tenant, $mhs);
@@ -138,9 +137,9 @@ class TenantMigrationTest extends TestCase
         $this->assertSame(1, $over5->fresh()->escalation_level);
         $this->assertSame(2, $over12->fresh()->escalation_level);
 
-        // Level 1 recipients: staf_kemahasiswaan + admin_tenant; level 2: pimpinan (+ admin_tenant)
+        // Level 1 recipients: staff_tenant + admin_tenant; level 2: admin_tenant
         $this->assertDatabaseHas('notifications', ['user_id' => $staf->id, 'tenant_id' => $tenant->id, 'type' => 'escalation']);
-        $this->assertDatabaseHas('notifications', ['user_id' => $pimpinan->id, 'tenant_id' => $tenant->id, 'type' => 'escalation']);
+        $this->assertDatabaseHas('notifications', ['user_id' => $admin->id, 'tenant_id' => $tenant->id, 'type' => 'escalation']);
         $this->assertDatabaseMissing('notifications', ['user_id' => $mhs->id, 'type' => 'escalation']);
     }
 

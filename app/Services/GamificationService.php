@@ -173,10 +173,10 @@ class GamificationService
     protected function getDefaultDescription(string $action): string
     {
         return match ($action) {
-            'report_submitted' => 'Poin untuk mengirim laporan',
-            'report_resolved' => 'Poin karena laporan selesai ditangani',
+            'report_submitted' => 'Poin untuk mengirim aduan',
+            'report_resolved' => 'Poin karena aduan selesai ditangani',
             'streak_bonus' => 'Bonus aktivitas berturut-turut',
-            'first_report' => 'Bonus laporan pertama',
+            'first_report' => 'Bonus aduan pertama',
             default => 'Poin aktivitas',
         };
     }

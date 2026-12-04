@@ -59,46 +59,6 @@ class PdfExportController extends Controller
     }
 
     /**
-     * Generate lecturer report card PDF.
-     */
-    public function lecturerReportCard(User $user)
-    {
-        $authUser = auth()->user();
-        
-        // Authorization: must be same tenant
-        if (!$authUser->isSuperAdmin() && $authUser->tenant_id !== $user->tenant_id) {
-            abort(403);
-        }
-
-        // Only allow for lecturers/staff
-        if (!in_array($user->role, ['dosen', 'staf_kemahasiswaan'])) {
-            return back()->with('error', 'Raport hanya tersedia untuk dosen/staf.');
-        }
-
-        // Get reports where lecturer is accused
-        $reportsAbout = Report::whereHas('accusedUsers', function ($q) use ($user) {
-            $q->where('users.id', $user->id);
-        })
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        // Calculate statistics
-        $stats = [
-            'reports_about' => $reportsAbout->count(),
-            'by_category' => $reportsAbout->groupBy('category')->map->count(),
-            'by_classification' => $reportsAbout->groupBy(fn($r) => $r->getClassification() ?? 'netral')->map->count(),
-        ];
-
-        $tenant = $user->tenant;
-
-        $pdf = Pdf::loadView('pdf.lecturer-report-card', compact('user', 'reportsAbout', 'stats', 'tenant'));
-        
-        $filename = 'raport_dosen_' . str_replace(' ', '_', strtolower($user->name)) . '_' . date('Y-m-d') . '.pdf';
-        
-        return $pdf->download($filename);
-    }
-
-    /**
      * Generate monthly/semester summary PDF.
      */
     public function monthlySummary(Request $request)

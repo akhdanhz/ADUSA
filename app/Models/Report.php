@@ -116,15 +116,6 @@ class Report extends Model
     }
 
     /**
-     * Get linked lecturer cases.
-     */
-    public function lecturerCases(): BelongsToMany
-    {
-        return $this->belongsToMany(LecturerCase::class, 'case_lecturer_reports')
-            ->withTimestamps();
-    }
-
-    /**
      * Get comments on this report.
      */
     public function comments(): HasMany
@@ -292,16 +283,6 @@ class Report extends Model
     }
 
     /**
-     * Check if any accused is a lecturer (for visibility filtering).
-     */
-    public function hasLecturerAccused(): bool
-    {
-        return $this->accusedUsers()
-            ->whereIn('role', ['dosen', 'staf_kemahasiswaan'])
-            ->exists();
-    }
-
-    /**
      * Check if any accused is a student (for visibility filtering).
      */
     public function hasStudentAccused(): bool
@@ -342,8 +323,8 @@ class Report extends Model
     {
         return match ($this->escalation_level) {
             0 => null,
-            1 => 'Eskalasi ke Staf Kemahasiswaan',
-            2 => 'Eskalasi ke Pimpinan',
+            1 => 'Eskalasi ke Pengelola Aduan',
+            2 => 'Eskalasi ke Admin Perguruan Tinggi',
             default => null,
         };
     }

@@ -7,7 +7,7 @@
     <title>Blog - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -102,7 +102,7 @@
                         </div>
                         <h2 class="text-3xl font-bold mb-4 text-white">Memperkenalkan ADUSA: Transformasi Digital untuk Perguruan Tinggi Modern</h2>
                         <p class="text-white/70 mb-6 leading-relaxed">
-                            Hari ini kami dengan bangga meluncurkan ADUSA, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara perguruan tinggi menangani laporan mahasiswa, kedisiplinan, dan sarana prasarana.
+                            Hari ini kami dengan bangga meluncurkan ADUSA, platform pelaporan digital komprehensif yang dirancang khusus untuk memodernisasi cara perguruan tinggi menangani aduan mahasiswa, kedisiplinan, dan sarana prasarana.
                         </p>
                         <a href="#" class="inline-flex items-center text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">
                             Baca Selengkapnya

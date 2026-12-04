@@ -1,7 +1,7 @@
-<x-layouts.app title="Buat Laporan">
+<x-layouts.app title="Buat Aduan">
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Buat Laporan Baru</h1>
-        <p class="text-gray-600 mt-1">Isi formulir untuk membuat laporan</p>
+        <h1 class="text-2xl font-bold text-gray-900">Buat Aduan Baru</h1>
+        <p class="text-gray-600 mt-1">Isi formulir untuk membuat aduan</p>
     </div>
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 max-w-2xl">
@@ -12,11 +12,11 @@
             <!-- Title Input -->
             <div>
                 <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
-                    Judul Laporan <span class="text-danger-500">*</span>
+                    Judul Aduan <span class="text-danger-500">*</span>
                 </label>
                 <input type="text" id="title" name="title" maxlength="100" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('title') border-danger-500 @enderror"
-                    placeholder="Tuliskan judul laporan Anda..."
+                    placeholder="Tuliskan judul aduan Anda..."
                     value="{{ old('title') }}">
                 <div class="flex justify-between mt-1">
                     <p class="text-sm text-gray-500">Tuliskan judul yang singkat dan jelas</p>
@@ -28,11 +28,11 @@
             <!-- Content -->
             <div>
                 <label for="content" class="block text-sm font-medium text-gray-700 mb-2">
-                    Isi Laporan <span class="text-danger-500">*</span>
+                    Isi Aduan <span class="text-danger-500">*</span>
                 </label>
                 <textarea id="content" name="content" rows="6" minlength="20" maxlength="2000" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none @error('content') border-danger-500 @enderror"
-                    placeholder="Jelaskan laporan Anda secara detail...">{{ old('content') }}</textarea>
+                    placeholder="Jelaskan aduan Anda secara detail...">{{ old('content') }}</textarea>
                 <div class="flex justify-between mt-1">
                     <p class="text-sm text-gray-500">Minimal 20, maksimal 2000 karakter</p>
                     <p class="text-sm text-gray-500"><span id="charCount">0</span>/2000</p>
@@ -82,7 +82,7 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Lampiran (Opsional)</label>
                 <div
-                    class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center hover:border-primary-300 transition-colors">
+                    class="border border-gray-200 bg-white rounded-lg p-6 text-center hover:border-primary-400 focus-within:ring-2 focus-within:ring-primary-500 transition-colors">
                     <input type="file" name="attachment" accept=".jpg,.jpeg,.png,.pdf" class="hidden" id="attachment">
                     <label for="attachment" class="cursor-pointer">
                         <svg class="w-12 h-12 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -106,7 +106,7 @@
                     <div class="ml-3">
                         <span class="font-medium text-amber-800">Kirim sebagai Anonim</span>
                         <p class="text-sm text-amber-700 mt-1">Identitas Anda akan disembunyikan dari pihak perguruan tinggi.
-                            Maksimal 2 laporan anonim per hari.</p>
+                            Maksimal 2 aduan anonim per hari.</p>
                     </div>
                 </label>
                 <input type="hidden" name="device_fingerprint" id="device_fingerprint" value="">
@@ -125,7 +125,7 @@
                     </svg>
                     <div class="text-sm text-primary-700">
                         <p class="font-medium">Klasifikasi Otomatis</p>
-                        <p class="mt-1">Laporan Anda akan dianalisis secara otomatis untuk klasifikasi awal.</p>
+                        <p class="mt-1">Aduan Anda akan dianalisis secara otomatis untuk klasifikasi awal.</p>
                     </div>
                 </div>
             </div>
@@ -141,7 +141,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                         </svg>
-                        Kirim Laporan
+                        Kirim Aduan
                     </span>
                     <!-- Loading State -->
                     <span id="btn-loading" class="hidden flex items-center">
@@ -161,30 +161,22 @@
             <!-- Full-screen Loading Overlay -->
             <div id="loading-overlay"
                 class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-2xl max-w-sm w-full mx-4 text-center">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl max-w-sm w-full mx-4 text-center">
                     <div class="w-16 h-16 mx-auto mb-4 relative">
-                        <div class="absolute inset-0 border-4 border-purple-200 rounded-full"></div>
+                        <div class="absolute inset-0 border-4 border-primary-100 rounded-full"></div>
                         <div
-                            class="absolute inset-0 border-4 border-purple-600 rounded-full border-t-transparent animate-spin">
+                            class="absolute inset-0 border-4 border-primary-600 rounded-full border-t-transparent animate-spin">
                         </div>
                         <div
-                            class="absolute inset-2 bg-gradient-to-br from-purple-500 to-primary-600 rounded-full flex items-center justify-center">
+                            class="absolute inset-2 bg-primary-500 rounded-full flex items-center justify-center">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                             </svg>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">AI Sedang Bekerja</h3>
-                    <p id="ai-status" class="text-gray-600 dark:text-gray-400 text-sm">Menganalisis isi laporan...</p>
-                    <div class="mt-4 flex justify-center gap-1">
-                        <span class="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-                            style="animation-delay: 0s"></span>
-                        <span class="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-                            style="animation-delay: 0.1s"></span>
-                        <span class="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-                            style="animation-delay: 0.2s"></span>
-                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Memproses Aduan</h3>
+                    <p id="ai-status" class="text-gray-600 dark:text-gray-400 text-sm">Menganalisis isi aduan...</p>
                 </div>
             </div>
         </form>
@@ -214,7 +206,7 @@
 
                 // Animate status text
                 const statuses = [
-                    'Menganalisis isi laporan...',
+                    'Menganalisis isi aduan...',
                     'Menentukan kategori...',
                     'Menganalisis sentimen...',
                     'Menilai tingkat urgensi...',

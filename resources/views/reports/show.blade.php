@@ -5,7 +5,7 @@
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Kembali ke Daftar Laporan
+            Kembali ke Daftar Aduan
         </a>
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h1 class="text-2xl font-bold text-gray-900">{{ $report->title }}</h1>
@@ -22,7 +22,7 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Main Content -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 min-w-0">
             <!-- Report Content -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
@@ -59,7 +59,7 @@
                             {{-- Image Preview with Lightbox --}}
                             <div class="space-y-3">
                                 <div class="relative group cursor-pointer" onclick="openImageModal('{{ $attachmentUrl }}')">
-                                    <img src="{{ $attachmentUrl }}" alt="Lampiran Laporan"
+                                    <img src="{{ $attachmentUrl }}" alt="Lampiran Aduan"
                                         class="w-full md:w-auto h-auto max-h-48 md:max-h-96 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow object-contain mx-auto"
                                         onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-32 bg-gray-100 rounded-lg border border-gray-200\'><p class=\'text-sm text-red-500\'>Gambar tidak dapat dimuat. Pastikan storage link sudah dibuat.</p></div>'">
                                     <div
@@ -114,7 +114,7 @@
                 </h4>
 
                 <!-- Comment Form (Staff Only - Public Comments) -->
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.comments.store', $report) }}" enctype="multipart/form-data" class="mb-6">
                         @csrf
                         <input type="hidden" name="is_private" value="0">
@@ -138,7 +138,7 @@
                             </div>
 
                             <!-- Attachment Upload for Follow-Up / Action Taken Proof -->
-                            <div id="followUpAttachmentWrapper" class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 transition-colors hover:border-primary-400">
+                            <div id="followUpAttachmentWrapper" class="bg-white border border-gray-200 rounded-lg p-4 transition-colors hover:border-primary-400 focus-within:ring-2 focus-within:ring-primary-500">
                                 <label class="block text-sm font-medium text-gray-700 mb-1.5" id="followUpAttachmentLabel">
                                     Lampiran Bukti Tindak Lanjut / Aksi & Resolusi <span class="text-xs font-normal text-gray-500">(Opsional)</span>
                                 </label>
@@ -151,7 +151,7 @@
                                     </label>
                                     <input type="file" name="attachment" id="comment_attachment" accept=".jpg,.jpeg,.png,.webp,.pdf" class="hidden"
                                         onchange="document.getElementById('commentAttachmentFileName').textContent = this.files[0] ? this.files[0].name : 'Belum ada file dipilih (JPG, PNG, WEBP, atau PDF maks. 5MB)'">
-                                    <span id="commentAttachmentFileName" class="text-xs text-gray-500 truncate flex-1">
+                                    <span id="commentAttachmentFileName" class="text-xs text-gray-500 min-w-0 w-full sm:w-auto sm:flex-1 truncate">
                                         Belum ada file dipilih (JPG, PNG, WEBP, atau PDF maks. 5MB)
                                     </span>
                                 </div>
@@ -177,7 +177,7 @@
                             const wrapper = document.getElementById('followUpAttachmentWrapper');
                             if (!label || !wrapper) return;
                             if (type === 'action_taken') {
-                                label.innerHTML = 'Unggah Bukti Aksi / Solusi Penyelesaian <span class="text-xs font-normal text-green-700">(Disarankan untuk penyelesaian laporan)</span>';
+                                label.innerHTML = 'Unggah Bukti Aksi / Solusi Penyelesaian <span class="text-xs font-normal text-green-700">(Disarankan untuk penyelesaian aduan)</span>';
                                 wrapper.style.backgroundColor = '#f0fdf4';
                                 wrapper.style.borderColor = '#86efac';
                             } else if (type === 'follow_up') {
@@ -269,7 +269,7 @@
             </div>
 
             <!-- Private Notes Section (Staff Only) -->
-            @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+            @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                 <div class="bg-amber-50 rounded-xl shadow-sm border border-amber-200 p-6">
                     <h4 class="font-medium text-amber-900 mb-4 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -344,7 +344,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                         </svg>
-                        Hapus Laporan
+                        Hapus Aduan
                     </button>
 
                     <!-- Delete Confirmation Form (hidden) -->
@@ -365,8 +365,8 @@
                                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
                             </div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">Hapus Laporan?</h3>
-                            <p class="text-gray-600 mb-6">Laporan "{{ Str::limit($report->title, 40) }}" akan dihapus
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Hapus Aduan?</h3>
+                            <p class="text-gray-600 mb-6">Aduan "{{ Str::limit($report->title, 40) }}" akan dihapus
                                 permanen dan tidak dapat dikembalikan.</p>
                             <div class="flex gap-3 justify-center">
                                 <button type="button" onclick="closeDeleteModal()"
@@ -411,10 +411,10 @@
         </div>
 
         <!-- Sidebar -->
-        <div class="space-y-6">
+        <div class="space-y-6 min-w-0">
             <!-- Status Card -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h4 class="font-medium text-gray-900 mb-4">Status Laporan</h4>
+                <h4 class="font-medium text-gray-900 mb-4">Status Aduan</h4>
                 @php
                     $statusTimestamps = $report->getStatusTimestamps();
                     $statusSteps = [
@@ -500,7 +500,7 @@
                     @endforeach
                 </div>
 
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.status', $report) }}" class="mt-4">
                         @csrf
                         @method('PATCH')
@@ -518,13 +518,13 @@
             </div>
 
             <!-- Audit Trail Button (Admin/Manajemen Only) -->
-            @if(in_array($report->urgency, ['critical', 'high']) && (auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']) || auth()->user()->isSuperAdmin()))
+            @if(in_array($report->urgency, ['critical', 'high']) && (auth()->user()->hasAnyRole(['admin_tenant']) || auth()->user()->isSuperAdmin()))
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="font-medium text-gray-900">Audit Trail</h4>
                         <span class="bg-primary-100 text-primary-800 text-xs px-2 py-0.5 rounded-full">Secure</span>
                     </div>
-                    <p class="text-xs text-gray-500 mb-4">Lihat riwayat akses dan perubahan data sensitif laporan ini.</p>
+                    <p class="text-xs text-gray-500 mb-4">Lihat riwayat akses dan perubahan data sensitif aduan ini.</p>
                     <a href="{{ route('audit.show', $report) }}"
                         class="w-full inline-flex items-center justify-center px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors group">
                         <svg class="w-4 h-4 mr-2 text-gray-400 group-hover:text-gray-600" fill="none" stroke="currentColor"
@@ -538,7 +538,7 @@
             @endif
 
             <!-- Assignment Card (Staff Only) -->
-            @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+            @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <h4 class="font-medium text-gray-900 mb-4 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -573,7 +573,7 @@
                                     class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                     @php
                                         $staffMembers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
-                                            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+                                            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                                             ->where('id', '!=', $report->assigned_to)
                                             ->orderBy('name')
                                             ->get();
@@ -602,7 +602,7 @@
                         </form>
                     @else
                         <!-- Not Assigned - Assign Form -->
-                        <p class="text-sm text-gray-500 mb-3">Laporan belum ditugaskan</p>
+                        <p class="text-sm text-gray-500 mb-3">Aduan belum ditugaskan</p>
                         <form method="POST" action="{{ route('reports.assign', $report) }}">
                             @csrf
                             <div class="space-y-3">
@@ -612,7 +612,7 @@
                                         class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                         @php
                                             $staffMembers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
-                                                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+                                                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                                                 ->orderBy('name')
                                                 ->get();
                                         @endphp
@@ -625,7 +625,7 @@
                                 </div>
                                 <button type="submit"
                                     class="w-full px-4 py-2 bg-primary-500 text-white text-sm font-medium rounded-lg hover:bg-primary-600 transition-colors">
-                                    Tugaskan Laporan
+                                    Tugaskan Aduan
                                 </button>
                             </div>
                         </form>
@@ -650,8 +650,8 @@
                 @if($report->ai_analysis || $report->ai_summary)
                 <!-- Analysis Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Analisis Kronologi</p>
-                    <div class="text-sm text-gray-700 bg-purple-50/50 p-3 rounded-lg border border-purple-100/50">
+                    <p class="text-xs font-semibold text-gray-500 mb-2">Analisis kronologi</p>
+                    <div class="text-sm text-gray-700 bg-primary-50/60 p-3 rounded-lg border border-primary-100">
                         {!! nl2br(e($report->ai_analysis ?? $report->ai_summary)) !!}
                     </div>
                 </div>
@@ -659,7 +659,7 @@
 
                 <!-- Urgency Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Tingkat Urgensi</p>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">Tingkat urgensi</p>
                     <div class="flex items-center justify-between">
                         <span class="text-sm text-gray-600">AI Deteksi:</span>
                         @if($report->urgency === 'critical')
@@ -680,7 +680,7 @@
 
                 <!-- Sentiment Section -->
                 <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Sentimen</p>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">Sentimen</p>
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-sm text-gray-600">AI Deteksi:</span>
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
@@ -710,11 +710,11 @@
 
                 <!-- Category Section -->
                 <div class="mb-4">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Kategori</p>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">Kategori</p>
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-sm text-gray-600">AI Deteksi:</span>
                         <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-700">
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
                             {{ ucfirst($report->ai_category ?? 'Tidak terdeteksi') }}
                         </span>
                     </div>
@@ -734,12 +734,12 @@
                     @endif
                 </div>
 
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan', 'staf_kemahasiswaan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
                     <form method="POST" action="{{ route('reports.classification', $report) }}"
                         class="mt-4 pt-4 border-t border-gray-100 space-y-3">
                         @csrf
                         @method('PATCH')
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Koreksi Manual</p>
+                        <p class="text-xs font-semibold text-gray-500">Koreksi manual</p>
 
                         <div>
                             <label class="block text-sm text-gray-600 mb-1">Sentimen:</label>

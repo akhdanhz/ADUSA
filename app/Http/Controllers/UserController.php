@@ -92,7 +92,7 @@ class UserController extends Controller
             ],
             'role' => [
                 'required',
-                Rule::in(['pimpinan', 'staf_kemahasiswaan', 'dosen', 'mahasiswa']),
+                Rule::in(['staff_tenant', 'mahasiswa', 'mahasiswa']),
             ],
             'identity_number' => [
                 'nullable',
@@ -188,7 +188,7 @@ class UserController extends Controller
             ],
             'role' => [
                 'required',
-                Rule::in(['pimpinan', 'staf_kemahasiswaan', 'dosen', 'mahasiswa']),
+                Rule::in(['staff_tenant', 'mahasiswa', 'mahasiswa']),
             ],
             'identity_number' => [
                 'nullable',
@@ -273,7 +273,7 @@ class UserController extends Controller
             fputcsv($file, $columns);
             // Example rows
             fputcsv($file, ['Budi Santoso', 'budi@email.com', 'budisantoso01', 'mahasiswa', '0012345678', '081234567890']);
-            fputcsv($file, ['Rina Kusuma', 'rina@email.com', 'rinakusuma01', 'dosen', '198501012010', '089876543210']);
+            fputcsv($file, ['Rina Kusuma', 'rina@email.com', 'rinakusuma01', 'mahasiswa', '198501012010', '089876543210']);
             fclose($file);
         };
 
@@ -341,7 +341,7 @@ class UserController extends Controller
         $successCount = 0;
         $errors = [];
         $rowNumber = 1;
-        $validRoles = ['pimpinan', 'staf_kemahasiswaan', 'dosen', 'mahasiswa'];
+        $validRoles = ['staff_tenant', 'mahasiswa', 'mahasiswa'];
 
         foreach ($lines as $line) {
             $rowNumber++;

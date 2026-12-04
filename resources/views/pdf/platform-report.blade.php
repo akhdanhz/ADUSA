@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Laporan Platform ADUSA</title>
+    <title>Aduan Platform ADUSA</title>
     <style>
         body {
             font-family: 'DejaVu Sans', sans-serif;
@@ -104,7 +104,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>Laporan Platform ADUSA</h1>
+        <h1>Aduan Platform ADUSA</h1>
         <p>Tanggal: {{ date('d F Y') }}</p>
     </div>
 
@@ -130,7 +130,7 @@
                 </div>
                 <div class="stat-box">
                     <div class="value">{{ number_format($stats['total_reports']) }}</div>
-                    <div class="label">Total Laporan</div>
+                    <div class="label">Total Aduan</div>
                 </div>
                 <div class="stat-box">
                     <div class="value">{{ $stats['total_cases'] }}</div>
@@ -141,7 +141,7 @@
     </div>
 
     <div class="section">
-        <div class="section-title">Laporan per Kategori</div>
+        <div class="section-title">Aduan per Kategori</div>
         @php $totalCat = array_sum($reportsByCategory) ?: 1; @endphp
         @foreach($reportsByCategory as $category => $count)
         <div style="margin-bottom: 8px;">
@@ -165,7 +165,7 @@
                     <th>Nama Perguruan Tinggi</th>
                     <th>Kode PT</th>
                     <th>Jumlah User</th>
-                    <th>Jumlah Laporan</th>
+                    <th>Jumlah Aduan</th>
                     <th>Status</th>
                 </tr>
             </thead>
@@ -185,7 +185,7 @@
     </div>
 
     <div class="footer">
-        <p>Laporan ini digenerate secara otomatis oleh sistem ADUSA</p>
+        <p>Aduan ini digenerate secara otomatis oleh sistem ADUSA</p>
         <p>{{ date('d/m/Y H:i') }}</p>
     </div>
 </body>

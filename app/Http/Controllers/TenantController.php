@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tenant;
-use App\Models\Subscription;
-use App\Models\SubscriptionPackage;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -117,11 +115,6 @@ class TenantController extends Controller
         DB::beginTransaction();
         
         try {
-            // Get or create trial package
-            $trialPackage = SubscriptionPackage::where('is_trial', true)->first();
-            
-            // Create tenant with 7-day trial
-            $trialEndsAt = now()->addDays(7);
             $tenant = Tenant::create([
                 'name' => $validated['tenant_name'],
                 'email' => $validated['tenant_email'],
@@ -130,24 +123,7 @@ class TenantController extends Controller
                 'address' => $validated['address'] ?? null,
                 'province' => $validated['province'] ?? null,
                 'city' => $validated['city'] ?? null,
-                'subscription_status' => 'trial',
-                'trial_ends_at' => $trialEndsAt,
-                'has_used_trial' => true,
             ]);
-
-            // Create trial subscription record
-            if ($trialPackage) {
-                Subscription::create([
-                    'tenant_id' => $tenant->id,
-                    'package_id' => $trialPackage->id,
-                    'status' => 'active',
-                    'starts_at' => now(),
-                    'expires_at' => $trialEndsAt,
-                    'amount_paid' => 0,
-                    'payment_method' => 'trial',
-                    'payment_reference' => 'TRIAL-' . strtoupper(uniqid()),
-                ]);
-            }
 
             // Create admin user
             $admin = User::create([

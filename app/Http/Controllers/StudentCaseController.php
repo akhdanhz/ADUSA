@@ -51,7 +51,7 @@ class StudentCaseController extends Controller
                 // Reports about students OR no accused
                 $q->whereDoesntHave('accusedUsers')
                   ->orWhereDoesntHave('accusedUsers', function ($sub) {
-                      $sub->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
+                      $sub->whereIn('role', ['staff_tenant']);
                   });
             })
             ->whereDoesntHave('studentCases') // Not already in a case
@@ -187,7 +187,7 @@ class StudentCaseController extends Controller
             }
         }
 
-        return back()->with('success', 'Kasus berhasil ditandai selesai. Semua laporan terkait juga ditandai selesai.');
+        return back()->with('success', 'Kasus berhasil ditandai selesai. Semua aduan terkait juga ditandai selesai.');
     }
 
     /**
@@ -267,7 +267,7 @@ class StudentCaseController extends Controller
             $report->update(['status' => 'diproses']);
         }
 
-        return back()->with('success', 'Laporan berhasil ditautkan ke kasus.');
+        return back()->with('success', 'Aduan berhasil ditautkan ke kasus.');
     }
 
     /**
@@ -318,7 +318,7 @@ class StudentCaseController extends Controller
         $user = auth()->user();
 
         // Only admin and manajemen can reassign
-        if (!$user->hasAnyRole(['admin_tenant', 'pimpinan']) && !$user->isSuperAdmin()) {
+        if (!$user->hasAnyRole(['admin_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
@@ -333,7 +333,7 @@ class StudentCaseController extends Controller
         // Verify new handler is from same tenant and has appropriate role
         $newHandler = \App\Models\User::where('id', $validated['handler_id'])
             ->where('tenant_id', $studentCase->tenant_id)
-            ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+            ->whereIn('role', ['admin_tenant', 'staff_tenant'])
             ->first();
 
         if (!$newHandler) {

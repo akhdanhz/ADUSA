@@ -127,31 +127,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is pimpinan.
+     * Check if user is a tenant staff (pengelola aduan institusi).
      */
-    public function isPimpinan(): bool
+    public function isStaffTenant(): bool
     {
-        return $this->role === 'pimpinan';
-    }
-
-
-
-    /**
-     * Check if user is student affairs staff.
-     */
-    public function isStafKemahasiswaan(): bool
-    {
-        return $this->role === 'staf_kemahasiswaan';
-    }
-
-
-
-    /**
-     * Check if user is a lecturer (dosen or staf_kemahasiswaan).
-     */
-    public function isLecturer(): bool
-    {
-        return in_array($this->role, ['dosen', 'staf_kemahasiswaan']);
+        return $this->role === 'staff_tenant';
     }
 
     /**
@@ -203,9 +183,7 @@ class User extends Authenticatable
         return match($this->role) {
             'super_admin' => 'Super Admin',
             'admin_tenant' => 'Admin Perguruan Tinggi',
-            'pimpinan' => 'Manajemen Perguruan Tinggi',
-            'staf_kemahasiswaan' => 'Staf Kemahasiswaan',
-            'dosen' => 'Dosen',
+            'staff_tenant' => 'Pengelola Aduan Institusi',
             'mahasiswa' => 'Mahasiswa',
             default => 'Unknown',
         };

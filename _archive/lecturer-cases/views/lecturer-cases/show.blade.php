@@ -24,7 +24,7 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Main Content -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 min-w-0 space-y-6">
             <!-- Case Summary -->
             @if($lecturerCase->summary)
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -83,7 +83,7 @@
                             </div>
                             @if($event['type'] === 'report')
                                 <p class="text-sm text-gray-600">{{ Str::limit($event['data']->content, 150) }}</p>
-                                <a href="{{ route('reports.show', $event['data']) }}" class="text-xs text-primary-600 hover:underline mt-1 inline-block">Lihat Laporan →</a>
+                                <a href="{{ route('reports.show', $event['data']) }}" class="text-xs text-primary-600 hover:underline mt-1 inline-block">Lihat Aduan →</a>
                             @else
                                 <p class="text-sm text-gray-600">{{ $event['data']->notes }}</p>
                                 @if($event['data']->outcome)
@@ -105,7 +105,7 @@
             <!-- Link Reports -->
             @if($availableReports->count() > 0 && !$lecturerCase->isResolved())
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h4 class="font-medium text-gray-900 mb-4">Tautkan Laporan Terkait</h4>
+                <h4 class="font-medium text-gray-900 mb-4">Tautkan Aduan Terkait</h4>
                 <div class="space-y-2">
                     @foreach($availableReports->take(5) as $report)
                     <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -154,14 +154,14 @@
                         // Get accused lecturers/staff from linked reports
                         $accusedLecturers = collect();
                         foreach($lecturerCase->reports as $report) {
-                            $lecturers = $report->accusedUsers->whereIn('role', ['dosen', 'staf_kemahasiswaan']);
+                            $lecturers = $report->accusedUsers->whereIn('role', ['mahasiswa', 'staff_tenant']);
                             $accusedLecturers = $accusedLecturers->merge($lecturers);
                         }
                         $accusedLecturers = $accusedLecturers->unique('id');
                     @endphp
                     
                     @if($accusedLecturers->count() > 0)
-                    <p class="text-xs text-primary-600 mb-3">Terdeteksi dari laporan terkait:</p>
+                    <p class="text-xs text-primary-600 mb-3">Terdeteksi dari aduan terkait:</p>
                     <div class="space-y-3">
                         @foreach($accusedLecturers->take(3) as $lecturer)
                         <div class="flex items-center">
@@ -251,7 +251,7 @@
                     </div>
                 </div>
 
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'pimpinan']) || auth()->user()->isSuperAdmin())
+                @if(auth()->user()->hasAnyRole(['admin_tenant']) || auth()->user()->isSuperAdmin())
                 <div class="pt-4 border-t border-gray-100">
                     <form method="POST" action="{{ route('lecturer-cases.reassign', $lecturerCase) }}">
                         @csrf
@@ -260,7 +260,7 @@
                             <select name="handler_id" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
                                 @php
                                     $handlers = \App\Models\User::where('tenant_id', auth()->user()->tenant_id)
-                                        ->whereIn('role', ['admin_tenant', 'pimpinan'])
+                                        ->whereIn('role', ['admin_tenant'])
                                         ->where('id', '!=', $lecturerCase->handler_id)
                                         ->orderBy('name')
                                         ->get();

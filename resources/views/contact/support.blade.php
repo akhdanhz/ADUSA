@@ -21,7 +21,7 @@
     <div class="max-w-4xl mx-auto">
         <div class="grid lg:grid-cols-3 gap-8">
             <!-- Contact Form (Main) -->
-            <div class="lg:col-span-2">
+            <div class="lg:col-span-2 min-w-0">
                 <div class="card">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
                         <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -132,9 +132,7 @@ class AuthController extends Controller
         return match ($user->role) {
             'super_admin' => route('dashboard.super-admin'),
             'admin_tenant' => route('dashboard.admin-tenant'),
-            'pimpinan' => route('dashboard.pimpinan'),
-            'staf_kemahasiswaan' => route('dashboard.staf-kemahasiswaan'),
-            'dosen' => route('dashboard.dosen'),
+            'staff_tenant' => route('dashboard.staff-tenant'),
             'mahasiswa' => route('dashboard.mahasiswa'),
             default => route('dashboard'),
         };

@@ -18,12 +18,8 @@
                     <span class="font-bold text-gray-900">{{ $stats['total_users'] }}</span>
                 </div>
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                    <span class="text-gray-600">Total Laporan</span>
+                    <span class="text-gray-600">Total Aduan</span>
                     <span class="font-bold text-gray-900">{{ $stats['total_reports'] }}</span>
-                </div>
-                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                    <span class="text-gray-600">Total Pembayaran</span>
-                    <span class="font-bold text-gray-900">{{ $stats['total_payments'] }}</span>
                 </div>
                 <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                     <span class="text-gray-600">Ukuran Database</span>

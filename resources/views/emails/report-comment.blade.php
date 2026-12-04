@@ -90,13 +90,13 @@
     </div>
     
     <div class="content">
-        <p>Ada komentar baru pada laporan Anda:</p>
+        <p>Ada komentar baru pada aduan Anda:</p>
         
         <div class="card">
-            <div class="label">Judul Laporan</div>
+            <div class="label">Judul Aduan</div>
             <div class="value"><strong>{{ $report->title }}</strong></div>
             
-            <div class="label">Status Laporan</div>
+            <div class="label">Status Aduan</div>
             <div class="value">
                 @if($report->status === 'selesai')
                     <span style="color: #28a745; font-weight: 600;">Selesai</span>
@@ -123,12 +123,12 @@
         
         <center>
             <a href="{{ route('reports.show', $report) }}" class="btn">
-                Lihat Laporan Lengkap
+                Lihat Aduan Lengkap
             </a>
         </center>
         
         <p style="margin-top: 30px; color: #666; font-size: 14px;">
-            Anda menerima email ini karena ada aktivitas baru pada laporan yang Anda buat atau tangani.
+            Anda menerima email ini karena ada aktivitas baru pada aduan yang Anda buat atau tangani.
         </p>
     </div>
     

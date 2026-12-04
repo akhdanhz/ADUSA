@@ -4,11 +4,9 @@ namespace App\Services;
 
 use App\Mail\ReportSubmittedMail;
 use App\Mail\ReportStatusChangedMail;
-use App\Mail\SubscriptionExpiringMail;
 use App\Mail\WeeklyDigestMail;
 use App\Models\Report;
 use App\Models\Tenant;
-use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
@@ -23,7 +21,7 @@ class EmailService
         try {
             // Get tenant's admin and BK staff emails
             $recipients = User::where('tenant_id', $report->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'pimpinan', 'staf_kemahasiswaan'])
+                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
                 ->where('id', '!=', $report->user_id) // Don't notify the reporter
                 ->whereNotNull('email')
                 ->pluck('email')
@@ -80,37 +78,6 @@ class EmailService
         } catch (\Exception $e) {
             Log::error('Failed to send report status changed email', [
                 'report_id' => $report->id,
-                'error' => $e->getMessage()
-            ]);
-        }
-    }
-
-    /**
-     * Send subscription expiring warning emails.
-     */
-    public static function notifySubscriptionExpiring(Subscription $subscription, int $daysRemaining): void
-    {
-        try {
-            // Get tenant admin email
-            $admin = User::where('tenant_id', $subscription->tenant_id)
-                ->where('role', 'admin_tenant')
-                ->whereNotNull('email')
-                ->first();
-
-            if ($admin && $admin->email) {
-                Mail::to($admin->email)->send(
-                    new SubscriptionExpiringMail($subscription, $daysRemaining)
-                );
-
-                Log::info('Subscription expiring email sent', [
-                    'subscription_id' => $subscription->id,
-                    'days_remaining' => $daysRemaining,
-                    'recipient' => $admin->email
-                ]);
-            }
-        } catch (\Exception $e) {
-            Log::error('Failed to send subscription expiring email', [
-                'subscription_id' => $subscription->id,
                 'error' => $e->getMessage()
             ]);
         }
@@ -242,7 +209,7 @@ class EmailService
         try {
             // Send to pimpinan and admin_tenant
             $recipients = User::where('tenant_id', $report->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'pimpinan'])
+                ->whereIn('role', ['admin_tenant'])
                 ->whereNotNull('email')
                 ->pluck('email')
                 ->toArray();

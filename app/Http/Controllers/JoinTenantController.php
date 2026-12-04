@@ -24,7 +24,7 @@ class JoinTenantController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'username' => ['required', 'string', 'min:8', 'max:30', 'regex:/^[a-z0-9]+$/', 'unique:users'],
             'password' => ['required', 'confirmed', Password::min(8)],
-            'role' => ['required', Rule::in(['dosen', 'mahasiswa', 'staf_kemahasiswaan'])],
+            'role' => ['required', Rule::in(['mahasiswa', 'staff_tenant'])],
             'identity_number' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/'],
             'phone' => ['nullable', 'string', 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/'],
         ], [

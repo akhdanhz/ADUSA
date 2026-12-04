@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Syarat dan Ketentuan ADUSA - Sistem Laporan Mahasiswa Digital">
+    <meta name="description" content="Syarat dan Ketentuan ADUSA - Sistem Aduan Mahasiswa Digital">
     <title>Syarat dan Ketentuan - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .gradient-text {
@@ -114,14 +114,14 @@
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
                     <h2 class="text-2xl font-bold mb-4 text-white">2. Deskripsi Layanan</h2>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        ADUSA adalah platform berbasis web untuk manajemen laporan mahasiswa digital yang menyediakan:
+                        ADUSA adalah platform berbasis web untuk manajemen aduan mahasiswa digital yang menyediakan:
                     </p>
                     <ul class="list-disc list-inside space-y-2 text-white/80">
                         <li>Sistem pelaporan pelanggaran mahasiswa secara digital</li>
-                        <li>Dashboard analytics untuk monitoring laporan</li>
+                        <li>Dashboard analytics untuk monitoring aduan</li>
                         <li>Manajemen kasus mahasiswa dan dosen</li>
-                        <li>Notifikasi real-time untuk update status laporan</li>
-                        <li>Export data dan laporan dalam format PDF</li>
+                        <li>Notifikasi real-time untuk update status aduan</li>
+                        <li>Export data dan aduan dalam format PDF</li>
                         <li>Multi-role access control untuk berbagai pengguna</li>
                     </ul>
                 </div>
@@ -300,7 +300,7 @@
     <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500">© {{ date('Y') }} ADUSA. All rights reserved.</p>
+                <p class="text-gray-500">ï¿½ {{ date('Y') }} ADUSA. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="/privacy" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
                     <a href="/terms" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>

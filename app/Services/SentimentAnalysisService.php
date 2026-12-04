@@ -138,20 +138,20 @@ class SentimentAnalysisService
     protected function buildFullPrompt(string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di kampus Indonesia.
+Anda adalah sistem AI untuk menganalisis aduan di kampus Indonesia.
 
-Analisis laporan berikut dan berikan:
-1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti laporan. Jangan awali dengan "Laporan" atau "Tentang".
+Analisis aduan berikut dan berikan:
+1. **Judul**: Buat judul singkat (5-7 kata) yang merangkum inti aduan. Jangan awali dengan "Aduan" atau "Tentang".
 2. **Sentimen**: positif/negatif/netral
 3. **Kategori**: Pilih SATU dari: [fasilitas, akademik, sosial, keamanan, administrasi, aspirasi]
 4. **Urgency**: Tentukan tingkat urgensi:
    - **critical**: JIKA mengandung ancaman nyawa, bunuh diri, senjata tajam, narkoba, kebakaran, kekerasan fisik berat, pelecehan seksual.
    - **high**: JIKA mengandung bullying verbal parah, pencurian, perkelahian, merokok, bolos massal, kerusakan fasilitas berbahaya.
-   - **normal**: Laporan informasi biasa, saran, kehilangan barang kecil, keluhan ringan.
+   - **normal**: Aduan informasi biasa, saran, kehilangan barang kecil, keluhan ringan.
 5. **Confidence**: 0.0-1.0
 
 ---
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 ---
 
@@ -238,13 +238,13 @@ PROMPT;
     protected function buildPrompt(string $title, string $content): string
     {
         return <<<PROMPT
-Anda adalah sistem AI untuk menganalisis laporan di kampus Indonesia.
+Anda adalah sistem AI untuk menganalisis aduan di kampus Indonesia.
 
-Analisis laporan berikut dan tentukan:
-1. **Sentimen**: Apakah laporan ini bersifat positif, negatif, atau netral?
-   - positif: Laporan tentang prestasi, penghargaan, perilaku baik
-   - negatif: Laporan tentang pelanggaran, masalah, keluhan
-   - netral: Laporan informatif tanpa sentimen jelas
+Analisis aduan berikut dan tentukan:
+1. **Sentimen**: Apakah aduan ini bersifat positif, negatif, atau netral?
+   - positif: Aduan tentang prestasi, penghargaan, perilaku baik
+   - negatif: Aduan tentang pelanggaran, masalah, keluhan
+   - netral: Aduan informatif tanpa sentimen jelas
 
 2. **Kategori**: Pilih SATU kategori yang paling sesuai:
    - fasilitas: Terkait fasilitas kampus, kerusakan, kebersihan, kantin, transportasi/parkir, perpustakaan, laboratorium, jaringan/teknologi
@@ -257,7 +257,7 @@ Analisis laporan berikut dan tentukan:
 ---
 JUDUL: {$title}
 
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 ---
 
@@ -350,17 +350,17 @@ PROMPT;
     public function generateTitle(string $content): string
     {
         if (empty($this->apiKey)) {
-            return 'Laporan Baru';
+            return 'Aduan Baru';
         }
 
         try {
             $prompt = <<<PROMPT
 Anda adalah asisten admin kampus.
-Buatlah JUDUL SANGAT SINGKAT (maksimal 5-7 kata) yang merangkum isi laporan berikut.
+Buatlah JUDUL SANGAT SINGKAT (maksimal 5-7 kata) yang merangkum isi aduan berikut.
 Judul harus formal, objektif, dan langsung pada inti masalah.
-Jangan gunakan kata "Laporan" atau "Tentang" di awal.
+Jangan gunakan kata "Aduan" atau "Tentang" di awal.
 
-ISI LAPORAN:
+ISI ADUAN:
 {$content}
 
 JUDUL SINGKAT:
@@ -386,11 +386,11 @@ PROMPT;
 
             if ($response->failed()) {
                 Log::error('Gemini Title Generation Failed', ['status' => $response->status()]);
-                return 'Laporan Baru'; // Fallback
+                return 'Aduan Baru'; // Fallback
             }
 
             $result = $response->json();
-            $title = $result['candidates'][0]['content']['parts'][0]['text'] ?? 'Laporan Baru';
+            $title = $result['candidates'][0]['content']['parts'][0]['text'] ?? 'Aduan Baru';
             
             // Clean up title
             $title = trim(str_replace(['"', "'", "*"], '', $title));
@@ -400,7 +400,7 @@ PROMPT;
 
         } catch (\Throwable $e) {
             Log::error('Title Generation Error', ['error' => $e->getMessage()]);
-            return 'Laporan Baru';
+            return 'Aduan Baru';
         }
     }
 }

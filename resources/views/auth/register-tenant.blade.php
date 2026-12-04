@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Daftar Perguruan Tinggi</h1>
-        <p class="text-gray-500 mt-1 text-sm">Mulai dengan 7 hari percobaan gratis!</p>
+        <p class="text-gray-500 mt-1 text-sm">Daftarkan perguruan tinggi Anda untuk mulai mengelola aduan.</p>
     </div>
 
     {{-- Success Message --}}
@@ -50,7 +50,7 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Nama Perguruan Tinggi *</label>
                     <input type="text" name="tenant_name" value="{{ old('tenant_name') }}" required maxlength="100"
                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('tenant_name') border-danger-500 @enderror"
-                        placeholder="Universitas Negeri Sebelas Maret">
+                        placeholder="Nama Universitas / Institusi">
                     @error('tenant_name')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                 </div>
 
@@ -134,7 +134,7 @@
                         <input type="text" name="admin_username" value="{{ old('admin_username') }}" required
                             minlength="8" maxlength="30" pattern="[a-z0-9]+"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('admin_username') border-danger-500 @enderror"
-                            placeholder="adminsekolah1">
+                            placeholder="adminkampus1">
                         <p class="mt-1 text-xs text-gray-500">8-30 karakter, huruf kecil & angka</p>
                         @error('admin_username')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>

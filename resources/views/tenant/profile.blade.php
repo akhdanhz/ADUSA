@@ -6,7 +6,7 @@
 
     <div class="grid lg:grid-cols-3 gap-6">
         <!-- Tenant Info Card -->
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="lg:col-span-2 min-w-0 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <form method="POST" action="{{ route('tenant.profile.update') }}" class="space-y-5">
                 @csrf
                 @method('PUT')

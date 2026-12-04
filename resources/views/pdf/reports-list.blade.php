@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Dokumentasi Daftar Laporan</title>
+    <title>Dokumentasi Daftar Aduan</title>
     <style>
         * {
             margin: 0;
@@ -128,9 +128,9 @@
         <h1>{{ $tenant?->name ?? 'SISTEM PELAPORAN PERGURUAN TINGGI (ADUSA)' }}</h1>
         <h2>
             @if($isStaff)
-                DOKUMENTASI REKAPITULASI LAPORAN PERGURUAN TINGGI
+                DOKUMENTASI REKAPITULASI ADUAN PERGURUAN TINGGI
             @else
-                DOKUMENTASI RIWAYAT LAPORAN SAYA ({{ strtoupper($user->getRoleDisplayName()) }})
+                DOKUMENTASI RIWAYAT ADUAN SAYA ({{ strtoupper($user->getRoleDisplayName()) }})
             @endif
         </h2>
         @if($tenant?->address || $tenant?->email)
@@ -156,7 +156,7 @@
         <tr>
             <td>
                 <div class="stats-num">{{ $stats['total'] }}</div>
-                <div class="stats-lbl">Total Laporan</div>
+                <div class="stats-lbl">Total Aduan</div>
             </td>
             <td>
                 <div class="stats-num" style="color: #475569;">{{ $stats['dikirim'] }}</div>
@@ -241,7 +241,7 @@
             @empty
                 <tr>
                     <td colspan="{{ $isStaff ? 8 : 7 }}" style="text-align: center; padding: 18px; color: #64748b;">
-                        Tidak ada data laporan yang ditemukan.
+                        Tidak ada data aduan yang ditemukan.
                     </td>
                 </tr>
             @endforelse
@@ -253,3 +253,4 @@
     </div>
 </body>
 </html>
+

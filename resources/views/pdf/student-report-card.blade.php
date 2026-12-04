@@ -167,11 +167,11 @@
             <tr>
                 <td>
                     <div class="stats-number">{{ $stats['total_reports'] }}</div>
-                    <div class="stats-label">Laporan Dikirim</div>
+                    <div class="stats-label">Aduan Dikirim</div>
                 </td>
                 <td>
                     <div class="stats-number">{{ $stats['reports_about'] }}</div>
-                    <div class="stats-label">Laporan Terkait</div>
+                    <div class="stats-label">Aduan Terkait</div>
                 </td>
                 <td>
                     <div class="stats-number">{{ $stats['by_classification']['positif'] ?? 0 }}</div>
@@ -187,7 +187,7 @@
 
     @if($reportsAbout->count() > 0)
     <div class="section">
-        <div class="section-title">Riwayat Laporan Terkait Mahasiswa</div>
+        <div class="section-title">Riwayat Aduan Terkait Mahasiswa</div>
         <table class="report-table">
             <thead>
                 <tr>
@@ -216,7 +216,7 @@
         </table>
         @if($reportsAbout->count() > 15)
         <p style="margin-top: 10px; font-size: 10px; color: #666;">
-            * Menampilkan 15 dari {{ $reportsAbout->count() }} laporan
+            * Menampilkan 15 dari {{ $reportsAbout->count() }} aduan
         </p>
         @endif
     </div>

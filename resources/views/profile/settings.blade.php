@@ -26,8 +26,8 @@
                 <div class="space-y-4">
                     <label class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <div>
-                            <p class="font-medium text-gray-900 dark:text-gray-100">Notifikasi Laporan Baru</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat ada laporan baru yang perlu ditindaklanjuti</p>
+                            <p class="font-medium text-gray-900 dark:text-gray-100">Notifikasi Aduan Baru</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat ada aduan baru yang perlu ditindaklanjuti</p>
                         </div>
                         <input type="checkbox" name="email_new_report" value="1" 
                             {{ $user->getEmailPreference('new_report') ? 'checked' : '' }}
@@ -36,8 +36,8 @@
                     
                     <label class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <div>
-                            <p class="font-medium text-gray-900 dark:text-gray-100">Update Status Laporan</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat status laporan Anda berubah</p>
+                            <p class="font-medium text-gray-900 dark:text-gray-100">Update Status Aduan</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat status aduan Anda berubah</p>
                         </div>
                         <input type="checkbox" name="email_status_update" value="1"
                             {{ $user->getEmailPreference('status_update') ? 'checked' : '' }}
@@ -47,7 +47,7 @@
                     <label class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <div>
                             <p class="font-medium text-gray-900 dark:text-gray-100">Email Digest Mingguan</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima ringkasan laporan mingguan via email</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima ringkasan aduan mingguan via email</p>
                         </div>
                         <input type="checkbox" name="email_weekly_digest" value="1"
                             {{ $user->getEmailPreference('weekly_digest') ? 'checked' : '' }}
@@ -57,7 +57,7 @@
                     <label class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <div>
                             <p class="font-medium text-gray-900 dark:text-gray-100">Notifikasi Komentar</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat ada komentar baru pada laporan Anda</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Terima email saat ada komentar baru pada aduan Anda</p>
                         </div>
                         <input type="checkbox" name="email_comment_notification" value="1"
                             {{ $user->getEmailPreference('comment_notification') ? 'checked' : '' }}

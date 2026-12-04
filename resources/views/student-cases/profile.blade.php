@@ -49,11 +49,11 @@
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
             <p class="text-2xl font-bold text-gray-900">{{ $stats['total_reports'] }}</p>
-            <p class="text-xs text-gray-500">Total Laporan</p>
+            <p class="text-xs text-gray-500">Total Aduan</p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center">
             <p class="text-2xl font-bold text-red-600">{{ $stats['negative_reports'] }}</p>
-            <p class="text-xs text-gray-500">Laporan Negatif</p>
+            <p class="text-xs text-gray-500">Aduan Negatif</p>
         </div>
     </div>
 
@@ -93,7 +93,7 @@
 
         <!-- Reports Timeline -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 class="font-semibold text-gray-900 mb-4">Laporan Terkait</h3>
+            <h3 class="font-semibold text-gray-900 mb-4">Aduan Terkait</h3>
             @if($reports->count() > 0)
             <div class="space-y-3 max-h-96 overflow-y-auto">
                 @foreach($reports as $report)
@@ -113,7 +113,7 @@
             </div>
             @else
             <div class="text-center py-8 text-gray-500">
-                <p>Belum ada laporan terkait.</p>
+                <p>Belum ada aduan terkait.</p>
             </div>
             @endif
         </div>
@@ -146,9 +146,9 @@
         @endphp
         <p class="text-center text-sm text-gray-600 mt-4">
             @if($positiveCount > $negativeCount)
-            <span class="text-green-600 font-medium">Tren membaik</span> - Lebih banyak laporan positif akhir-akhir ini.
+            <span class="text-green-600 font-medium">Tren membaik</span> - Lebih banyak aduan positif akhir-akhir ini.
             @elseif($negativeCount > $positiveCount)
-            <span class="text-red-600 font-medium">Perlu perhatian</span> - Beberapa laporan negatif tercatat.
+            <span class="text-red-600 font-medium">Perlu perhatian</span> - Beberapa aduan negatif tercatat.
             @else
             <span class="text-gray-600 font-medium">→ Stabil</span> - Tidak ada perubahan signifikan.
             @endif

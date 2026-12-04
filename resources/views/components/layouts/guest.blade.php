@@ -7,37 +7,21 @@
     <title>{{ $title ?? 'Login' }} - ADUSA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 20%, #2563eb 60%, #1d4ed8 100%);
+        .auth-panel {
+            background-color: #00296b;
+            background-image: radial-gradient(circle at 85% 15%, rgba(253, 197, 0, 0.14) 0%, transparent 45%);
             position: relative;
             overflow: hidden;
-        }
-        .gradient-bg::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: 
-                radial-gradient(ellipse 40% 60% at 30% 40%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 50% 40% at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(3%, 3%) rotate(2deg); }
-            66% { transform: translate(-2%, 2%) rotate(-1deg); }
         }
     </style>
 </head>
 <body class="antialiased bg-gray-50 min-h-screen">
     <div class="min-h-screen flex">
-        <!-- Left Side - Gradient Background -->
-        <div class="hidden lg:flex lg:w-1/2 gradient-bg relative">
+        <!-- Left Side - Brand Panel -->
+        <div class="hidden lg:flex lg:w-1/2 auth-panel relative border-r border-primary-800/40">
             <div class="absolute inset-0 flex flex-col justify-center items-center p-12 text-white">
                 <!-- Logo -->
                 <div class="absolute top-8 left-8 flex items-center">
@@ -50,7 +34,7 @@
                         Selamat<br>Datang.
                     </h1>
                     <p class="text-lg text-white/80 max-w-md">
-                        Sistem manajemen laporan digital untuk perguruan tinggi modern Indonesia.
+                        Sistem manajemen aduan digital untuk perguruan tinggi modern Indonesia.
                     </p>
                 </div>
 

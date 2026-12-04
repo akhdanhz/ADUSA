@@ -16,10 +16,8 @@ return new class extends Migration
             $table->string('username', 30)->unique()->after('email');
             $table->enum('role', [
                 'super_admin',
-                'admin_tenant', 
-                'pimpinan',
-                'staf_kemahasiswaan',
-                'dosen',
+                'admin_tenant',
+                'staff_tenant',
                 'mahasiswa'
             ])->default('mahasiswa')->after('username');
             $table->string('identity_number', 20)->nullable()->after('role'); // NIP for lecturers, NIM for students

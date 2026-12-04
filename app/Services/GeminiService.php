@@ -66,11 +66,11 @@ class GeminiService
     }
 
     /**
-     * Analisis laporan pengaduan untuk mendapatkan sentimen, kategori, urgensi, dan analisis AI.
+     * Analisis aduan pengaduan untuk mendapatkan sentimen, kategori, urgensi, dan analisis AI.
      * 
      * @param string $title
      * @param string $description
-     * @param string|null $reportedAt  Waktu laporan dikirim (format: Y-m-d H:i), default sekarang
+     * @param string|null $reportedAt  Waktu aduan dikirim (format: Y-m-d H:i), default sekarang
      * @return array|null
      */
     public function analyzeReport($title, $description, $reportedAt = null): ?array
@@ -80,20 +80,20 @@ class GeminiService
             return null;
         }
 
-        // Gunakan timestamp saat laporan dikirim; fallback ke waktu sekarang
+        // Gunakan timestamp saat aduan dikirim; fallback ke waktu sekarang
         $waktuLaporan = $reportedAt ?? now()->setTimezone('Asia/Jakarta')->format('l, d F Y pukul H:i:s T');
 
-        $prompt = "Sebagai seorang analis ahli untuk Sistem Informasi Pengaduan dan Aspirasi Mahasiswa (ADUSA), tolong analisis laporan berikut:\n\n"
-                . "WAKTU LAPORAN DIKIRIM: $waktuLaporan\n"
-                . "(Gunakan waktu ini sebagai acuan kejadian apabila pelapor tidak mencantumkan keterangan waktu dalam isi laporan.)\n\n"
-                . "JUDUL LAPORAN:\n$title\n\n"
-                . "ISI LAPORAN (KRONOLOGI/KEJADIAN):\n$description\n\n"
+        $prompt = "Sebagai seorang analis ahli untuk Sistem Informasi Pengaduan dan Aspirasi Mahasiswa (ADUSA), tolong analisis aduan berikut:\n\n"
+                . "WAKTU ADUAN DIKIRIM: $waktuLaporan\n"
+                . "(Gunakan waktu ini sebagai acuan kejadian apabila pelapor tidak mencantumkan keterangan waktu dalam isi aduan.)\n\n"
+                . "JUDUL ADUAN:\n$title\n\n"
+                . "ISI ADUAN (KRONOLOGI/KEJADIAN):\n$description\n\n"
                 . "Berikan analisis komprehensif dalam format JSON murni dengan key dan value string berikut:\n"
                 . "{\n"
                 . '  "sentimen": "Pilih salah satu persis: positif, netral, atau negatif",'."\n"
                 . '  "kategori": "Pilih SALAH SATU kata persis berikut huruf kecil semua: fasilitas, akademik, sosial, keamanan, administrasi, atau aspirasi",'."\n"
-                . '  "urgensi": "Pilih salah satu persis: normal, high, atau critical. Aturan: \'normal\' untuk keluhan umum/kerusakan ringan/masalah sehari-hari (contoh: air keruh, kran bocor, lampu mati, AC kurang dingin, kursi patah, wifi lambat, sampah berserakan, keluhan kantin, parkir penuh, suara bising), \'high\' untuk mendesak/mengganggu aktivitas secara luas/risiko sedang (contoh: bullying verbal, pelecehan ringan, fasilitas utama rusak parah, mati listrik satu gedung, server down, perkelahian tanpa senjata, kecurian barang, atap bocor parah), \'critical\' HANYA untuk darurat mengancam nyawa/bencana/kriminal berat (contoh: kebakaran besar, kecelakaan parah berdarah, ada senjata tajam, pelecehan seksual berat, percobaan bunuh diri, ledakan, keracunan massal)",'."\n"
-                . '  "analisis": "Hasil analisis kronologi kejadian secara ringkas dan jelas. Sertakan waktu kejadian berdasarkan keterangan laporan atau waktu pengiriman apabila tidak ada keterangan waktu."'."\n"
+                . '  "urgensi": "Pilih salah satu persis: normal, high, atau critical. Aturan: \'normal\' untuk keluhan umum/kerusakan ringan/masalah sehari-hari (contoh: air keruh, kran bocor, lampu mati, AC kurang dingin, kursi patah, wifi lambat, sampah berserakan, keluhan kantin, parkir penuh, suara bising), \'high\' untuk mendesak/mengganggu aktivitas secara luas/risiko sedang (contoh: bullying verbal, pelecehan ringan, fasilitas utama rusak parah, mati listrik satu gedung, server down, perkelahian tanpa senjata, kecurian barang, atap bocor parah), \'critical\' HANYA untuk darurat mengancam nyawa/bencana/kriminal berat (contoh: kebakaran besar, kecelakaan parah berdarah, ada senjata tajam, pelecehan seksual berat, percobaan bunuh diri, ledakan, k   eracunan massal)",'."\n"
+                . '  "analisis": "Hasil analisis kronologi kejadian secara ringkas dan jelas. Sertakan waktu kejadian berdasarkan keterangan aduan atau waktu pengiriman apabila tidak ada keterangan waktu."'."\n"
                 . "}";
 
         // Coba model yang dikonfigurasi (misal gemini-3.8-flash), dengan fallback ke versi stabil lain jika terjadi 503 spike

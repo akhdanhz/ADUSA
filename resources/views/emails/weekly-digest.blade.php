@@ -40,7 +40,7 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-number">{{ $stats['total_reports'] ?? 0 }}</div>
-                    <div class="stat-label">Laporan Baru</div>
+                    <div class="stat-label">Aduan Baru</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">{{ $stats['completed_reports'] ?? 0 }}</div>
@@ -52,12 +52,12 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">{{ $stats['negative_reports'] ?? 0 }}</div>
-                    <div class="stat-label">Laporan Negatif</div>
+                    <div class="stat-label">Aduan Negatif</div>
                 </div>
             </div>
             
             @if($recentReports->count() > 0)
-            <div class="section-title">Laporan Terbaru</div>
+            <div class="section-title">Aduan Terbaru</div>
             @foreach($recentReports->take(5) as $report)
             <div class="report-item">
                 <div>
@@ -71,7 +71,7 @@
             
             @if(($stats['pending_reports'] ?? 0) > 0)
             <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 25px 0; border-radius: 4px;">
-                <strong>Perhatian!</strong> Ada {{ $stats['pending_reports'] }} laporan yang masih menunggu tindakan.
+                <strong>Perhatian!</strong> Ada {{ $stats['pending_reports'] }} aduan yang masih menunggu tindakan.
             </div>
             @endif
             

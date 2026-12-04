@@ -6,7 +6,7 @@
 
     <div class="grid lg:grid-cols-3 gap-8">
         <!-- Main Leaderboard -->
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-2 min-w-0">
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
                     <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Top 10 Kontributor</h2>
@@ -122,7 +122,7 @@
                             <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                         </div>
                         <p class="text-sm">Belum ada badge yang diraih.</p>
-                        <p class="text-xs mt-2">Kirim laporan untuk mulai mengumpulkan!</p>
+                        <p class="text-xs mt-2">Kirim aduan untuk mulai mengumpulkan!</p>
                     </div>
                 @endif
                 
@@ -130,16 +130,16 @@
                     <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">Cara Dapat Poin:</h4>
                     <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
                         <li class="flex items-center">
-                            <span class="text-green-500 mr-2">+10</span> Kirim Laporan
+                            <span class="text-green-500 mr-2">+10</span> Kirim Aduan
                         </li>
                         <li class="flex items-center">
-                            <span class="text-primary-500 mr-2">+5</span> Laporan Selesai
+                            <span class="text-primary-500 mr-2">+5</span> Aduan Selesai
                         </li>
                         <li class="flex items-center">
                             <span class="text-orange-500 mr-2">+2</span> Streak Harian
                         </li>
                         <li class="flex items-center">
-                            <span class="text-purple-500 mr-2">+20</span> Laporan Pertama
+                            <span class="text-purple-500 mr-2">+20</span> Aduan Pertama
                         </li>
                     </ul>
                 </div>
