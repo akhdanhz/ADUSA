@@ -415,8 +415,7 @@
 
             <!-- Page Content -->
             <main class="p-4 lg:p-8 min-w-0 w-full">
-                <!-- Toast Notifications Container -->
-                <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-3 max-w-md"></div>
+                @include('partials.toast', ['toastTopClass' => 'top-20', 'toastDynamicDuration' => true])
 
                 @if(isset($slot))
                     {{ $slot }}
@@ -502,104 +501,6 @@
                 notifMenu.classList.add('hidden');
             }
         });
-
-        // Toast Notification System
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-
-            // Clear existing toasts to prevent stacking
-            container.innerHTML = '';
-
-            // Create toast element
-            const toast = document.createElement('div');
-            toast.className = `transform translate-x-full transition-all duration-300 ease-out opacity-0`;
-            
-            // Set colors based on type
-            let bgColor, borderColor, textColor, icon;
-            if (type === 'success') {
-                bgColor = 'bg-green-600';
-                borderColor = 'border-green-700';
-                textColor = 'text-white';
-                icon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>`;
-            } else if (type === 'error') {
-                bgColor = 'bg-red-600';
-                borderColor = 'border-red-700';
-                textColor = 'text-white';
-                icon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>`;
-            } else {
-                bgColor = 'bg-primary-600';
-                borderColor = 'border-primary-700';
-                textColor = 'text-white';
-                icon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>`;
-            }
-
-            const toastId = 'toast-' + Date.now();
-            toast.innerHTML = `
-                <div class="${bgColor} ${textColor} ${borderColor} border rounded-lg shadow-lg overflow-hidden min-w-[320px] max-w-md">
-                    <div class="p-4 flex items-center gap-3">
-                        <div class="flex-shrink-0">
-                            ${icon}
-                        </div>
-                        <div class="flex-1 text-sm font-medium">
-                            ${message}
-                        </div>
-                        <button onclick="this.closest('[class*=\\'translate\\']').remove()" class="flex-shrink-0 hover:opacity-75 transition-opacity">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-                    <!-- Progress bar countdown -->
-                    <div class="h-1 bg-white/20">
-                        <div id="${toastId}-progress" class="h-full bg-white transition-all duration-100 ease-linear" style="width: 100%"></div>
-                    </div>
-                </div>
-            `;
-
-            container.appendChild(toast);
-
-            // Trigger slide-in animation
-            setTimeout(() => {
-                toast.classList.remove('translate-x-full', 'opacity-0');
-                toast.classList.add('translate-x-0', 'opacity-100');
-            }, 10);
-
-            // Determine duration based on message length
-            // Long messages (>50 chars): 12 seconds, Normal messages: 7 seconds
-            const duration = message.length > 50 ? 12000 : 7000;
-            
-            // Countdown progress bar animation
-            const progressBar = document.getElementById(`${toastId}-progress`);
-            const interval = 100; // Update every 100ms
-            const steps = duration / interval;
-            let currentStep = 0;
-
-            const countdown = setInterval(() => {
-                currentStep++;
-                const percentage = 100 - (currentStep / steps * 100);
-                if (progressBar) {
-                    progressBar.style.width = percentage + '%';
-                }
-                
-                if (currentStep >= steps) {
-                    clearInterval(countdown);
-                }
-            }, interval);
-
-            // Auto dismiss
-            setTimeout(() => {
-                clearInterval(countdown);
-                toast.classList.add('translate-x-full', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, duration);
-        }
 
         /* Multi-Language Dropdown Logic */
         function changeLanguage(langCode) {
