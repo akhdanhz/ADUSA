@@ -21,20 +21,22 @@
         setTimeout(() => toast.remove(), 260);
     }
 
-    function attachToastSwipe(toast) {
+    function attachToastInteractions(toast) {
         let startX = 0;
         let startY = 0;
         let deltaX = 0;
         let tracking = false;
         let horizontal = false;
+        let didSwipe = false;
 
         toast.addEventListener('touchstart', (e) => {
-            if (e.target.closest('button') || e.touches.length !== 1) return;
+            if (e.touches.length !== 1) return;
             startX = e.touches[0].clientX;
             startY = e.touches[0].clientY;
             deltaX = 0;
             tracking = true;
             horizontal = false;
+            didSwipe = false;
         }, { passive: true });
 
         toast.addEventListener('touchmove', (e) => {
@@ -43,8 +45,9 @@
             const dy = e.touches[0].clientY - startY;
 
             if (!horizontal) {
-                if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+                if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
                     horizontal = true;
+                    didSwipe = true;
                     toast.style.transition = 'none';
                 } else if (Math.abs(dy) > 10) {
                     tracking = false;
@@ -55,7 +58,7 @@
             if (horizontal) {
                 deltaX = dx;
                 toast.style.transform = `translateX(${deltaX}px)`;
-                toast.style.opacity = String(Math.max(0.15, 1 - Math.abs(deltaX) / 200));
+                toast.style.opacity = String(Math.max(0.15, 1 - Math.abs(deltaX) / 180));
             }
         }, { passive: true });
 
@@ -64,17 +67,25 @@
             tracking = false;
             if (!horizontal) return;
 
-            if (Math.abs(deltaX) > 75) {
+            if (Math.abs(deltaX) > 50) {
                 dismissToast(toast, deltaX >= 0 ? 1 : -1);
             } else {
                 toast.style.transition = 'transform 0.25s ease-out, opacity 0.25s ease-out';
-                toast.style.transform = 'translateX(0)';
+                toast.style.transform = 'translateX(0px)';
                 toast.style.opacity = '1';
             }
         };
 
         toast.addEventListener('touchend', finishSwipe, { passive: true });
         toast.addEventListener('touchcancel', finishSwipe, { passive: true });
+
+        toast.addEventListener('click', () => {
+            if (didSwipe) {
+                didSwipe = false;
+                return;
+            }
+            dismissToast(toast, 1);
+        });
     }
 
     // Toast Notification System
@@ -85,7 +96,11 @@
         container.innerHTML = '';
 
         const toast = document.createElement('div');
-        toast.className = 'pointer-events-auto transform translate-x-full transition-all duration-300 ease-out opacity-0 touch-pan-y select-none';
+        toast.className = 'pointer-events-auto cursor-pointer select-none';
+        toast.style.touchAction = 'pan-y';
+        toast.style.transform = 'translateX(120%)';
+        toast.style.opacity = '0';
+        toast.style.transition = 'transform 0.3s ease-out, opacity 0.3s ease-out';
 
         let bgColor, borderColor, textColor, icon;
         if (type === 'success') {
@@ -121,11 +136,6 @@
                     <div class="flex-1 text-sm font-medium">
                         ${message}
                     </div>
-                    <button type="button" onclick="dismissToast(this.closest('.pointer-events-auto'), 1)" class="flex-shrink-0 hover:opacity-75 transition-opacity p-1 -m-1" aria-label="Tutup notifikasi">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
                 </div>
                 <div class="h-1 bg-white/20">
                     <div id="${toastId}-progress" class="h-full bg-white transition-all duration-100 ease-linear" style="width: 100%"></div>
@@ -134,13 +144,15 @@
         `;
 
         container.appendChild(toast);
-        attachToastSwipe(toast);
+        attachToastInteractions(toast);
 
-        setTimeout(() => {
-            if (toast.dataset.dismissed === '1') return;
-            toast.classList.remove('translate-x-full', 'opacity-0');
-            toast.classList.add('translate-x-0', 'opacity-100');
-        }, 10);
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                if (toast.dataset.dismissed === '1') return;
+                toast.style.transform = 'translateX(0px)';
+                toast.style.opacity = '1';
+            });
+        });
 
         const dynamicDuration = {{ $toastDynamicDuration ? 'true' : 'false' }};
         const defaultDuration = {{ (int) $toastDefaultDuration }};
