@@ -99,7 +99,10 @@
                                     Terima
                                 </button>
                             </form>
-                            <form action="{{ route('users.reject', $pUser) }}" method="POST" class="inline" onsubmit="return confirm('Tolak dan hapus data pendaftar ini?')">
+                            <form action="{{ route('users.reject', $pUser) }}" method="POST" class="inline js-confirm-form"
+                                  data-confirm-title="Tolak Pendaftar"
+                                  data-confirm-message="Tolak dan hapus data pendaftar {{ $pUser->name }}?"
+                                  data-confirm-button="Ya, Tolak">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none ring-1 ring-offset-1 ring-red-500">
@@ -158,11 +161,24 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                             </svg>
                         </a>
-                        <form method="POST" action="{{ route('users.destroy', $user) }}" 
-                              onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                        <form method="POST" action="{{ route('users.reset-password', $user) }}" class="js-confirm-form"
+                              data-confirm-title="Reset Password"
+                              data-confirm-message="Reset password {{ $user->name }} ke default (Mahasiswa123!)?"
+                              data-confirm-button="Reset Password">
+                            @csrf
+                            <button type="submit" class="p-2 text-danger-600 hover:bg-danger-50 rounded-lg" title="Reset Password">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('users.destroy', $user) }}" class="js-confirm-form"
+                              data-confirm-title="Hapus Pengguna"
+                              data-confirm-message="Yakin ingin menghapus pengguna {{ $user->name }}? Tindakan ini tidak dapat dibatalkan."
+                              data-confirm-button="Ya, Hapus">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="p-2 text-danger-600 hover:bg-danger-50 rounded-lg">
+                            <button type="submit" class="p-2 text-danger-600 hover:bg-danger-50 rounded-lg" title="Hapus">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                 </svg>
@@ -248,19 +264,23 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                     </svg>
                                 </a>
-                                <form method="POST" action="{{ route('users.reset-password', $user) }}" 
-                                      onsubmit="return confirm('Reset password pengguna ini ke default (Mahasiswa123!)?')">
+                                <form method="POST" action="{{ route('users.reset-password', $user) }}" class="js-confirm-form"
+                                      data-confirm-title="Reset Password"
+                                      data-confirm-message="Reset password {{ $user->name }} ke default (Mahasiswa123!)?"
+                                      data-confirm-button="Reset Password">
                                     @csrf
                                     <button type="submit" 
-                                            class="p-2 text-secondary-600 hover:bg-secondary-50 rounded-lg transition-colors"
+                                            class="p-2 text-danger-600 hover:bg-danger-50 rounded-lg transition-colors"
                                             title="Reset Password">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11.542 16.516a1 1 0 01-.295.358l-2.545 1.543a1 1 0 01-.979-1.516l1.246-2.075a1 1 0 01.358-.295l1.767-1.728a4 4 0 004.848-6.104 2 2 0 01-3.697 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                                         </svg>
                                     </button>
                                 </form>
-                                <form method="POST" action="{{ route('users.destroy', $user) }}" 
-                                      onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                                <form method="POST" action="{{ route('users.destroy', $user) }}" class="js-confirm-form"
+                                      data-confirm-title="Hapus Pengguna"
+                                      data-confirm-message="Yakin ingin menghapus pengguna {{ $user->name }}? Tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-button="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" 
@@ -296,4 +316,73 @@
         </div>
         @endif
     </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="user-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 w-full max-w-md p-6 transform transition-all">
+            <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 id="confirm-modal-title" class="text-lg font-semibold text-gray-900">Konfirmasi</h3>
+                    <p id="confirm-modal-message" class="mt-1 text-sm text-gray-600"></p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" id="confirm-modal-cancel" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors">
+                    Batal
+                </button>
+                <button type="button" id="confirm-modal-submit" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('user-confirm-modal');
+            const titleEl = document.getElementById('confirm-modal-title');
+            const messageEl = document.getElementById('confirm-modal-message');
+            const cancelBtn = document.getElementById('confirm-modal-cancel');
+            const submitBtn = document.getElementById('confirm-modal-submit');
+            let activeForm = null;
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                activeForm = null;
+            }
+
+            document.addEventListener('submit', function (e) {
+                const form = e.target.closest('.js-confirm-form');
+                if (!form) return;
+                e.preventDefault();
+                activeForm = form;
+                titleEl.textContent = form.dataset.confirmTitle || 'Konfirmasi';
+                messageEl.textContent = form.dataset.confirmMessage || 'Yakin ingin melanjutkan?';
+                submitBtn.textContent = form.dataset.confirmButton || 'Ya, Lanjutkan';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+
+            cancelBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+            submitBtn.addEventListener('click', () => {
+                if (activeForm) {
+                    const formToSubmit = activeForm;
+                    closeModal();
+                    formToSubmit.submit();
+                }
+            });
+        })();
+    </script>
 </x-layouts.app>
