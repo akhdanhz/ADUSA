@@ -5,7 +5,7 @@
 @endphp
 
 <!-- Toast Notifications Container -->
-<div id="toast-container" class="fixed {{ $toastTopClass }} right-4 z-50 space-y-3 max-w-[calc(100vw-2rem)] sm:max-w-md pointer-events-none"></div>
+<div id="toast-container" class="fixed {{ $toastTopClass }} right-4 z-50 space-y-3 max-w-[calc(100vw-2rem)] sm:max-w-md"></div>
 
 <script>
     function dismissToast(toast, direction = 1) {
@@ -96,7 +96,8 @@
         container.innerHTML = '';
 
         const toast = document.createElement('div');
-        toast.className = 'pointer-events-auto cursor-pointer select-none';
+        toast.className = 'cursor-pointer select-none';
+        toast.style.pointerEvents = 'auto';
         toast.style.touchAction = 'pan-y';
         toast.style.transform = 'translateX(120%)';
         toast.style.opacity = '0';
@@ -154,9 +155,7 @@
             });
         });
 
-        const dynamicDuration = {{ $toastDynamicDuration ? 'true' : 'false' }};
-        const defaultDuration = {{ (int) $toastDefaultDuration }};
-        const duration = dynamicDuration && message.length > 50 ? 12000 : (dynamicDuration ? 7000 : defaultDuration);
+        const duration = 5000;
 
         const progressBar = document.getElementById(`${toastId}-progress`);
         const interval = 100;
