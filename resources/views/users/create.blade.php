@@ -15,8 +15,8 @@
                 </label>
                 <input type="text" id="name" name="name" value="{{ old('name') }}" maxlength="50" required
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('name') border-danger-500 @enderror"
-                    placeholder="Masukkan nama lengkap (huruf dan spasi saja)">
-                <p class="mt-1 text-sm text-gray-500">Maksimal 50 karakter, hanya huruf dan spasi</p>
+                    placeholder="Masukkan nama lengkap">
+                <p class="mt-1 text-sm text-gray-500">Maksimal 50 karakter</p>
                 @error('name')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
                 @enderror

@@ -66,7 +66,6 @@ class UserController extends Controller
                 'required',
                 'string',
                 'max:50',
-                'regex:/^[a-zA-Z\s]+$/', // Letters and spaces only
             ],
             'email' => [
                 'required',
@@ -106,7 +105,6 @@ class UserController extends Controller
                 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/',
             ],
         ], [
-            'name.regex' => 'Nama hanya boleh huruf dan spasi.',
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'username.min' => 'Username minimal 8 karakter.',
             'username.max' => 'Username maksimal 30 karakter.',
@@ -162,7 +160,6 @@ class UserController extends Controller
                 'required',
                 'string',
                 'max:50',
-                'regex:/^[a-zA-Z\s]+$/',
             ],
             'email' => [
                 'required',
@@ -202,7 +199,6 @@ class UserController extends Controller
                 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/',
             ],
         ], [
-            'name.regex' => 'Nama hanya boleh huruf dan spasi.',
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'identity_number.regex' => 'NIP/NIM hanya boleh angka.',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
@@ -360,8 +356,8 @@ class UserController extends Controller
             
             if (empty($data['nama'])) {
                 $rowErrors[] = 'Nama wajib diisi';
-            } elseif (!preg_match('/^[a-zA-Z\s]+$/', $data['nama'])) {
-                $rowErrors[] = 'Nama hanya boleh huruf dan spasi';
+            } elseif (mb_strlen($data['nama']) > 50) {
+                $rowErrors[] = 'Nama maksimal 50 karakter';
             }
             
             if (empty($data['email'])) {
