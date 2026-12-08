@@ -121,10 +121,6 @@
                     <div class="label">Perguruan Tinggi Aktif</div>
                 </div>
                 <div class="stat-box">
-                    <div class="value">{{ $stats['trial_tenants'] }}</div>
-                    <div class="label">Trial</div>
-                </div>
-                <div class="stat-box">
                     <div class="value">{{ number_format($stats['total_users']) }}</div>
                     <div class="label">Total User</div>
                 </div>
@@ -177,7 +173,7 @@
                     <td>{{ $tenant->institution_code ?? '-' }}</td>
                     <td>{{ $tenant->users_count }}</td>
                     <td>{{ $tenant->reports_count }}</td>
-                    <td>{{ ucfirst($tenant->subscription_status) }}</td>
+                    <td>{{ $tenant->isSuspended() ? 'Ditangguhkan' : 'Aktif' }}</td>
                 </tr>
                 @endforeach
             </tbody>

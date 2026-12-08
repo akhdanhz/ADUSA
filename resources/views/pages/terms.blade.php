@@ -168,8 +168,7 @@
                     <h2 class="text-2xl font-bold mb-4 text-white">5. Langganan dan Pembayaran</h2>
                     <h3 class="text-xl font-semibold mb-3 text-white">5.1 Paket Langganan</h3>
                     <p class="text-white/80 leading-relaxed mb-4">
-                        ADUSA menawarkan berbagai paket langganan dengan fitur dan batasan yang berbeda. 
-                        Semua paket dimulai dengan trial gratis 7 hari.
+                        ADUSA menyediakan layanan sistem pengaduan kampus dengan fitur dan kapasitas yang disesuaikan dengan kebutuhan perguruan tinggi.
                     </p>
                     <h3 class="text-xl font-semibold mb-3 text-white">5.2 Pembayaran</h3>
                     <ul class="list-disc list-inside space-y-2 text-white/80">

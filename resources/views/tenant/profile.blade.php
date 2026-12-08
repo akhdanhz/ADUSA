@@ -100,38 +100,8 @@
             </form>
         </div>
 
-        <!-- Subscription Status -->
+        <!-- Statistik Perguruan Tinggi -->
         <div class="space-y-6">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h3 class="font-semibold text-gray-900 mb-4">Status Langganan</h3>
-                
-                <div class="flex items-center mb-4">
-                    @if($tenant->subscription_status === 'active')
-                        <span class="w-3 h-3 bg-primary-500 rounded-full mr-2"></span>
-                        <span class="text-primary-700 font-medium">Aktif</span>
-                    @elseif($tenant->subscription_status === 'trial')
-                        <span class="w-3 h-3 bg-secondary-500 rounded-full mr-2"></span>
-                        <span class="text-secondary-700 font-medium">Masa Percobaan</span>
-                    @else
-                        <span class="w-3 h-3 bg-danger-500 rounded-full mr-2"></span>
-                        <span class="text-danger-700 font-medium">{{ ucfirst($tenant->subscription_status) }}</span>
-                    @endif
-                </div>
-
-                @if($tenant->trial_ends_at)
-                    <p class="text-sm text-gray-600">
-                        @if($tenant->subscription_status === 'trial')
-                            Berakhir: {{ $tenant->trial_ends_at->format('d/m/Y') }}
-                            <span class="text-gray-500">({{ $tenant->trial_ends_at->diffForHumans() }})</span>
-                        @endif
-                    </p>
-                @endif
-
-                <a href="{{ route('subscriptions.index') }}" class="mt-4 block w-full btn-secondary text-center text-sm py-2">
-                    Kelola Langganan
-                </a>
-            </div>
-
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <h3 class="font-semibold text-gray-900 mb-4">Statistik</h3>
                 <div class="space-y-3">
@@ -140,8 +110,8 @@
                         <span class="font-semibold text-gray-900">{{ $tenant->users()->count() }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-600">Dosen</span>
-                        <span class="font-semibold text-gray-900">{{ $tenant->lecturers()->count() }}</span>
+                        <span class="text-gray-600">Staff</span>
+                        <span class="font-semibold text-gray-900">{{ $tenant->staff()->count() }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600">Mahasiswa</span>
