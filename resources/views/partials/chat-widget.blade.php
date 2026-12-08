@@ -28,12 +28,43 @@
                 </svg>
             </div>
 
-            <!-- View: List -->
+            <!-- View: List + Compose -->
             <div id="view-list" class="p-4 space-y-3">
-                <div class="text-center mb-4">
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Butuh bantuan? Tim kami siap membantu Anda.</p>
-                    <a href="{{ route('contact.support') }}" class="text-xs text-primary-600 hover:text-primary-700 font-medium">Buat Tiket Baru</a>
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Butuh bantuan? Tim kami siap membantu.</p>
+                    <button type="button" id="toggle-compose-btn" onclick="toggleWidgetCompose()" class="hidden text-xs text-primary-600 hover:text-primary-700 font-semibold shrink-0">
+                        + Pesan Baru
+                    </button>
                 </div>
+
+                <!-- Inline Compose Form -->
+                <form id="widget-compose-form" onsubmit="submitWidgetNewMessage(event)" class="bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700 space-y-2.5 shadow-sm">
+                    <div>
+                        <label for="widget-type" class="block text-[11px] font-medium text-gray-600 dark:text-gray-300 mb-1">Tipe Pesan</label>
+                        <select id="widget-type" required class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-xs py-1.5 px-2.5 focus:ring-primary-500 focus:border-primary-500">
+                            <option value="support">Bantuan Teknis</option>
+                            <option value="inquiry">Pertanyaan</option>
+                            <option value="complaint">Keluhan</option>
+                            <option value="feedback">Saran & Masukan</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="widget-subject" class="block text-[11px] font-medium text-gray-600 dark:text-gray-300 mb-1">Subjek</label>
+                        <input type="text" id="widget-subject" required maxlength="200" placeholder="Judul singkat kendala/pertanyaan..." class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-xs py-1.5 px-2.5 focus:ring-primary-500 focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label for="widget-message" class="block text-[11px] font-medium text-gray-600 dark:text-gray-300 mb-1">Isi Pesan</label>
+                        <textarea id="widget-message" rows="3" required maxlength="2000" placeholder="Tulis pesan Anda di sini..." class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-xs py-1.5 px-2.5 focus:ring-primary-500 focus:border-primary-500 resize-none"></textarea>
+                    </div>
+                    <button type="submit" id="widget-compose-submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                        Kirim Pesan
+                    </button>
+                </form>
+
                 <div id="message-list-container" class="space-y-2">
                     <!-- Messages will be injected here -->
                 </div>
@@ -215,11 +246,22 @@
 
         renderMessageList(messages) {
             const container = document.getElementById('message-list-container');
+            const composeForm = document.getElementById('widget-compose-form');
+            const toggleBtn = document.getElementById('toggle-compose-btn');
+
             if (messages.length === 0) {
-                container.innerHTML = '<p class="text-xs text-center text-gray-400 py-4">Belum ada pesan.</p>';
+                composeForm.classList.remove('hidden');
+                toggleBtn.classList.add('hidden');
+                container.innerHTML = '';
                 return;
             }
-            
+
+            toggleBtn.classList.remove('hidden');
+            if (!composeForm.dataset.userToggled) {
+                composeForm.classList.add('hidden');
+                toggleBtn.textContent = '+ Pesan Baru';
+            }
+
             container.innerHTML = messages.map(msg => `
                 <div onclick="openThread(${msg.id})" class="cursor-pointer bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow relative group">
                     <div class="flex justify-between items-start mb-1">
@@ -336,6 +378,61 @@
             }
         } catch (e) {
             showToast('Gagal mengirim pesan', 'error');
+        }
+    }
+
+    function toggleWidgetCompose() {
+        const form = document.getElementById('widget-compose-form');
+        const btn = document.getElementById('toggle-compose-btn');
+        form.dataset.userToggled = '1';
+        const isHidden = form.classList.toggle('hidden');
+        btn.textContent = isHidden ? '+ Pesan Baru' : 'Tutup Form';
+    }
+
+    async function submitWidgetNewMessage(e) {
+        e.preventDefault();
+        const typeEl = document.getElementById('widget-type');
+        const subjectEl = document.getElementById('widget-subject');
+        const messageEl = document.getElementById('widget-message');
+        const submitBtn = document.getElementById('widget-compose-submit');
+
+        const payload = {
+            type: typeEl.value,
+            subject: subjectEl.value.trim(),
+            message: messageEl.value.trim(),
+        };
+
+        if (!payload.subject || !payload.message) return;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-60');
+
+        try {
+            const response = await fetch("{{ route('contact.support.submit') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+            if (response.ok && data.success) {
+                subjectEl.value = '';
+                messageEl.value = '';
+                delete document.getElementById('widget-compose-form').dataset.userToggled;
+                showToast(data.message || 'Pesan berhasil dikirim!', 'success');
+                await chatWidget.loadMessages();
+            } else {
+                showToast(data.message || 'Gagal mengirim pesan', 'error');
+            }
+        } catch (err) {
+            showToast('Gagal mengirim pesan', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-60');
         }
     }
 </script>
