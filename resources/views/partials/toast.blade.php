@@ -5,7 +5,7 @@
 @endphp
 
 <!-- Toast Notifications Container -->
-<div id="toast-container" class="fixed {{ $toastTopClass }} right-4 left-4 sm:left-auto z-50 space-y-3 sm:max-w-md pointer-events-none"></div>
+<div id="toast-container" class="fixed {{ $toastTopClass }} right-4 z-50 space-y-3 max-w-[calc(100vw-2rem)] sm:max-w-md pointer-events-none"></div>
 
 <script>
     function dismissToast(toast, direction = 1) {
