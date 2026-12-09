@@ -191,6 +191,50 @@
                             }
                         }
                     </script>
+                @elseif(auth()->id() === $report->user_id)
+                    <!-- Reporter Reply Form (Mahasiswa / Pelapor) -->
+                    <form method="POST" action="{{ route('reports.comments.store', $report) }}" enctype="multipart/form-data" class="mb-6">
+                        @csrf
+                        <input type="hidden" name="is_private" value="0">
+                        <input type="hidden" name="type" value="comment">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Balas Komentar Pengelola</label>
+                                <textarea name="content" rows="3"
+                                    placeholder="Tulis balasan atau informasi tambahan untuk pengelola..."
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 resize-none @error('content') border-red-500 @enderror">{{ old('content') }}</textarea>
+                                @error('content')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="bg-white border border-gray-200 rounded-lg p-3">
+                                <div class="flex items-center justify-between gap-3 flex-wrap">
+                                    <label for="reporter_comment_attachment" class="inline-flex items-center px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-700 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 cursor-pointer transition-colors">
+                                        <svg class="w-4 h-4 mr-1.5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                                        </svg>
+                                        Lampirkan Bukti (Opsional)
+                                    </label>
+                                    <input type="file" name="attachment" id="reporter_comment_attachment" accept=".jpg,.jpeg,.png,.webp,.pdf" class="hidden"
+                                        onchange="document.getElementById('reporterCommentAttachmentName').textContent = this.files[0] ? this.files[0].name : 'JPG, PNG, WEBP, atau PDF maks. 5MB'">
+                                    <span id="reporterCommentAttachmentName" class="text-xs text-gray-500 min-w-0 w-full sm:w-auto sm:flex-1 truncate">
+                                        JPG, PNG, WEBP, atau PDF maks. 5MB
+                                    </span>
+                                </div>
+                                @error('attachment')
+                                    <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="btn-primary text-sm py-2 px-4">
+                                    <svg class="w-4 h-4 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                    </svg>
+                                    Kirim Balasan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
                 @endif
 
                 <!-- Public Comments Timeline -->
@@ -206,8 +250,11 @@
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between mb-1">
-                                        <div class="flex items-center space-x-2">
+                                        <div class="flex items-center flex-wrap gap-2">
                                             <span class="font-medium text-gray-900 text-sm">{{ $comment->user->name }}</span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium {{ $comment->user_id === $report->user_id ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">
+                                                {{ $comment->user_id === $report->user_id ? 'Pelapor' : 'Pengelola' }}
+                                            </span>
                                             <span
                                                 class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $comment->type_color }}">
                                                 {!! $comment->type_icon !!}

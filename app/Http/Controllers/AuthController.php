@@ -111,7 +111,12 @@ class AuthController extends Controller
         // Success - reset failed attempts and login
         $user->resetFailedAttempts();
         $remember = $request->boolean('remember');
+        if ($remember) {
+            Auth::setRememberDuration(60 * 24 * 30);
+            config(['session.lifetime' => 60 * 24 * 30]);
+        }
         Auth::login($user, $remember);
+        $request->session()->regenerate();
 
         $redirect = redirect()->intended($this->getRedirectPath($user));
 

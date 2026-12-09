@@ -599,9 +599,11 @@ class ReportController extends Controller
     public function storeComment(Request $request, Report $report)
     {
         $user = auth()->user();
+        $isStaff = $user->hasAnyRole(['admin_tenant', 'staff_tenant']) || $user->isSuperAdmin();
+        $isReporter = $user->id === $report->user_id;
 
-        // Only staff can add comments
-        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
+        // Only staff/admin or the report creator can add comments
+        if (!$isStaff && !$isReporter) {
             abort(403);
         }
 
@@ -610,13 +612,13 @@ class ReportController extends Controller
             abort(403);
         }
 
-        // Determine which field to validate based on is_private
-        $isPrivate = $request->boolean('is_private');
+        // Determine which field to validate based on is_private (staff only)
+        $isPrivate = $isStaff ? $request->boolean('is_private') : false;
         $contentField = $isPrivate ? 'private_content' : 'content';
 
         $validated = $request->validate([
             $contentField => ['required', 'string', 'min:5', 'max:1000'],
-            'type' => ['required', 'in:comment,follow_up,counseling_note,action_taken'],
+            'type' => [$isStaff ? 'required' : 'nullable', 'in:comment,follow_up,counseling_note,action_taken'],
             'is_private' => ['nullable', 'boolean'],
             'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
         ], [
@@ -648,16 +650,18 @@ class ReportController extends Controller
             }
         }
 
+        $commentType = $isStaff ? $validated['type'] : 'comment';
+
         $comment = $report->comments()->create([
             'user_id' => $user->id,
             'content' => $validated[$contentField],
             'attachment_path' => $attachmentPath,
-            'type' => $validated['type'],
+            'type' => $commentType,
             'is_private' => $isPrivate,
         ]);
 
-        // Notify report creator if comment is not private
-        if (!$isPrivate && $report->user_id !== $user->id) {
+        // Notify relevant party
+        if (!$isPrivate && $isStaff && $report->user_id !== $user->id) {
             Notification::create([
                 'user_id' => $report->user_id,
                 'tenant_id' => $report->tenant_id,
@@ -666,6 +670,27 @@ class ReportController extends Controller
                 'message' => "Ada komentar baru pada aduan '{$report->title}'",
                 'data' => ['report_id' => $report->id],
             ]);
+        } elseif (!$isStaff) {
+            $recipientIds = $report->assigned_to
+                ? [$report->assigned_to]
+                : User::where('tenant_id', $report->tenant_id)
+                    ->whereIn('role', ['admin_tenant', 'staff_tenant'])
+                    ->pluck('id')
+                    ->all();
+
+            foreach ($recipientIds as $recipientId) {
+                if ($recipientId === $user->id) {
+                    continue;
+                }
+                Notification::create([
+                    'user_id' => $recipientId,
+                    'tenant_id' => $report->tenant_id,
+                    'type' => 'report_comment',
+                    'title' => 'Balasan Pelapor pada Aduan',
+                    'message' => "{$user->name} membalas komentar pada aduan '{$report->title}'",
+                    'data' => ['report_id' => $report->id],
+                ]);
+            }
         }
 
         // Send email notification
