@@ -106,7 +106,7 @@
                     </svg>
                     Komentar & Tindak Lanjut
                     @php
-                        $publicComments = $report->comments()->where('is_private', false)->with('user')->latest()->get();
+                        $publicComments = $report->comments()->where('is_private', false)->with('user')->oldest()->get();
                     @endphp
                     <span class="ml-2 bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full">
                         {{ $publicComments->count() }}
@@ -239,20 +239,22 @@
 
                 <!-- Public Comments Timeline -->
                 @if($publicComments->count() > 0)
-                    <div class="space-y-4">
+                    <div>
                         @foreach($publicComments as $comment)
                             <div class="flex space-x-3">
-                                <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center">
-                                        <span
-                                            class="text-primary-700 text-sm font-semibold">{{ strtoupper(substr($comment->user->name, 0, 1)) }}</span>
+                                <div class="flex-shrink-0 flex flex-col items-center">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center {{ $comment->user_id === $report->user_id ? 'bg-amber-100 text-amber-700' : 'bg-primary-100 text-primary-700' }}">
+                                        <span class="text-sm font-semibold">{{ strtoupper(substr($comment->user->name, 0, 1)) }}</span>
                                     </div>
+                                    @if(!$loop->last)
+                                        <div class="w-0.5 flex-1 bg-gray-200 my-1.5"></div>
+                                    @endif
                                 </div>
-                                <div class="flex-1 min-w-0">
+                                <div class="flex-1 min-w-0 {{ !$loop->last ? 'pb-5' : '' }}">
                                     <div class="flex items-center justify-between mb-1">
                                         <div class="flex items-center flex-wrap gap-2">
                                             <span class="font-medium text-gray-900 text-sm">{{ $comment->user->name }}</span>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium {{ $comment->user_id === $report->user_id ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $comment->user_id === $report->user_id ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">
                                                 {{ $comment->user_id === $report->user_id ? 'Pelapor' : 'Pengelola' }}
                                             </span>
                                             <span
