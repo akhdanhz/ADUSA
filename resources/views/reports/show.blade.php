@@ -247,10 +247,10 @@
                                         <span class="text-sm font-semibold">{{ strtoupper(substr($comment->user->name, 0, 1)) }}</span>
                                     </div>
                                     @if(!$loop->last)
-                                        <div class="w-0.5 flex-1 bg-gray-200 my-1.5"></div>
+                                        <div class="w-0.5 flex-1 bg-gray-200 my-2" style="min-height: 1.5rem;"></div>
                                     @endif
                                 </div>
-                                <div class="flex-1 min-w-0 {{ !$loop->last ? 'pb-5' : '' }}">
+                                <div class="flex-1 min-w-0 {{ !$loop->last ? 'pb-6' : '' }}" @if(!$loop->last) style="padding-bottom: 1.5rem;" @endif>
                                     <div class="flex items-center justify-between mb-1">
                                         <div class="flex items-center flex-wrap gap-2">
                                             <span class="font-medium text-gray-900 text-sm">{{ $comment->user->name }}</span>
