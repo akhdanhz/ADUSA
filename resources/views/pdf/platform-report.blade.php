@@ -128,10 +128,6 @@
                     <div class="value">{{ number_format($stats['total_reports']) }}</div>
                     <div class="label">Total Aduan</div>
                 </div>
-                <div class="stat-box">
-                    <div class="value">{{ $stats['total_cases'] }}</div>
-                    <div class="label">Kasus Mahasiswa</div>
-                </div>
             </div>
         </div>
     </div>

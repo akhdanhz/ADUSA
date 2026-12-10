@@ -190,18 +190,6 @@ Route::middleware(['auth', 'approved'])->group(function () {
 
 
 
-    // Student Cases - Staf Kemahasiswaan, Manajemen, Admin
-    Route::middleware(RoleMiddleware::class . ':admin_tenant,staff_tenant')->prefix('student-cases')->group(function () {
-        Route::get('/', [\App\Http\Controllers\StudentCaseController::class, 'index'])->name('student-cases.index');
-        Route::post('/', [\App\Http\Controllers\StudentCaseController::class, 'store'])->name('student-cases.store');
-        Route::get('/{studentCase}', [\App\Http\Controllers\StudentCaseController::class, 'show'])->name('student-cases.show');
-        Route::patch('/{studentCase}', [\App\Http\Controllers\StudentCaseController::class, 'update'])->name('student-cases.update');
-        Route::post('/{studentCase}/resolve', [\App\Http\Controllers\StudentCaseController::class, 'resolve'])->name('student-cases.resolve');
-        Route::post('/{studentCase}/follow-ups', [\App\Http\Controllers\StudentCaseController::class, 'addFollowUp'])->name('student-cases.follow-ups.store');
-        Route::post('/{studentCase}/link-report', [\App\Http\Controllers\StudentCaseController::class, 'linkReport'])->name('student-cases.link-report');
-        Route::post('/{studentCase}/reassign', [\App\Http\Controllers\StudentCaseController::class, 'reassignCase'])->name('student-cases.reassign');
-        Route::get('/student/{student}/profile', [\App\Http\Controllers\StudentCaseController::class, 'studentProfile'])->name('student-cases.student-profile');
-    });
     // Notifications
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'all'])->name('notifications.index');
     Route::post('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
@@ -225,7 +213,6 @@ Route::middleware(['auth', 'approved'])->group(function () {
 
         // New superadmin features
         Route::get('/analytics', [\App\Http\Controllers\AdminController::class, 'analytics'])->name('admin.analytics');
-        Route::get('/student-cases', [\App\Http\Controllers\AdminController::class, 'allStudentCases'])->name('admin.student-cases');
         Route::get('/export/csv/{type}', [\App\Http\Controllers\AdminController::class, 'exportCsv'])->name('admin.export.csv');
         Route::get('/export/pdf', [\App\Http\Controllers\AdminController::class, 'exportPdf'])->name('admin.export.pdf');
 

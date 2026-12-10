@@ -99,23 +99,6 @@ class Report extends Model
     }
 
     /**
-     * Get linked student cases.
-     */
-    public function studentCases(): BelongsToMany
-    {
-        return $this->belongsToMany(StudentCase::class, 'case_reports')
-            ->withTimestamps();
-    }
-
-    /**
-     * Alias for studentCases (backward compatibility).
-     */
-    public function cases(): BelongsToMany
-    {
-        return $this->studentCases();
-    }
-
-    /**
      * Get comments on this report.
      */
     public function comments(): HasMany

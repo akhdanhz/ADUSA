@@ -216,8 +216,6 @@ class AdminController extends Controller
             'total_reports' => Report::count(),
             'this_month_reports' => Report::where('created_at', '>=', $startOfMonth)->count(),
             'last_month_reports' => Report::whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])->count(),
-            'total_cases' => \App\Models\StudentCase::count(),
-            'open_cases' => \App\Models\StudentCase::where('status', 'open')->count(),
         ];
 
         // Reports by category (all tenants)
@@ -252,7 +250,6 @@ class AdminController extends Controller
             ->get()
             ->map(function ($tenant) {
                 $tenant->reports_count = Report::where('tenant_id', $tenant->id)->count();
-                $tenant->cases_count = \App\Models\StudentCase::where('tenant_id', $tenant->id)->count();
                 return $tenant;
             })
             ->sortByDesc('reports_count')
@@ -271,58 +268,6 @@ class AdminController extends Controller
             'reportsTrend',
             'topTenants',
             'recentReports'
-        ));
-    }
-
-    /**
-     * Super Admin - View all student cases across tenants.
-     */
-    public function allStudentCases(Request $request)
-    {
-        $query = \App\Models\StudentCase::with(['student', 'handler', 'tenant']);
-
-        // Filter by tenant
-        if ($request->filled('tenant_id')) {
-            $query->where('tenant_id', $request->tenant_id);
-        }
-
-        // Filter by status
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        // Filter by priority
-        if ($request->filled('priority')) {
-            $query->where('priority', $request->priority);
-        }
-
-        // Search
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('case_number', 'like', "%{$search}%")
-                  ->orWhere('title', 'like', "%{$search}%")
-                  ->orWhereHas('student', fn($q) => $q->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('tenant', fn($q) => $q->where('name', 'like', "%{$search}%"));
-            });
-        }
-
-        $cases = $query->latest()->paginate(15);
-        $tenants = Tenant::orderBy('name')->get();
-
-        // Stats
-        $totalCases = \App\Models\StudentCase::count();
-        $openCases = \App\Models\StudentCase::where('status', 'open')->count();
-        $inProgressCases = \App\Models\StudentCase::where('status', 'in_progress')->count();
-        $resolvedCases = \App\Models\StudentCase::whereIn('status', ['resolved', 'closed'])->count();
-
-        return view('admin.student-cases', compact(
-            'cases', 
-            'tenants', 
-            'totalCases', 
-            'openCases', 
-            'inProgressCases', 
-            'resolvedCases'
         ));
     }
 
@@ -375,21 +320,6 @@ class AdminController extends Controller
                         $report->created_at->format('d/m/Y H:i'),
                     ]);
                 }
-            } elseif ($type === 'cases') {
-                fputcsv($file, ['Nomor Kasus', 'Kampus', 'Mahasiswa', 'Judul', 'Prioritas', 'Status', 'Konselor', 'Tanggal']);
-                $cases = \App\Models\StudentCase::with(['student', 'handler', 'tenant'])->orderByDesc('created_at')->get();
-                foreach ($cases as $case) {
-                    fputcsv($file, [
-                        $case->case_number,
-                        $case->tenant->name ?? '-',
-                        $case->student->name ?? '-',
-                        $case->title,
-                        $case->priority_label,
-                        $case->status_label,
-                        $case->handler->name ?? '-',
-                        $case->created_at->format('d/m/Y'),
-                    ]);
-                }
             }
 
             fclose($file);
@@ -408,7 +338,6 @@ class AdminController extends Controller
             'active_tenants' => Tenant::whereNull('settings->suspended_at')->count(),
             'total_users' => User::count(),
             'total_reports' => Report::count(),
-            'total_cases' => \App\Models\StudentCase::count(),
         ];
 
         $topTenants = Tenant::withCount('users')

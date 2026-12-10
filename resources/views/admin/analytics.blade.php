@@ -63,20 +63,6 @@
                 </div>
             </div>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Kasus Mahasiswa</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ number_format($stats['total_cases']) }}</p>
-                    <p class="text-xs text-orange-600 mt-1">{{ $stats['open_cases'] }} terbuka</p>
-                </div>
-                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6 mb-6">
@@ -168,9 +154,6 @@
             </a>
             <a href="{{ route('admin.export.csv', 'reports') }}" class="btn-secondary text-sm">
                 Export Aduan (CSV)
-            </a>
-            <a href="{{ route('admin.export.csv', 'cases') }}" class="btn-secondary text-sm">
-                Export Kasus (CSV)
             </a>
             <a href="{{ route('admin.export.pdf') }}" class="btn-primary text-sm">
                 Export Aduan Platform (PDF)
