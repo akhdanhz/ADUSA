@@ -71,6 +71,17 @@
                 margin-top: 0.5rem !important;
             }
         }
+
+        /* Desktop Collapsible Sidebar */
+        @media (min-width: 1024px) {
+            body.sidebar-collapsed #sidebar {
+                transform: translateX(-100%) !important;
+                translate: -100% 0 !important;
+            }
+            body.sidebar-collapsed #main-content {
+                margin-left: 0 !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased bg-gray-100 overflow-x-hidden" data-user-role="{{ auth()->user()->role }}">
@@ -218,33 +229,35 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 min-w-0 lg:ml-64 overflow-x-hidden">
+        <div id="main-content" class="flex-1 min-w-0 lg:ml-64 overflow-x-hidden" style="transition: margin-left 0.3s ease-in-out;">
             <!-- Top Header -->
             <header class="sticky top-0 z-40 bg-white border-b border-gray-200 h-16">
                 <div class="flex items-center justify-between h-full px-4 lg:px-8">
-                    <!-- Mobile Menu Button -->
-                    <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
+                    <div class="flex items-center space-x-3">
+                        <!-- Sidebar Toggle (Mobile & Desktop) -->
+                        <button id="sidebar-toggle" type="button" class="p-2 text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors" title="Buka/Tutup Sidebar" aria-label="Buka/Tutup Sidebar">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
 
-                    <!-- Breadcrumb -->
-                    <nav class="hidden sm:flex items-center space-x-2 text-sm">
-                        <a href="{{ route('dashboard') }}" class="text-gray-500 hover:text-gray-700">Dashboard</a>
-                        @if(isset($breadcrumbs))
-                            @foreach($breadcrumbs as $crumb)
-                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                                </svg>
-                                @if($loop->last)
-                                    <span class="text-gray-900 font-medium">{{ $crumb['label'] }}</span>
-                                @else
-                                    <a href="{{ $crumb['url'] }}" class="text-gray-500 hover:text-gray-700">{{ $crumb['label'] }}</a>
-                                @endif
-                            @endforeach
-                        @endif
-                    </nav>
+                        <!-- Breadcrumb -->
+                        <nav class="hidden sm:flex items-center space-x-2 text-sm">
+                            <a href="{{ route('dashboard') }}" class="text-gray-500 hover:text-gray-700">Dashboard</a>
+                            @if(isset($breadcrumbs))
+                                @foreach($breadcrumbs as $crumb)
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                    @if($loop->last)
+                                        <span class="text-gray-900 font-medium">{{ $crumb['label'] }}</span>
+                                    @else
+                                        <a href="{{ $crumb['url'] }}" class="text-gray-500 hover:text-gray-700">{{ $crumb['label'] }}</a>
+                                    @endif
+                                @endforeach
+                            @endif
+                        </nav>
+                    </div>
 
                     <!-- Right Side -->
                     <div class="flex items-center space-x-4">
@@ -406,10 +419,20 @@
     <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
     <script>
-        // Sidebar toggle
+        // Restore desktop sidebar state
+        if (window.innerWidth >= 1024 && localStorage.getItem('sidebar_collapsed') === '1') {
+            document.body.classList.add('sidebar-collapsed');
+        }
+
+        // Sidebar toggle (Desktop & Mobile)
         document.getElementById('sidebar-toggle')?.addEventListener('click', function() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+            if (window.innerWidth >= 1024) {
+                const collapsed = document.body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('sidebar_collapsed', collapsed ? '1' : '0');
+            } else {
+                document.getElementById('sidebar').classList.toggle('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.toggle('hidden');
+            }
         });
 
         function closeSidebar() {
