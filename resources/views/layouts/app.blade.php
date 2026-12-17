@@ -72,14 +72,44 @@
             }
         }
 
-        /* Desktop Collapsible Sidebar */
+        /* Desktop Mini-Sidebar (Icon-only Collapse) */
         @media (min-width: 1024px) {
+            #sidebar {
+                transition: width 0.25s ease-in-out, transform 0.3s ease-in-out;
+            }
             body.sidebar-collapsed #sidebar {
-                transform: translateX(-100%) !important;
-                translate: -100% 0 !important;
+                width: 5rem !important;
             }
             body.sidebar-collapsed #main-content {
-                margin-left: 0 !important;
+                margin-left: 5rem !important;
+            }
+            body.sidebar-collapsed #sidebar .sidebar-logo-wrap {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                justify-content: center !important;
+            }
+            body.sidebar-collapsed #sidebar .sidebar-logo-full {
+                display: none !important;
+            }
+            body.sidebar-collapsed #sidebar .sidebar-logo-icon {
+                display: block !important;
+            }
+            body.sidebar-collapsed #sidebar nav {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            body.sidebar-collapsed #sidebar nav a {
+                justify-content: center !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            body.sidebar-collapsed #sidebar nav a svg {
+                margin-right: 0 !important;
+            }
+            body.sidebar-collapsed #sidebar .sidebar-label,
+            body.sidebar-collapsed #sidebar .sidebar-section-title,
+            body.sidebar-collapsed #sidebar .sidebar-badge {
+                display: none !important;
             }
         }
     </style>
@@ -90,9 +120,10 @@
         <!-- Sidebar -->
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gray-900 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col">
             <!-- Logo -->
-            <div class="h-16 flex items-center px-6 border-b border-gray-800 flex-shrink-0">
-                <a href="/" class="flex items-center">
-                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-9">
+            <div class="sidebar-logo-wrap h-16 flex items-center px-6 border-b border-gray-800 flex-shrink-0">
+                <a href="/" class="flex items-center" title="ADUSA">
+                    <img src="{{ asset('assets/images/logo-adusa.png') }}" alt="ADUSA logo" class="h-9 sidebar-logo-full">
+                    <img src="{{ asset('icon-adusa.png') }}" alt="ADUSA" class="h-9 w-9 object-contain sidebar-logo-icon hidden">
                 </a>
             </div>
 
@@ -101,85 +132,85 @@
             <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
                 <div class="space-y-1">
                     <!-- Dashboard - Always accessible -->
-                    <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('dashboard*') ? 'bg-gray-800 text-white' : '' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('dashboard') }}" title="Dashboard" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('dashboard*') ? 'bg-gray-800 text-white' : '' }}">
+                        <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
-                        Dashboard
+                        <span class="sidebar-label truncate">Dashboard</span>
                     </a>
 
                     <!-- Reports -->
-                    <a href="{{ route('reports.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('reports*') ? 'bg-gray-800 text-white' : '' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('reports.index') }}" title="Aduan" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('reports*') ? 'bg-gray-800 text-white' : '' }}">
+                        <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
-                        Aduan
+                        <span class="sidebar-label truncate">Aduan</span>
                     </a>
 
                     @if(auth()->user()->hasAnyRole(['admin_tenant']))
                     <!-- User Management -->
-                    <a href="{{ route('users.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('users*') ? 'bg-gray-800 text-white' : '' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('users.index') }}" title="Kelola Pengguna" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('users*') ? 'bg-gray-800 text-white' : '' }}">
+                        <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
-                        Kelola Pengguna
+                        <span class="sidebar-label truncate">Kelola Pengguna</span>
                     </a>
                     @endif
 
                     @if(auth()->user()->hasAnyRole(['admin_tenant']))
                     <!-- Analytics -->
-                    <a href="{{ route('analytics.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('analytics.index') }}" title="Analitik" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                        <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
-                        Analitik
+                        <span class="sidebar-label truncate">Analitik</span>
                     </a>
                     @endif
 
                     @if(auth()->user()->isSuperAdmin())
                     <!-- Super Admin Menu -->
                     <div class="pt-4 mt-4 border-t border-gray-800">
-                        <p class="px-4 text-xs font-semibold text-gray-400 mb-2">Admin Sistem</p>
+                        <p class="sidebar-section-title px-4 text-xs font-semibold text-gray-400 mb-2">Admin Sistem</p>
                         
-                        <a href="{{ route('admin.analytics') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('admin.analytics') }}" title="Analytics Platform" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                             </svg>
-                            Analytics Platform
+                            <span class="sidebar-label truncate">Analytics Platform</span>
                         </a>
 
-                        <a href="{{ route('admin.tenants') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('admin.tenants') }}" title="Semua Perguruan Tinggi" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                             </svg>
-                            Semua Perguruan Tinggi
+                            <span class="sidebar-label truncate">Semua Perguruan Tinggi</span>
                         </a>
 
-                        <a href="{{ route('admin.messages') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('admin.messages') }}" title="Pesan Masuk" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
-                            Pesan Masuk
+                            <span class="sidebar-label truncate">Pesan Masuk</span>
                             @php
                                 $unreadMsgCount = \App\Models\ContactMessage::where('status', 'unread')->count();
                             @endphp
                             @if($unreadMsgCount > 0)
-                                <span class="ml-auto bg-red-500 text-white text-xs rounded-full px-2 py-0.5">{{ $unreadMsgCount }}</span>
+                                <span class="sidebar-badge ml-auto bg-red-500 text-white text-xs rounded-full px-2 py-0.5">{{ $unreadMsgCount }}</span>
                             @endif
                         </a>
 
-                        <a href="{{ route('admin.audit-logs') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('admin.audit-logs') }}" title="Audit Log" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                             </svg>
-                            Audit Log
+                            <span class="sidebar-label truncate">Audit Log</span>
                         </a>
 
-                        <a href="{{ route('admin.backup') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('admin.backup') }}" title="Backup & Keamanan" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
                             </svg>
-                            Backup & Keamanan
+                            <span class="sidebar-label truncate">Backup & Keamanan</span>
                         </a>
                     </div>
                     @endif
@@ -187,28 +218,28 @@
                     @if(auth()->user()->isAdminTenant())
                     <!-- Perguruan Tinggi Admin Menu -->
                     <div class="pt-4 mt-4 border-t border-gray-800">
-                        <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Pengaturan</p>
+                        <p class="sidebar-section-title px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Pengaturan</p>
                         
-                        <a href="{{ route('tenant.profile') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('tenant.profile') }}" title="Profil Perguruan Tinggi" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                             </svg>
-                            Profil Perguruan Tinggi
+                            <span class="sidebar-label truncate">Profil Perguruan Tinggi</span>
                         </a>
 
-                        <a href="{{ route('settings.auto-assignment') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('settings.auto-assignment*') ? 'bg-gray-800 text-white' : '' }}">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('settings.auto-assignment') }}" title="Auto-Assignment" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('settings.auto-assignment*') ? 'bg-gray-800 text-white' : '' }}">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
-                            Auto-Assignment
+                            <span class="sidebar-label truncate">Auto-Assignment</span>
                         </a>
 
-                        <a href="{{ route('contact.support') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('contact.support') }}" title="Hubungi Support" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
                             </svg>
-                            Hubungi Support
+                            <span class="sidebar-label truncate">Hubungi Support</span>
                         </a>
                     </div>
                     @endif
@@ -216,11 +247,11 @@
                     @if(auth()->user()->hasAnyRole(['admin_tenant']))
                     <!-- Audit Logs (Admin & Manajemen) -->
                     <div class="pt-4 mt-4 border-t border-gray-800">
-                        <a href="{{ route('audit.index') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('audit.*') ? 'bg-gray-800 text-white' : '' }}">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('audit.index') }}" title="Audit Trail" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('audit.*') ? 'bg-gray-800 text-white' : '' }}">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
-                            Audit Trail
+                            <span class="sidebar-label truncate">Audit Trail</span>
                         </a>
                     </div>
                     @endif
