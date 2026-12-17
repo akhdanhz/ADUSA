@@ -140,8 +140,6 @@ Route::middleware(['auth', 'approved'])->group(function () {
         ->name('reports.reanalyze');
     Route::patch('/reports/{report}/status', [\App\Http\Controllers\ReportController::class, 'updateStatus'])
         ->name('reports.status');
-    Route::patch('/reports/{report}/classification', [\App\Http\Controllers\ReportController::class, 'updateClassification'])
-        ->name('reports.classification');
     Route::post('/reports/{report}/comments', [\App\Http\Controllers\ReportController::class, 'storeComment'])
         ->name('reports.comments.store');
     Route::post('/reports/{report}/assign', [\App\Http\Controllers\ReportController::class, 'assignReport'])

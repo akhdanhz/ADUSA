@@ -476,51 +476,6 @@ class ReportController extends Controller
     }
 
     /**
-     * Update classification and/or category (manual correction - human-in-the-loop).
-     */
-    public function updateClassification(Request $request, Report $report)
-    {
-        $user = auth()->user();
-
-        if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
-            abort(403);
-        }
-
-        if ($user->tenant_id !== $report->tenant_id && !$user->isSuperAdmin()) {
-            abort(403);
-        }
-
-        $validated = $request->validate([
-            'manual_sentiment' => ['nullable', Rule::in(['positif', 'negatif', 'netral'])],
-            'manual_category' => [
-                'nullable',
-                Rule::in(\App\Models\Report::CATEGORIES)
-            ],
-        ]);
-
-        $updates = [];
-        $messages = [];
-
-        if (!empty($validated['manual_sentiment'])) {
-            $updates['manual_sentiment'] = $validated['manual_sentiment'];
-            $messages[] = 'Klasifikasi';
-        }
-
-        if (!empty($validated['manual_category'])) {
-            $updates['manual_category'] = $validated['manual_category'];
-            $messages[] = 'Kategori';
-        }
-
-        if (empty($updates)) {
-            return back()->with('error', 'Tidak ada perubahan yang dilakukan.');
-        }
-
-        $report->update($updates);
-
-        return back()->with('success', implode(' dan ', $messages) . ' berhasil dikoreksi.');
-    }
-
-    /**
      * Delete a report.
      */
     public function destroy(Report $report)

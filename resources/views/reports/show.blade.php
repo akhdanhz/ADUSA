@@ -739,91 +739,19 @@
                             {{ ucfirst($report->ai_sentiment ?? 'Netral') }}
                         </span>
                     </div>
-
-                    @if($report->manual_sentiment)
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Koreksi Manual:</span>
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
-                                @if($report->manual_sentiment === 'positif') bg-green-100 text-green-700
-                                @elseif($report->manual_sentiment === 'negatif') bg-red-100 text-red-700
-                                @else bg-gray-100 text-gray-700 @endif">
-                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
-                                </svg>
-                                {{ ucfirst($report->manual_sentiment) }}
-                            </span>
-                        </div>
-                    @endif
                 </div>
 
                 <!-- Category Section -->
-                <div class="mb-4">
+                <div>
                     <p class="text-xs font-semibold text-gray-500 mb-2">Kategori</p>
-                    <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center justify-between">
                         <span class="text-sm text-gray-600">AI Deteksi:</span>
                         <span
                             class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
                             {{ ucfirst($report->ai_category ?? 'Tidak terdeteksi') }}
                         </span>
                     </div>
-
-                    @if($report->manual_category)
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Koreksi Manual:</span>
-                            <span
-                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
-                                </svg>
-                                {{ ucfirst($report->manual_category) }}
-                            </span>
-                        </div>
-                    @endif
                 </div>
-
-                @if(auth()->user()->hasAnyRole(['admin_tenant', 'staff_tenant']) || auth()->user()->isSuperAdmin())
-                    <form method="POST" action="{{ route('reports.classification', $report) }}"
-                        class="mt-4 pt-4 border-t border-gray-100 space-y-3">
-                        @csrf
-                        @method('PATCH')
-                        <p class="text-xs font-semibold text-gray-500">Koreksi manual</p>
-
-                        <div>
-                            <label class="block text-sm text-gray-600 mb-1">Sentimen:</label>
-                            <select name="manual_sentiment"
-                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
-                                <option value="">-- Biarkan --</option>
-                                <option value="positif" {{ $report->manual_sentiment === 'positif' ? 'selected' : '' }}>
-                                    Positif</option>
-                                <option value="negatif" {{ $report->manual_sentiment === 'negatif' ? 'selected' : '' }}>
-                                    Negatif</option>
-                                <option value="netral" {{ $report->manual_sentiment === 'netral' ? 'selected' : '' }}>
-                                    Netral</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm text-gray-600 mb-1">Kategori:</label>
-                            <select name="manual_category"
-                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-500">
-                                <option value="">-- Biarkan --</option>
-                                <option value="fasilitas" {{ $report->manual_category === 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
-                                <option value="akademik" {{ $report->manual_category === 'akademik' ? 'selected' : '' }}>Akademik</option>
-                                <option value="sosial" {{ $report->manual_category === 'sosial' ? 'selected' : '' }}>Sosial</option>
-                                <option value="keamanan" {{ $report->manual_category === 'keamanan' ? 'selected' : '' }}>Keamanan</option>
-                                <option value="administrasi" {{ $report->manual_category === 'administrasi' ? 'selected' : '' }}>Administrasi</option>
-                                <option value="aspirasi" {{ $report->manual_category === 'aspirasi' ? 'selected' : '' }}>Aspirasi</option>
-                            </select>
-                        </div>
-
-                        <button type="submit"
-                            class="w-full px-4 py-2 bg-primary-500 text-white text-sm font-medium rounded-lg hover:bg-primary-600 transition-colors">
-                            Simpan Koreksi
-                        </button>
-                    </form>
-                @endif
             </div>
 
             <!-- Reporter Info -->
