@@ -35,7 +35,7 @@ class SentimentAnalysisService
         try {
             $prompt = $this->buildPrompt($title, $content);
             
-            $response = Http::withHeaders([
+            $response = Http::withOptions(['force_ip_resolve' => 'v4'])->connectTimeout(10)->withHeaders([
                 'Content-Type' => 'application/json',
             ])
             ->timeout(30)
@@ -92,7 +92,7 @@ class SentimentAnalysisService
         try {
             $prompt = $this->buildFullPrompt($content);
             
-            $response = Http::withHeaders([
+            $response = Http::withOptions(['force_ip_resolve' => 'v4'])->connectTimeout(10)->withHeaders([
                 'Content-Type' => 'application/json',
             ])
             ->timeout(30)
@@ -366,7 +366,7 @@ ISI ADUAN:
 JUDUL SINGKAT:
 PROMPT;
 
-            $response = Http::withHeaders([
+            $response = Http::withOptions(['force_ip_resolve' => 'v4'])->connectTimeout(10)->withHeaders([
                 'Content-Type' => 'application/json',
             ])
             ->timeout(15) // Fast timeout for title

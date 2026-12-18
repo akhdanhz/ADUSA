@@ -32,13 +32,13 @@ class GeminiService
             throw new Exception('Gemini API Key belum diatur di .env');
         }
 
-        $modelsToTry = array_unique([$this->model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
+        $modelsToTry = array_unique(array_filter([$this->model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite']));
 
         foreach ($modelsToTry as $model) {
             try {
                 $url = $this->baseUrl . $model . ':generateContent?key=' . $this->apiKey;
 
-                $response = Http::timeout(25)->withHeaders([
+                $response = Http::timeout(25)->connectTimeout(10)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
                     'Content-Type' => 'application/json',
                 ])->post($url, [
                     'contents' => [
@@ -97,13 +97,13 @@ class GeminiService
                 . "}";
 
         // Coba model yang dikonfigurasi (misal gemini-3.8-flash), dengan fallback ke versi stabil lain jika terjadi 503 spike
-        $modelsToTry = array_unique([$this->model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
+        $modelsToTry = array_unique(array_filter([$this->model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite']));
 
         foreach ($modelsToTry as $m) {
             try {
                 $url = $this->baseUrl . $m . ':generateContent?key=' . $this->apiKey;
 
-                $response = Http::timeout(30)->withHeaders([
+                $response = Http::timeout(30)->connectTimeout(10)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
                     'Content-Type' => 'application/json',
                 ])->post($url, [
                     'contents' => [
