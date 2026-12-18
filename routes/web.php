@@ -136,6 +136,8 @@ Route::middleware(['auth', 'approved'])->group(function () {
         ->name('reports.detail.export-pdf');
     Route::resource('reports', \App\Http\Controllers\ReportController::class)
         ->except(['edit', 'update']);
+    Route::get('/reports/{report}/ai-status', [\App\Http\Controllers\ReportController::class, 'aiStatus'])
+        ->name('reports.ai-status');
     Route::post('/reports/{report}/reanalyze', [\App\Http\Controllers\ReportController::class, 'reanalyze'])
         ->name('reports.reanalyze');
     Route::patch('/reports/{report}/status', [\App\Http\Controllers\ReportController::class, 'updateStatus'])

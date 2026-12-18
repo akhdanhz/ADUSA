@@ -222,42 +222,8 @@ class ReportController extends Controller
         $title = $validated['title'];
         $content = $validated['content'];
 
-        // Use Google Gemini AI for FULL analysis (sentimen, kategori, urgensi, ringkasan, analisis)
-        $aiResult = null;
-        try {
-            $aiResult = $this->geminiService->analyzeReport($title, $content);
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('GeminiService analyzeReport error: ' . $e->getMessage());
-        }
-
-        if ($aiResult) {
-            $aiSentiment = strtolower($aiResult['sentimen'] ?? 'netral');
-            $aiCategory = strtolower($aiResult['kategori'] ?? 'aspirasi');
-            $aiUrgency = strtolower($aiResult['urgensi'] ?? 'normal');
-            $aiAnalysis = $aiResult['analisis'] ?? $aiResult['ringkasan'] ?? null;
-            $aiSummary = $aiResult['ringkasan'] ?? $aiAnalysis;
-        } else {
-            // Fallback to legacy sentimentService
-            $fallback = $this->sentimentService->analyzeReportFull($content);
-            $aiSentiment = strtolower($fallback['sentiment'] ?? 'netral');
-            $aiCategory = strtolower($fallback['category'] ?? 'aspirasi');
-            $aiUrgency = strtolower($fallback['urgency'] ?? 'normal');
-            $aiSummary = null;
-            $aiAnalysis = null;
-        }
-
-        // Validate sentiment
-        if (!in_array($aiSentiment, ['positif', 'negatif', 'netral'])) {
-            $aiSentiment = 'netral';
-        }
-        // Validate urgency
-        if (!in_array($aiUrgency, ['normal', 'high', 'critical'])) {
-            $aiUrgency = 'normal';
-        }
-
-        // Use user-selected category or fallback to AI-suggested category
         $userCategory = $validated['category'] ?? null;
-        $finalCategory = $userCategory ?? $aiCategory;
+        $initialCategory = $userCategory ?? 'aspirasi';
 
         $report = Report::create([
             'tenant_id' => $user->tenant_id,
@@ -265,14 +231,14 @@ class ReportController extends Controller
             'reported_user_id' => $reportedUserId,
             'title' => $title,
             'content' => $content,
-            'category' => $finalCategory,
+            'category' => $initialCategory,
             'attachment_path' => $attachmentPath,
-            'ai_sentiment' => $aiSentiment,
-            'ai_category' => $aiCategory,
-            'ai_summary' => $aiSummary,
-            'ai_analysis' => $aiAnalysis,
-            'ai_urgency' => $aiUrgency,
-            'urgency' => $aiUrgency,
+            'ai_sentiment' => null,
+            'ai_category' => null,
+            'ai_summary' => null,
+            'ai_analysis' => null,
+            'ai_urgency' => null,
+            'urgency' => 'normal',
             'status' => 'dikirim',
             'is_anonymous' => $validated['is_anonymous'] ?? false,
             'device_fingerprint' => $validated['device_fingerprint'] ?? null,
@@ -283,78 +249,12 @@ class ReportController extends Controller
             AnonymousReportLimit::incrementCount($deviceFingerprint, $request->ip());
         }
 
-
         // Attach accused users (multi-accused support)
         if (!empty($accusedUserIds)) {
             $report->accusedUsers()->sync($accusedUserIds);
         }
 
-        // Auto-assign based on category (if configured)
-        $autoAssignedUser = CategoryAssignment::getAssignedUser($user->tenant_id, $finalCategory);
-
-        // IMPORTANT: Check if assigned user can actually handle this report
-        // staf_kemahasiswaan cannot handle reports about lecturers/staff
-        if ($autoAssignedUser && $autoAssignedUser->role === 'staff_tenant' && !empty($accusedUserIds)) {
-            $hasLecturerAccused = User::whereIn('id', $accusedUserIds)
-                ->whereIn('role', ['staff_tenant'])
-                ->exists();
-
-            if ($hasLecturerAccused) {
-                // Don't auto-assign to staf_kemahasiswaan, let manajemen/admin handle
-                $autoAssignedUser = null;
-            }
-        }
-
-        if ($autoAssignedUser) {
-            $report->update(['assigned_to' => $autoAssignedUser->id]);
-
-            // Notify assigned user
-            Notification::create([
-                'user_id' => $autoAssignedUser->id,
-                'tenant_id' => $report->tenant_id,
-                'type' => 'report_assigned',
-                'title' => 'Aduan Ditugaskan (Auto)',
-                'message' => "Anda ditugaskan untuk menangani aduan '{$report->title}' (kategori: {$finalCategory})",
-                'data' => ['report_id' => $report->id],
-            ]);
-
-            // Send email notification
-            EmailService::notifyReportAssigned($report, $autoAssignedUser);
-        }
-
-        // Audit log for critical/high reports
-        if (ReportAuditLog::shouldAudit($report)) {
-            ReportAuditLog::logAction(
-                $report,
-                $user,
-                'created',
-                'Report created with urgency: ' . $report->urgency,
-                [
-                    'category' => $finalCategory,
-                    'urgency' => $report->urgency,
-                    'is_anonymous' => $report->is_anonymous,
-                    'auto_assigned' => $autoAssignedUser ? true : false,
-                ]
-            );
-        }
-
-        // Send email notifications for CRITICAL reports (with rate limiting)
-        if ($report->urgency === 'critical') {
-            // Get admins
-            $admins = \App\Models\User::where('tenant_id', $user->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
-                ->whereNotNull('email')
-                ->get();
-
-            // Dispatch job with staggered delays (2 seconds between emails to be safe with Resend)
-            foreach ($admins as $index => $admin) {
-                // Delay: 0s, 2s, 4s, 6s...
-                $delay = $index * 2;
-                \App\Jobs\SendCriticalReportEmail::dispatch($report, $admin, $delay);
-            }
-        }
-
-        // Send notifications to tenant admins and staf_kemahasiswaan
+        // Send notifications to tenant admins and staff
         Notification::notifyReportSubmitted($report);
 
         // Send email notifications
@@ -371,8 +271,15 @@ class ReportController extends Controller
             $gamification->awardPoints($user, 'report_submitted', $report);
         }
 
-        return redirect()->route('reports.show', $report)
-            ->with('success', 'Aduan berhasil dikirim.');
+        // Run Gemini AI analysis, auto-assignment, audit log & critical alerts after response
+        \App\Jobs\AnalyzeReportWithAi::dispatchAfterResponse(
+            $report->id,
+            $userCategory === null,
+            $accusedUserIds
+        );
+
+        return redirect()->route('reports.index')
+            ->with('success', 'Aduan berhasil dikirim. Analisis AI sedang diproses.');
     }
 
     /**
@@ -725,6 +632,33 @@ class ReportController extends Controller
         $report->update(['assigned_to' => null]);
 
         return back()->with('success', 'Penugasan aduan berhasil dihapus.');
+    }
+
+    /**
+     * Return AI analysis status for skeleton loading polling.
+     */
+    public function aiStatus(Report $report)
+    {
+        $user = auth()->user();
+
+        if (!$user->isSuperAdmin()) {
+            if ($user->tenant_id !== $report->tenant_id) {
+                abort(403);
+            }
+            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
+                abort(403);
+            }
+        }
+
+        $ready = $report->ai_sentiment !== null || $report->ai_analysis !== null || $report->ai_summary !== null;
+
+        return response()->json([
+            'ready' => $ready,
+            'ai_analysis' => $report->ai_analysis ?? $report->ai_summary,
+            'urgency' => $report->urgency ?? 'normal',
+            'ai_sentiment' => $report->ai_sentiment ?? 'netral',
+            'ai_category' => $report->ai_category ?? 'Tidak terdeteksi',
+        ]);
     }
 
     /**

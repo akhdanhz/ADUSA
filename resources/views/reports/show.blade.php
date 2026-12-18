@@ -687,7 +687,10 @@
             @endif
 
             <!-- Classification Card -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            @php
+                $aiReady = $report->ai_sentiment !== null || $report->ai_analysis !== null || $report->ai_summary !== null;
+            @endphp
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6" id="ai-analysis-card">
                 <h4 class="font-medium text-gray-900 mb-4 flex items-center gap-2">
                     <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -696,63 +699,136 @@
                     Analisis AI
                 </h4>
 
-                @if($report->ai_analysis || $report->ai_summary)
-                <!-- Analysis Section -->
-                <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-semibold text-gray-500 mb-2">Analisis kronologi</p>
-                    <div class="text-sm text-gray-700 bg-primary-50/60 p-3 rounded-lg border border-primary-100">
-                        {!! nl2br(e($report->ai_analysis ?? $report->ai_summary)) !!}
+                <!-- Skeleton Loading State (while AI is processing) -->
+                <div id="ai-analysis-skeleton" class="{{ $aiReady ? 'hidden' : '' }} space-y-4 animate-pulse">
+                    <div class="pb-4 border-b border-gray-100">
+                        <div class="h-3 w-28 bg-gray-200 rounded mb-2.5"></div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100 space-y-2">
+                            <div class="h-3 bg-gray-200 rounded w-full"></div>
+                            <div class="h-3 bg-gray-200 rounded w-5/6"></div>
+                            <div class="h-3 bg-gray-200 rounded w-2/3"></div>
+                        </div>
                     </div>
-                </div>
-                @endif
-
-                <!-- Urgency Section -->
-                <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-semibold text-gray-500 mb-2">Tingkat urgensi</p>
+                    <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                        <div class="h-3 w-24 bg-gray-200 rounded"></div>
+                        <div class="h-6 w-16 bg-gray-200 rounded-full"></div>
+                    </div>
+                    <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                        <div class="h-3 w-20 bg-gray-200 rounded"></div>
+                        <div class="h-6 w-16 bg-gray-200 rounded-full"></div>
+                    </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-sm text-gray-600">AI Deteksi:</span>
-                        @if($report->urgency === 'critical')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200">
-                                Critical
-                            </span>
-                        @elseif($report->urgency === 'high')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                                High
-                            </span>
-                        @else
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
-                                Normal
-                            </span>
-                        @endif
+                        <div class="h-3 w-20 bg-gray-200 rounded"></div>
+                        <div class="h-6 w-20 bg-gray-200 rounded-full"></div>
                     </div>
+                    <p class="text-xs text-gray-400 text-center pt-1">Sedang menganalisis isi aduan dengan AI...</p>
                 </div>
 
-                <!-- Sentiment Section -->
-                <div class="mb-4 pb-4 border-b border-gray-100">
-                    <p class="text-xs font-semibold text-gray-500 mb-2">Sentimen</p>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm text-gray-600">AI Deteksi:</span>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
-                            @if($report->ai_sentiment === 'positif') bg-green-100 text-green-700
-                            @elseif($report->ai_sentiment === 'negatif') bg-red-100 text-red-700
-                            @else bg-gray-100 text-gray-700 @endif">
-                            {{ ucfirst($report->ai_sentiment ?? 'Netral') }}
-                        </span>
+                <!-- Loaded AI Result -->
+                <div id="ai-analysis-content" class="{{ $aiReady ? '' : 'hidden' }}">
+                    <!-- Analysis Section -->
+                    <div id="ai-summary-wrapper" class="{{ ($report->ai_analysis || $report->ai_summary) ? '' : 'hidden' }} mb-4 pb-4 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-gray-500 mb-2">Analisis kronologi</p>
+                        <div id="ai-summary-text" class="text-sm text-gray-700 bg-primary-50/60 p-3 rounded-lg border border-primary-100 whitespace-pre-line">{{ $report->ai_analysis ?? $report->ai_summary }}</div>
                     </div>
-                </div>
 
-                <!-- Category Section -->
-                <div>
-                    <p class="text-xs font-semibold text-gray-500 mb-2">Kategori</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm text-gray-600">AI Deteksi:</span>
-                        <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                            {{ ucfirst($report->ai_category ?? 'Tidak terdeteksi') }}
-                        </span>
+                    <!-- Urgency Section -->
+                    <div class="mb-4 pb-4 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-gray-500 mb-2">Tingkat urgensi</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">AI Deteksi:</span>
+                            <span id="ai-urgency-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs {{ $report->urgency === 'critical' ? 'font-semibold bg-red-100 text-red-800 border border-red-200' : ($report->urgency === 'high' ? 'font-semibold bg-amber-100 text-amber-800 border border-amber-200' : 'font-medium bg-gray-100 text-gray-700') }}">
+                                {{ ucfirst($report->urgency ?? 'Normal') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Sentiment Section -->
+                    <div class="mb-4 pb-4 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-gray-500 mb-2">Sentimen</p>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-600">AI Deteksi:</span>
+                            <span id="ai-sentiment-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
+                                @if($report->ai_sentiment === 'positif') bg-green-100 text-green-700
+                                @elseif($report->ai_sentiment === 'negatif') bg-red-100 text-red-700
+                                @else bg-gray-100 text-gray-700 @endif">
+                                {{ ucfirst($report->ai_sentiment ?? 'Netral') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category Section -->
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 mb-2">Kategori</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">AI Deteksi:</span>
+                            <span id="ai-category-badge"
+                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
+                                {{ ucfirst($report->ai_category ?? 'Tidak terdeteksi') }}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            @if(!$aiReady)
+            <script>
+                (function () {
+                    let attempts = 0;
+                    const maxAttempts = 20;
+                    const statusUrl = "{{ route('reports.ai-status', $report) }}";
+
+                    const pollAi = async () => {
+                        attempts++;
+                        try {
+                            const res = await fetch(statusUrl, { headers: { 'Accept': 'application/json' } });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            if (data.ready) {
+                                const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '-';
+
+                                if (data.ai_analysis) {
+                                    document.getElementById('ai-summary-text').textContent = data.ai_analysis;
+                                    document.getElementById('ai-summary-wrapper').classList.remove('hidden');
+                                }
+
+                                const urgEl = document.getElementById('ai-urgency-badge');
+                                urgEl.textContent = cap(data.urgency);
+                                urgEl.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs ' + (
+                                    data.urgency === 'critical'
+                                        ? 'font-semibold bg-red-100 text-red-800 border border-red-200'
+                                        : (data.urgency === 'high'
+                                            ? 'font-semibold bg-amber-100 text-amber-800 border border-amber-200'
+                                            : 'font-medium bg-gray-100 text-gray-700')
+                                );
+
+                                const sentEl = document.getElementById('ai-sentiment-badge');
+                                sentEl.textContent = cap(data.ai_sentiment);
+                                sentEl.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ' + (
+                                    data.ai_sentiment === 'positif'
+                                        ? 'bg-green-100 text-green-700'
+                                        : (data.ai_sentiment === 'negatif'
+                                            ? 'bg-red-100 text-red-700'
+                                            : 'bg-gray-100 text-gray-700')
+                                );
+
+                                document.getElementById('ai-category-badge').textContent = cap(data.ai_category);
+
+                                document.getElementById('ai-analysis-skeleton').classList.add('hidden');
+                                document.getElementById('ai-analysis-content').classList.remove('hidden');
+                                return;
+                            }
+                        } catch (e) {}
+
+                        if (attempts < maxAttempts) {
+                            setTimeout(pollAi, 2500);
+                        }
+                    };
+
+                    setTimeout(pollAi, 2000);
+                })();
+            </script>
+            @endif
 
             <!-- Reporter Info -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">

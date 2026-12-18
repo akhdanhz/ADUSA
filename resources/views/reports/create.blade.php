@@ -153,70 +153,27 @@
                                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
                             </path>
                         </svg>
-                        <span id="loading-text">Menganalisis dengan AI...</span>
+                        <span id="loading-text">Mengirim...</span>
                     </span>
                 </button>
-            </div>
-
-            <!-- Full-screen Loading Overlay -->
-            <div id="loading-overlay"
-                class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl max-w-sm w-full mx-4 text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 relative">
-                        <div class="absolute inset-0 border-4 border-primary-100 rounded-full"></div>
-                        <div
-                            class="absolute inset-0 border-4 border-primary-600 rounded-full border-t-transparent animate-spin">
-                        </div>
-                        <div
-                            class="absolute inset-2 bg-primary-500 rounded-full flex items-center justify-center">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                            </svg>
-                        </div>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Memproses Aduan</h3>
-                    <p id="ai-status" class="text-gray-600 dark:text-gray-400 text-sm">Menganalisis isi aduan...</p>
-                </div>
             </div>
         </form>
     </div>
 
     <script>
-        // Form submit handler - show loading overlay
-        document.getElementById('reportForm').addEventListener('submit', function (e) {
+        // Form submit handler - prevent double submit without blocking popup
+        document.getElementById('reportForm').addEventListener('submit', function () {
             const submitBtn = document.getElementById('submit-btn');
             const btnText = document.getElementById('btn-text');
             const btnLoading = document.getElementById('btn-loading');
-            const overlay = document.getElementById('loading-overlay');
             const cancelBtn = document.getElementById('cancel-btn');
-            const aiStatus = document.getElementById('ai-status');
 
-            // Use setTimeout to allow the form submission to start before disabling UI
             setTimeout(() => {
-                // Disable button and show loading
                 submitBtn.disabled = true;
                 cancelBtn.style.pointerEvents = 'none';
                 cancelBtn.style.opacity = '0.5';
                 btnText.classList.add('hidden');
                 btnLoading.classList.remove('hidden');
-
-                // Show fullscreen overlay
-                overlay.classList.remove('hidden');
-
-                // Animate status text
-                const statuses = [
-                    'Menganalisis isi aduan...',
-                    'Menentukan kategori...',
-                    'Menganalisis sentimen...',
-                    'Menilai tingkat urgensi...',
-                    'Hampir selesai...'
-                ];
-                let i = 0;
-                const statusInterval = setInterval(() => {
-                    i = (i + 1) % statuses.length;
-                    if (aiStatus) aiStatus.textContent = statuses[i];
-                }, 1500);
             }, 0);
         });
 
