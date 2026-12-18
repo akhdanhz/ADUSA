@@ -38,6 +38,10 @@
         if (localStorage.getItem('theme') === 'dark') {
             document.documentElement.classList.add('dark');
         }
+        // Restore desktop mini-sidebar before first paint to prevent expand-then-collapse flash
+        if (window.innerWidth >= 1024 && localStorage.getItem('sidebar_collapsed') === '1') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
     </script>
     <style>
         /* Hide Google Translate top banner */
@@ -75,40 +79,44 @@
         /* Desktop Mini-Sidebar (Icon-only Collapse) */
         @media (min-width: 1024px) {
             #sidebar {
-                transition: width 0.25s ease-in-out, transform 0.3s ease-in-out;
+                overflow: hidden;
+                transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s ease-in-out !important;
             }
-            body.sidebar-collapsed #sidebar {
+            #main-content {
+                transition: margin-left 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            }
+            html.sidebar-collapsed #sidebar {
                 width: 5rem !important;
             }
-            body.sidebar-collapsed #main-content {
+            html.sidebar-collapsed #main-content {
                 margin-left: 5rem !important;
             }
-            body.sidebar-collapsed #sidebar .sidebar-logo-wrap {
+            html.sidebar-collapsed #sidebar .sidebar-logo-wrap {
                 padding-left: 0 !important;
                 padding-right: 0 !important;
                 justify-content: center !important;
             }
-            body.sidebar-collapsed #sidebar .sidebar-logo-full {
+            html.sidebar-collapsed #sidebar .sidebar-logo-full {
                 display: none !important;
             }
-            body.sidebar-collapsed #sidebar .sidebar-logo-icon {
+            html.sidebar-collapsed #sidebar .sidebar-logo-icon {
                 display: block !important;
             }
-            body.sidebar-collapsed #sidebar nav {
+            html.sidebar-collapsed #sidebar nav {
                 padding-left: 0.75rem !important;
                 padding-right: 0.75rem !important;
             }
-            body.sidebar-collapsed #sidebar nav a {
+            html.sidebar-collapsed #sidebar nav a {
                 justify-content: center !important;
                 padding-left: 0 !important;
                 padding-right: 0 !important;
             }
-            body.sidebar-collapsed #sidebar nav a svg {
+            html.sidebar-collapsed #sidebar nav a svg {
                 margin-right: 0 !important;
             }
-            body.sidebar-collapsed #sidebar .sidebar-label,
-            body.sidebar-collapsed #sidebar .sidebar-section-title,
-            body.sidebar-collapsed #sidebar .sidebar-badge {
+            html.sidebar-collapsed #sidebar .sidebar-label,
+            html.sidebar-collapsed #sidebar .sidebar-section-title,
+            html.sidebar-collapsed #sidebar .sidebar-badge {
                 display: none !important;
             }
         }
@@ -450,15 +458,10 @@
     <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
     <script>
-        // Restore desktop sidebar state
-        if (window.innerWidth >= 1024 && localStorage.getItem('sidebar_collapsed') === '1') {
-            document.body.classList.add('sidebar-collapsed');
-        }
-
         // Sidebar toggle (Desktop & Mobile)
         document.getElementById('sidebar-toggle')?.addEventListener('click', function() {
             if (window.innerWidth >= 1024) {
-                const collapsed = document.body.classList.toggle('sidebar-collapsed');
+                const collapsed = document.documentElement.classList.toggle('sidebar-collapsed');
                 localStorage.setItem('sidebar_collapsed', collapsed ? '1' : '0');
             } else {
                 document.getElementById('sidebar').classList.toggle('-translate-x-full');
