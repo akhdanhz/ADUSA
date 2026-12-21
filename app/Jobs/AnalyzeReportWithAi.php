@@ -38,10 +38,14 @@ class AnalyzeReportWithAi implements ShouldQueue
             return;
         }
 
+        $reportedAt = $report->created_at
+            ? $report->created_at->copy()->setTimezone('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y pukul H:i') . ' WIB'
+            : null;
+
         $aiResult = null;
         for ($attempt = 1; $attempt <= 2; $attempt++) {
             try {
-                $aiResult = $geminiService->analyzeReport($report->title, $report->content);
+                $aiResult = $geminiService->analyzeReport($report->title, $report->content, $reportedAt);
             } catch (\Throwable $e) {
                 Log::error("GeminiService analyzeReport attempt {$attempt} error: " . $e->getMessage());
             }

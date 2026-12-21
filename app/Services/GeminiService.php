@@ -50,7 +50,7 @@ ATURAN KELUARAN
 - Keluarkan hanya satu objek JSON tanpa teks lain.
 - Kunci: "kategori", "urgensi", "sentimen", "ringkasan".
 - Nilai kategori, urgensi, dan sentimen harus persis salah satu pilihan di atas, huruf kecil semua.
-- "ringkasan" berisi uraian kronologi aduan secara jelas dan terstruktur dalam 2 sampai 4 kalimat yang mencakup pokok permasalahan, lokasi atau objek yang terdampak, kondisi atau dampak yang dialami pelapor, serta kebutuhan penanganan berdasarkan isi aduan tanpa mengarang fakta di luar teks.
+- "ringkasan" berisi uraian kronologi aduan secara jelas dan terstruktur dalam 2 sampai 4 kalimat yang mencakup pokok permasalahan, lokasi atau objek yang terdampak, kondisi atau dampak yang dialami pelapor, serta kebutuhan penanganan berdasarkan isi aduan tanpa mengarang fakta di luar teks. Sertakan keterangan waktu kejadian dari isi aduan, atau gunakan waktu aduan dikirim yang tercantum apabila pelapor tidak menyebutkan waktu.
 
 ADUAN YANG HARUS DIANALISIS
 [[ADUAN]]
@@ -175,8 +175,9 @@ PROMPT;
     {
         $judul = trim((string) $title);
         $isi   = ($judul !== '' ? rtrim($judul, '.') . '. ' : '') . trim((string) $description);
+        $waktu = $reportedAt ?: (now()->setTimezone('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y pukul H:i') . ' WIB');
 
-        $hasil = $this->triageAduan($isi);
+        $hasil = $this->triageAduan($isi, null, $waktu);
         if ($hasil['status'] !== 'ok') {
             return null;
         }
@@ -194,18 +195,19 @@ PROMPT;
     /**
      * Smart Triage untuk satu aduan: satu panggilan, satu model, tanpa fallback dan tanpa pengulangan.
      *
-     * @param string     $isiAduan Teks aduan
-     * @param array|null $contoh   Contoh few-shot; default CONTOH (tetap)
+     * @param string      $isiAduan   Teks aduan
+     * @param array|null  $contoh     Contoh few-shot; default CONTOH (tetap)
+     * @param string|null $waktuAduan Waktu aduan dikirim (opsional, dipakai bila pelapor tidak menyebut waktu)
      * @return array ['status'=>'ok','hasil'=>[...],'model'=>...]
      *            atau ['status'=>'gagal','penyebab'=>'tidak_ada_respons'|'bukan_json'|'kelas_di_luar_daftar','detail'=>...]
      */
-    public function triageAduan(string $isiAduan, ?array $contoh = null): array
+    public function triageAduan(string $isiAduan, ?array $contoh = null, ?string $waktuAduan = null): array
     {
         if (!$this->apiKey) {
             return $this->gagal('tidak_ada_respons', 'API key belum diatur');
         }
 
-        $prompt = $this->susunPromptTriage($isiAduan, $contoh);
+        $prompt = $this->susunPromptTriage($isiAduan, $contoh, $waktuAduan);
 
         try {
             $response = Http::timeout(60)->connectTimeout(15)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
@@ -256,7 +258,7 @@ PROMPT;
     /**
      * Menyusun prompt lengkap. Dibuat publik agar teks prompt dapat dicetak untuk Lampiran.
      */
-    public function susunPromptTriage(string $isiAduan, ?array $contoh = null): string
+    public function susunPromptTriage(string $isiAduan, ?array $contoh = null, ?string $waktuAduan = null): string
     {
         $contoh = $contoh ?? self::CONTOH;
 
@@ -271,7 +273,9 @@ PROMPT;
                 ], JSON_UNESCAPED_UNICODE) . "\n\n";
         }
 
-        return str_replace(['[[CONTOH]]', '[[ADUAN]]'], [trim($blok), $isiAduan], self::TEMPLATE_PROMPT);
+        $teksAduan = $waktuAduan ? "Waktu aduan dikirim: {$waktuAduan}\n{$isiAduan}" : $isiAduan;
+
+        return str_replace(['[[CONTOH]]', '[[ADUAN]]'], [trim($blok), $teksAduan], self::TEMPLATE_PROMPT);
     }
 
     private function gagal(string $penyebab, string $detail): array
