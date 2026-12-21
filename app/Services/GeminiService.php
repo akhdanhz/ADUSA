@@ -209,7 +209,7 @@ PROMPT;
         $prompt = $this->susunPromptTriage($isiAduan, $contoh);
 
         try {
-            $response = Http::timeout(30)->connectTimeout(10)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
+            $response = Http::timeout(60)->connectTimeout(15)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
                 'Content-Type' => 'application/json',
             ])->post($this->baseUrl . $this->model . ':generateContent?key=' . $this->apiKey, [
                 'contents' => [['parts' => [['text' => $prompt]]]],
