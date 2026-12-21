@@ -118,7 +118,7 @@ PROMPT;
     public function __construct()
     {
         $this->apiKey = config('services.gemini.api_key');
-        $this->model = config('services.gemini.model', 'gemini-4-hydrogen');
+        $this->model = config('services.gemini.model', 'gemini-3-flash-preview');
         $level = strtolower((string) config('services.gemini.thinking_level', 'low'));
         $this->thinkingLevel = in_array($level, self::THINKING_LEVELS, true) ? $level : 'low';
     }
@@ -136,7 +136,7 @@ PROMPT;
             throw new Exception('Gemini API Key belum diatur di .env');
         }
 
-        $modelsToTry = array_unique([$this->model, 'gemini-4-hydrogen']);
+        $modelsToTry = array_unique([$this->model, 'gemini-3-flash-preview']);
 
         foreach ($modelsToTry as $model) {
             try {

@@ -15,7 +15,7 @@ class SentimentAnalysisService
     public function __construct()
     {
         $this->apiKey = (string) config('services.gemini.api_key', '');
-        $this->model = (string) config('services.gemini.model', 'gemini-4-hydrogen');
+        $this->model = (string) config('services.gemini.model', 'gemini-3-flash-preview');
         $level = strtolower((string) config('services.gemini.thinking_level', 'low'));
         $this->thinkingLevel = in_array($level, ['low', 'medium', 'high', 'xhigh'], true) ? $level : 'low';
         $this->endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$this->model}:generateContent";
