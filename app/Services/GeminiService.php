@@ -50,7 +50,7 @@ ATURAN KELUARAN
 - Keluarkan hanya satu objek JSON tanpa teks lain.
 - Kunci: "kategori", "urgensi", "sentimen", "ringkasan".
 - Nilai kategori, urgensi, dan sentimen harus persis salah satu pilihan di atas, huruf kecil semua.
-- "ringkasan" berisi satu atau dua kalimat yang merangkum aduan tanpa menambah informasi yang tidak ada.
+- "ringkasan" berisi uraian kronologi aduan secara jelas dan terstruktur dalam 2 sampai 4 kalimat yang mencakup pokok permasalahan, lokasi atau objek yang terdampak, kondisi atau dampak yang dialami pelapor, serta kebutuhan penanganan berdasarkan isi aduan tanpa mengarang fakta di luar teks.
 
 ADUAN YANG HARUS DIANALISIS
 [[ADUAN]]
