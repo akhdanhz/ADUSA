@@ -775,14 +775,24 @@
             <script>
                 (function () {
                     let attempts = 0;
-                    const maxAttempts = 20;
-                    const statusUrl = "{{ route('reports.ai-status', $report) }}";
+                    const maxAttempts = 40;
+                    const statusUrl = "/reports/{{ $report->id }}/ai-status";
 
                     const pollAi = async () => {
                         attempts++;
                         try {
-                            const res = await fetch(statusUrl, { headers: { 'Accept': 'application/json' } });
-                            if (!res.ok) return;
+                            const res = await fetch(`${statusUrl}?_t=${Date.now()}`, {
+                                cache: 'no-store',
+                                credentials: 'same-origin',
+                                headers: {
+                                    'Accept': 'application/json',
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                }
+                            });
+                            if (!res.ok) {
+                                if (attempts < maxAttempts) setTimeout(pollAi, 2000);
+                                return;
+                            }
                             const data = await res.json();
                             if (data.ready) {
                                 const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '-';
@@ -821,11 +831,11 @@
                         } catch (e) {}
 
                         if (attempts < maxAttempts) {
-                            setTimeout(pollAi, 2500);
+                            setTimeout(pollAi, 1500);
                         }
                     };
 
-                    setTimeout(pollAi, 2000);
+                    setTimeout(pollAi, 800);
                 })();
             </script>
             @endif

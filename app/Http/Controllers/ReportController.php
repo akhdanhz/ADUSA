@@ -658,7 +658,7 @@ class ReportController extends Controller
             'urgency' => $report->urgency ?? 'normal',
             'ai_sentiment' => $report->ai_sentiment ?? 'netral',
             'ai_category' => $report->ai_category ?? 'Tidak terdeteksi',
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
