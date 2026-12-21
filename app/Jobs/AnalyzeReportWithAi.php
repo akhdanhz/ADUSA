@@ -39,10 +39,20 @@ class AnalyzeReportWithAi implements ShouldQueue
         }
 
         $aiResult = null;
-        try {
-            $aiResult = $geminiService->analyzeReport($report->title, $report->content);
-        } catch (\Throwable $e) {
-            Log::error('GeminiService analyzeReport error: ' . $e->getMessage());
+        for ($attempt = 1; $attempt <= 2; $attempt++) {
+            try {
+                $aiResult = $geminiService->analyzeReport($report->title, $report->content);
+            } catch (\Throwable $e) {
+                Log::error("GeminiService analyzeReport attempt {$attempt} error: " . $e->getMessage());
+            }
+
+            if ($aiResult) {
+                break;
+            }
+
+            if ($attempt < 2) {
+                sleep(2);
+            }
         }
 
         if ($aiResult) {
