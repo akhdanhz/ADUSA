@@ -123,6 +123,13 @@ PROMPT;
         $this->thinkingLevel = in_array($level, self::THINKING_LEVELS, true) ? $level : 'low';
     }
 
+    public function withModel(string $model): self
+    {
+        $clone = clone $this;
+        $clone->model = $model;
+        return $clone;
+    }
+
     /**
      * Generate text berdasarkan prompt yang diberikan
      *

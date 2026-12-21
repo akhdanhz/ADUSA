@@ -42,20 +42,25 @@ class AnalyzeReportWithAi implements ShouldQueue
             ? $report->created_at->copy()->setTimezone('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y pukul H:i') . ' WIB'
             : null;
 
+        $primaryModel = (string) config('services.gemini.model', 'gemini-3-flash-preview');
+        $modelsToTry = array_values(array_unique([
+            $primaryModel,
+            'gemini-3.5-flash-lite',
+            'gemini-3.1-flash-lite',
+            'gemini-4-hydrogen',
+        ]));
+
         $aiResult = null;
-        for ($attempt = 1; $attempt <= 2; $attempt++) {
+        foreach ($modelsToTry as $index => $model) {
             try {
-                $aiResult = $geminiService->analyzeReport($report->title, $report->content, $reportedAt);
+                $service = $index === 0 ? $geminiService : $geminiService->withModel($model);
+                $aiResult = $service->analyzeReport($report->title, $report->content, $reportedAt);
             } catch (\Throwable $e) {
-                Log::error("GeminiService analyzeReport attempt {$attempt} error: " . $e->getMessage());
+                Log::error("GeminiService analyzeReport ({$model}) error: " . $e->getMessage());
             }
 
             if ($aiResult) {
                 break;
-            }
-
-            if ($attempt < 2) {
-                sleep(2);
             }
         }
 
