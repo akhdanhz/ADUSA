@@ -11,10 +11,12 @@ class GeminiService
     protected $apiKey;
     protected $baseUrl = 'https://generativelanguage.googleapis.com/v1beta/models/';
     protected $model;
+    protected string $thinkingLevel;
 
     private const KATEGORI = ['fasilitas', 'akademik', 'sosial', 'keamanan', 'administrasi', 'aspirasi'];
     private const URGENSI  = ['normal', 'high', 'critical'];
     private const SENTIMEN = ['positif', 'netral', 'negatif'];
+    private const THINKING_LEVELS = ['low', 'medium', 'high', 'xhigh'];
 
     /**
      * Templat prompt Smart Triage. Tetap selama evaluasi.
@@ -116,7 +118,9 @@ PROMPT;
     public function __construct()
     {
         $this->apiKey = config('services.gemini.api_key');
-        $this->model = config('services.gemini.model', 'gemini-3-flash-preview');
+        $this->model = config('services.gemini.model', 'gemini-4-hydrogen');
+        $level = strtolower((string) config('services.gemini.thinking_level', 'low'));
+        $this->thinkingLevel = in_array($level, self::THINKING_LEVELS, true) ? $level : 'low';
     }
 
     /**
@@ -132,7 +136,7 @@ PROMPT;
             throw new Exception('Gemini API Key belum diatur di .env');
         }
 
-        $modelsToTry = array_unique([$this->model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
+        $modelsToTry = array_unique([$this->model, 'gemini-4-hydrogen']);
 
         foreach ($modelsToTry as $model) {
             try {
@@ -149,7 +153,10 @@ PROMPT;
                         ]
                     ],
                     'generationConfig' => [
-                        'maxOutputTokens' => 2048,
+                        'thinkingConfig' => [
+                            'thinkingLevel' => $this->thinkingLevel,
+                        ],
+                        'maxOutputTokens' => 32768,
                     ]
                 ]);
 
@@ -210,14 +217,14 @@ PROMPT;
         $prompt = $this->susunPromptTriage($isiAduan, $contoh, $waktuAduan);
 
         try {
-            $response = Http::timeout(60)->connectTimeout(15)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
+            $response = Http::timeout(90)->connectTimeout(15)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
                 'Content-Type' => 'application/json',
             ])->post($this->baseUrl . $this->model . ':generateContent?key=' . $this->apiKey, [
                 'contents' => [['parts' => [['text' => $prompt]]]],
                 'generationConfig' => [
-                    'temperature'      => 0,
+                    'thinkingConfig'   => ['thinkingLevel' => $this->thinkingLevel],
                     'responseMimeType' => 'application/json',
-                    'maxOutputTokens'  => 2048,
+                    'maxOutputTokens'  => 32768,
                 ],
             ]);
         } catch (\Throwable $e) {

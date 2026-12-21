@@ -42,7 +42,8 @@ return [
 
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY'),
-        'model' => env('GEMINI_MODEL', 'gemini-3-flash-preview'),
+        'model' => env('GEMINI_MODEL', 'gemini-4-hydrogen'),
+        'thinking_level' => env('GEMINI_THINKING_LEVEL', 'low'),
     ],
 
     'recaptcha' => [

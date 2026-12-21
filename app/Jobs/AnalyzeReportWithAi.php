@@ -30,7 +30,7 @@ class AnalyzeReportWithAi implements ShouldQueue
     public function handle(GeminiService $geminiService, SentimentAnalysisService $sentimentService): void
     {
         if (function_exists('set_time_limit')) {
-            @set_time_limit(90);
+            @set_time_limit(150);
         }
 
         $report = Report::with('user')->find($this->reportId);

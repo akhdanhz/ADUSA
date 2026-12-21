@@ -9,14 +9,16 @@ class SentimentAnalysisService
 {
     protected string $apiKey;
     protected string $model;
+    protected string $thinkingLevel;
     protected string $endpoint;
 
     public function __construct()
     {
         $this->apiKey = (string) config('services.gemini.api_key', '');
-        $this->model = (string) config('services.gemini.model', 'gemini-3.8-flash');
-        // Use v1 API (v1beta deprecated for some models)
-        $this->endpoint = "https://generativelanguage.googleapis.com/v1/models/{$this->model}:generateContent";
+        $this->model = (string) config('services.gemini.model', 'gemini-4-hydrogen');
+        $level = strtolower((string) config('services.gemini.thinking_level', 'low'));
+        $this->thinkingLevel = in_array($level, ['low', 'medium', 'high', 'xhigh'], true) ? $level : 'low';
+        $this->endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$this->model}:generateContent";
     }
 
     /**
@@ -48,9 +50,8 @@ class SentimentAnalysisService
                     ]
                 ],
                 'generationConfig' => [
-                    'temperature' => 0.1,
-                    'topP' => 0.8,
-                    'maxOutputTokens' => 2048,
+                    'thinkingConfig' => ['thinkingLevel' => $this->thinkingLevel],
+                    'maxOutputTokens' => 32768,
                 ],
             ]);
 
@@ -105,9 +106,8 @@ class SentimentAnalysisService
                     ]
                 ],
                 'generationConfig' => [
-                    'temperature' => 0.2,
-                    'topP' => 0.8,
-                    'maxOutputTokens' => 2048,
+                    'thinkingConfig' => ['thinkingLevel' => $this->thinkingLevel],
+                    'maxOutputTokens' => 32768,
                 ],
             ]);
 
@@ -379,8 +379,8 @@ PROMPT;
                     ]
                 ],
                 'generationConfig' => [
-                    'temperature' => 0.3, // Lower temperature for more deterministic titles
-                    'maxOutputTokens' => 20, // Short output
+                    'thinkingConfig' => ['thinkingLevel' => $this->thinkingLevel],
+                    'maxOutputTokens' => 32768,
                 ],
             ]);
 
