@@ -116,8 +116,7 @@ PROMPT;
     public function __construct()
     {
         $this->apiKey = config('services.gemini.api_key');
-        // Menggunakan model dari config jika ada, jika tidak gunakan 3.8-flash
-        $this->model = config('services.gemini.model', 'gemini-3.8-flash');
+        $this->model = config('services.gemini.model', 'gemini-3-flash-preview');
     }
 
     /**
