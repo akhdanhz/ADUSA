@@ -220,6 +220,16 @@
                             </svg>
                             <span class="sidebar-label truncate">Backup & Keamanan</span>
                         </a>
+
+                        <a href="{{ route('admin.developer') }}" title="Developer Mode" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors {{ request()->routeIs('admin.developer*') ? 'bg-gray-800 text-white' : '' }}">
+                            <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                            <span class="sidebar-label truncate">Developer Mode</span>
+                            @if(\App\Services\DeveloperModeService::isEnabled())
+                                <span class="sidebar-badge ml-auto w-2 h-2 rounded-full bg-green-400"></span>
+                            @endif
+                        </a>
                     </div>
                     @endif
 

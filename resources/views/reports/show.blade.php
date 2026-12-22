@@ -768,6 +768,18 @@
                             </span>
                         </div>
                     </div>
+
+                    @if(\App\Services\DeveloperModeService::isEnabled())
+                        @php $devDebug = \App\Services\DeveloperModeService::getAiDebug($report->id); @endphp
+                        <div id="ai-dev-debug-box" class="{{ $devDebug ? '' : 'hidden' }} mt-4 pt-3 border-t border-dashed border-amber-300 text-xs bg-amber-50 text-amber-900 p-3 rounded-lg">
+                            <p class="font-semibold mb-1">[Developer Mode] Status AI</p>
+                            <p id="ai-dev-debug-text" class="font-mono break-words">
+                                @if($devDebug)
+                                    status={{ $devDebug['status'] ?? '-' }} | model={{ $devDebug['model'] ?? '-' }} | {{ $devDebug['duration_ms'] ?? 0 }}ms{{ !empty($devDebug['error']) ? ' | error: ' . $devDebug['error'] : '' }}
+                                @endif
+                            </p>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -823,6 +835,15 @@
                                 );
 
                                 document.getElementById('ai-category-badge').textContent = cap(data.ai_category);
+
+                                if (data.dev_debug) {
+                                    const dbgBox = document.getElementById('ai-dev-debug-box');
+                                    const dbgText = document.getElementById('ai-dev-debug-text');
+                                    if (dbgBox && dbgText) {
+                                        dbgText.textContent = `status=${data.dev_debug.status || '-'} | model=${data.dev_debug.model || '-'} | ${data.dev_debug.duration_ms || 0}ms${data.dev_debug.error ? ' | error: ' + data.dev_debug.error : ''}`;
+                                        dbgBox.classList.remove('hidden');
+                                    }
+                                }
 
                                 document.getElementById('ai-analysis-skeleton').classList.add('hidden');
                                 document.getElementById('ai-analysis-content').classList.remove('hidden');

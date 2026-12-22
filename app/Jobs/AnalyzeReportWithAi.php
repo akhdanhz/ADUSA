@@ -50,19 +50,36 @@ class AnalyzeReportWithAi implements ShouldQueue
             'gemini-4-hydrogen',
         ]));
 
+        $startedAt = microtime(true);
         $aiResult = null;
+        $usedModel = $primaryModel;
+        $lastError = null;
+
         foreach ($modelsToTry as $index => $model) {
+            $usedModel = $model;
             try {
                 $service = $index === 0 ? $geminiService : $geminiService->withModel($model);
                 $aiResult = $service->analyzeReport($report->title, $report->content, $reportedAt);
+                if (!$aiResult) {
+                    $lastError = "Smart Triage gagal pada model {$model} (lihat laravel.log)";
+                }
             } catch (\Throwable $e) {
-                Log::error("GeminiService analyzeReport ({$model}) error: " . $e->getMessage());
+                $lastError = $e->getMessage();
+                Log::error("GeminiService analyzeReport ({$model}) error: " . $lastError);
             }
 
             if ($aiResult) {
                 break;
             }
         }
+
+        $durationMs = (int) round((microtime(true) - $startedAt) * 1000);
+        \App\Services\DeveloperModeService::recordAiDebug($report->id, [
+            'status' => $aiResult ? 'ok' : 'fallback',
+            'model' => $aiResult ? $usedModel : 'fallback-lokal',
+            'error' => $aiResult ? null : ($lastError ?? 'Timeout / tidak ada respons dari Gemini API'),
+            'duration_ms' => $durationMs,
+        ]);
 
         if ($aiResult) {
             $aiSentiment = strtolower($aiResult['sentimen'] ?? 'netral');

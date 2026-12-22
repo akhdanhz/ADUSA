@@ -223,5 +223,13 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::post('/messages/{message}/read', [\App\Http\Controllers\ContactController::class, 'markAsRead'])->name('admin.messages.read');
         Route::post('/messages/{message}/reply', [\App\Http\Controllers\ContactController::class, 'reply'])->name('admin.messages.reply');
         Route::put('/messages/{message}/status', [\App\Http\Controllers\ContactController::class, 'updateStatus'])->name('admin.messages.status');
-        Route::get('/messages/{message}/replies', [\App\Http\Controllers\ContactController::class, 'getAdminReplies'])->name('admin.messages.replies');    });
+        Route::get('/messages/{message}/replies', [\App\Http\Controllers\ContactController::class, 'getAdminReplies'])->name('admin.messages.replies');
+
+        // Developer Mode (Bulk Input & Sequential AI Queue)
+        Route::get('/developer', [\App\Http\Controllers\DeveloperModeController::class, 'index'])->name('admin.developer');
+        Route::post('/developer/toggle', [\App\Http\Controllers\DeveloperModeController::class, 'toggle'])->name('admin.developer.toggle');
+        Route::get('/developer/tenants/{tenant}/students', [\App\Http\Controllers\DeveloperModeController::class, 'tenantStudents'])->name('admin.developer.students');
+        Route::post('/developer/bulk-reports', [\App\Http\Controllers\DeveloperModeController::class, 'bulkStore'])->name('admin.developer.bulk-reports');
+        Route::post('/developer/process-next-ai', [\App\Http\Controllers\DeveloperModeController::class, 'processNextAi'])->name('admin.developer.process-next-ai');
+    });
 });
