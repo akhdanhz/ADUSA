@@ -25,7 +25,7 @@ class JoinTenantController extends Controller
             'username' => ['required', 'string', 'min:8', 'max:30', 'regex:/^[a-z0-9]+$/', 'unique:users'],
             'password' => ['required', 'confirmed', Password::min(8)],
             'role' => ['required', Rule::in(['mahasiswa', 'staff_tenant'])],
-            'identity_number' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/'],
+            'identity_number' => ['nullable', 'string', 'max:20', 'regex:/^[0-9.\/]+$/'],
             'phone' => ['nullable', 'string', 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/'],
         ], [
             'join_code.required' => 'Kode kampus wajib diisi.',
@@ -46,7 +46,7 @@ class JoinTenantController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
             'role.required' => 'Peran wajib dipilih.',
             'role.in' => 'Peran yang dipilih tidak valid.',
-            'identity_number.regex' => 'NIP/NIM hanya boleh berisi angka.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh berisi angka, titik (.), atau garis miring (/).',
             'phone.regex' => 'Format nomor telepon tidak valid.',
         ]);
 

@@ -97,7 +97,7 @@ class UserController extends Controller
                 'nullable',
                 'string',
                 'max:20',
-                'regex:/^[0-9]+$/', // Numeric only
+                'regex:/^[0-9.\/]+$/', // Numeric, dot, and slash
             ],
             'phone' => [
                 'nullable',
@@ -108,8 +108,8 @@ class UserController extends Controller
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'username.min' => 'Username minimal 8 karakter.',
             'username.max' => 'Username maksimal 30 karakter.',
-            'identity_number.regex' => 'NIP/NIM hanya boleh angka.',
-            'identity_number.max' => 'NIP/NIM maksimal 20 digit.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh angka, titik (.), atau garis miring (/).',
+            'identity_number.max' => 'NIP/NIM maksimal 20 karakter.',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
             'password.mixed' => 'Password harus ada huruf besar dan kecil.',
             'password.numbers' => 'Password harus ada angka.',
@@ -191,7 +191,7 @@ class UserController extends Controller
                 'nullable',
                 'string',
                 'max:20',
-                'regex:/^[0-9]+$/',
+                'regex:/^[0-9.\/]+$/',
             ],
             'phone' => [
                 'nullable',
@@ -200,7 +200,7 @@ class UserController extends Controller
             ],
         ], [
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
-            'identity_number.regex' => 'NIP/NIM hanya boleh angka.',
+            'identity_number.regex' => 'NIP/NIM hanya boleh angka, titik (.), atau garis miring (/).',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
         ]);
 
@@ -386,8 +386,8 @@ class UserController extends Controller
 
             // Validate NIP/NIM if provided
             $identityNumber = $data['identity_number'] ?? '';
-            if (!empty($identityNumber) && !preg_match('/^[0-9]+$/', $identityNumber)) {
-                $rowErrors[] = 'NIP/NIM hanya boleh angka';
+            if (!empty($identityNumber) && !preg_match('/^[0-9.\/]+$/', $identityNumber)) {
+                $rowErrors[] = 'NIP/NIM hanya boleh angka, titik (.), atau garis miring (/)';
             }
 
             // Validate and normalize phone if provided

@@ -68,7 +68,7 @@
             <div>
                 <label for="identity_number" class="block text-sm font-medium text-gray-700 mb-2">NIK/NIM</label>
                 <input type="text" id="identity_number" name="identity_number" value="{{ old('identity_number', $user->identity_number) }}" 
-                    maxlength="20" pattern="[0-9]*"
+                    maxlength="20" pattern="[0-9./]*"
                     class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('identity_number') border-danger-500 @enderror">
                 @error('identity_number')
                     <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>

@@ -164,7 +164,7 @@
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">email</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format email valid</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">username</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">8-30 huruf kecil/angka</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">role</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">mahasiswa, staff_tenant, admin_tenant</td></tr>
-                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">identity_number</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka saja (untuk password)</td></tr>
+                        <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">identity_number</td><td class="px-3 py-2 text-green-600 font-semibold">Ya</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Angka, titik (.), atau garis miring (/)</td></tr>
                         <tr><td class="px-3 py-2 font-mono text-primary-600 dark:text-primary-400">telepon</td><td class="px-3 py-2">-</td><td class="px-3 py-2 text-gray-600 dark:text-gray-400">Format +62...</td></tr>
                     </tbody>
                 </table>
