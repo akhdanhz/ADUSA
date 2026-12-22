@@ -255,17 +255,18 @@ class AnalyticsController extends Controller
             fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
             
             // Headers
-            fputcsv($file, ['ID', 'Judul', 'Kategori', 'Status', 'Klasifikasi AI', 'Klasifikasi Manual', 'Pengirim', 'Tanggal']);
+            fputcsv($file, ['ID', 'Judul', 'Aduan', 'Kategori AI', 'Sentimen AI', 'Urgensi AI', 'Status', 'Pengirim', 'Tanggal']);
             
             foreach ($reports as $report) {
                 fputcsv($file, [
                     $report->id,
                     $report->title,
-                    $report->category,
+                    $report->content,
+                    $report->ai_category ?? $report->category,
+                    $report->ai_sentiment ?? '-',
+                    $report->ai_urgency ?? $report->urgency ?? '-',
                     $report->status,
-                    $report->ai_sentiment,
-                    $report->manual_sentiment,
-                    $report->user->name,
+                    $report->user->name ?? '-',
                     $report->created_at->format('d/m/Y H:i'),
                 ]);
             }

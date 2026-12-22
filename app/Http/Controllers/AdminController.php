@@ -306,16 +306,18 @@ class AdminController extends Controller
                     ]);
                 }
             } elseif ($type === 'reports') {
-                fputcsv($file, ['ID', 'Kampus', 'Judul', 'Kategori', 'Status', 'Klasifikasi', 'Pengirim', 'Tanggal']);
+                fputcsv($file, ['ID', 'Kampus', 'Judul', 'Aduan', 'Kategori AI', 'Sentimen AI', 'Urgensi AI', 'Status', 'Pengirim', 'Tanggal']);
                 $reports = Report::with(['user', 'tenant'])->orderByDesc('created_at')->get();
                 foreach ($reports as $report) {
                     fputcsv($file, [
                         $report->id,
                         $report->tenant->name ?? '-',
                         $report->title,
-                        $report->category,
+                        $report->content,
+                        $report->ai_category ?? $report->category,
+                        $report->ai_sentiment ?? '-',
+                        $report->ai_urgency ?? $report->urgency ?? '-',
                         $report->status,
-                        $report->getClassification(),
                         $report->user->name ?? '-',
                         $report->created_at->format('d/m/Y H:i'),
                     ]);
