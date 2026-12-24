@@ -291,4 +291,40 @@ class TenantController extends Controller
         // Return original if no pattern matches
         return $phone;
     }
+
+    /**
+     * Send validation test email to verify replacement tenant email address.
+     */
+    public function validateEmail(Request $request)
+    {
+        $tenant = auth()->user()->tenant;
+
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:255', Rule::unique('tenants')->ignore($tenant->id)],
+        ], [
+            'email.required' => 'Masukkan alamat email terlebih dahulu.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email tersebut sudah digunakan perguruan tinggi lain.',
+        ]);
+
+        try {
+            EmailService::sendEmailValidationTest($validated['email'], 'Profil Perguruan Tinggi ADUSA');
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Email validasi terkirim ke ' . $validated['email'] . '. Silakan cek inbox.',
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Tenant email validation test failed', [
+                'tenant_id' => $tenant->id,
+                'email' => $validated['email'],
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengirim email validasi: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 }

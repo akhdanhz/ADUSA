@@ -37,8 +37,15 @@
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Email Perguruan Tinggi *</label>
-                        <input type="email" name="email" value="{{ old('email', $tenant->email) }}" required
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('email') border-danger-500 @enderror">
+                        <div class="flex gap-2">
+                            <input type="email" id="tenant-email-input" name="email" value="{{ old('email', $tenant->email) }}" required
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent @error('email') border-danger-500 @enderror">
+                            <button type="button" id="validate-tenant-email-btn" onclick="validateTenantEmail()"
+                                class="px-4 py-3 bg-primary-600 text-white text-sm font-medium rounded-xl hover:bg-primary-700 transition-colors shrink-0">
+                                Validasi
+                            </button>
+                        </div>
+                        <p id="tenant-email-status" class="hidden text-xs mt-1.5"></p>
                         @error('email')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
                     </div>
 
@@ -212,5 +219,44 @@
             }
         }
     });
+
+    async function validateTenantEmail() {
+        const input = document.getElementById('tenant-email-input');
+        const btn = document.getElementById('validate-tenant-email-btn');
+        const status = document.getElementById('tenant-email-status');
+        const email = input.value.trim();
+
+        if (!email) {
+            status.textContent = 'Masukkan alamat email terlebih dahulu.';
+            status.className = 'text-xs mt-1.5 text-danger-600';
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Mengirim...';
+        status.className = 'hidden text-xs mt-1.5';
+
+        try {
+            const res = await fetch('{{ route('tenant.profile.validate-email') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            const msg = data.message || (data.errors && data.errors.email ? data.errors.email[0] : 'Gagal memvalidasi email.');
+            status.textContent = msg;
+            status.className = 'text-xs mt-1.5 ' + (res.ok && data.success ? 'text-green-600 font-medium' : 'text-danger-600');
+        } catch (err) {
+            status.textContent = 'Terjadi kesalahan koneksi saat validasi email.';
+            status.className = 'text-xs mt-1.5 text-danger-600';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Validasi';
+        }
+    }
 </script>
 </x-layouts.app>

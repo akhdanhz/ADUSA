@@ -311,4 +311,22 @@ class EmailService
             'recipient' => $admin->email,
         ]);
     }
+
+    /**
+     * Send a validation test email to verify a replacement email address via Brevo.
+     */
+    public static function sendEmailValidationTest(string $email, string $contextLabel = 'ADUSA'): void
+    {
+        Mail::raw(
+            "Halo,\n\nEmail ini dikirim otomatis untuk memvalidasi bahwa alamat {$email} aktif dan dapat menerima email dari {$contextLabel}.\n\nJika Anda menerima pesan ini, alamat email valid dan siap digunakan.",
+            function ($mail) use ($email, $contextLabel) {
+                $mail->to($email)->subject("Validasi Alamat Email - {$contextLabel}");
+            }
+        );
+
+        Log::info('Validation test email sent', [
+            'recipient' => $email,
+            'context' => $contextLabel,
+        ]);
+    }
 }

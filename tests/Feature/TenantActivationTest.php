@@ -161,4 +161,36 @@ class TenantActivationTest extends TestCase
 
         $this->assertNotNull($admin->fresh()->email_verified_at);
     }
+
+    public function test_admin_tenant_can_validate_replacement_email_on_profile_and_tenant_profile(): void
+    {
+        Mail::fake();
+
+        $tenant = Tenant::create([
+            'name' => 'Kampus Validasi',
+            'email' => 'lama@kampusvalidasi.ac.id',
+            'institution_code' => '991238',
+        ]);
+
+        $admin = User::create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Admin Validasi',
+            'email' => 'adminlama@kampusvalidasi.ac.id',
+            'username' => 'adminval01',
+            'password' => Hash::make('Password123!'),
+            'role' => 'admin_tenant',
+            'is_approved' => true,
+            'email_verified_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->postJson(route('profile.validate-email'), ['email' => 'adminbaru@kampusvalidasi.ac.id'])
+            ->assertOk()
+            ->assertJson(['success' => true]);
+
+        $this->actingAs($admin)
+            ->postJson(route('tenant.profile.validate-email'), ['email' => 'baru@kampusvalidasi.ac.id'])
+            ->assertOk()
+            ->assertJson(['success' => true]);
+    }
 }

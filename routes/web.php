@@ -86,6 +86,9 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::prefix('profile')->group(function () {
         Route::get('/', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
         Route::put('/', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/validate-email', [\App\Http\Controllers\ProfileController::class, 'validateEmail'])
+            ->middleware('throttle:5,1')
+            ->name('profile.validate-email');
         Route::delete('/avatar', [\App\Http\Controllers\ProfileController::class, 'deleteAvatar'])->name('profile.avatar.delete');
         Route::put('/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password');
 
@@ -189,6 +192,9 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::middleware(RoleMiddleware::class . ':admin_tenant')->group(function () {
         Route::get('/tenant/profile', [\App\Http\Controllers\TenantController::class, 'profile'])->name('tenant.profile');
         Route::put('/tenant/profile', [\App\Http\Controllers\TenantController::class, 'updateProfile'])->name('tenant.profile.update');
+        Route::post('/tenant/profile/validate-email', [\App\Http\Controllers\TenantController::class, 'validateEmail'])
+            ->middleware('throttle:5,1')
+            ->name('tenant.profile.validate-email');
     });
 
 

@@ -104,8 +104,15 @@
                         
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-                            <input type="email" name="email" value="{{ old('email', $user->email) }}" 
-                                class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
+                            <div class="flex gap-2">
+                                <input type="email" id="profile-email-input" name="email" value="{{ old('email', $user->email) }}" 
+                                    class="w-full px-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
+                                <button type="button" id="validate-profile-email-btn" onclick="validateProfileEmail()"
+                                    class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors shrink-0">
+                                    Validasi
+                                </button>
+                            </div>
+                            <p id="profile-email-status" class="hidden text-xs mt-1.5"></p>
                             @error('email')
                             <p class="text-danger-600 text-sm mt-1">{{ $message }}</p>
                             @enderror
@@ -233,6 +240,45 @@
         function deleteAvatar() {
             if (confirm('Hapus foto profil?')) {
                 document.getElementById('deleteAvatarForm').submit();
+            }
+        }
+
+        async function validateProfileEmail() {
+            const input = document.getElementById('profile-email-input');
+            const btn = document.getElementById('validate-profile-email-btn');
+            const status = document.getElementById('profile-email-status');
+            const email = input.value.trim();
+
+            if (!email) {
+                status.textContent = 'Masukkan alamat email terlebih dahulu.';
+                status.className = 'text-xs mt-1.5 text-danger-600';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
+            status.className = 'hidden text-xs mt-1.5';
+
+            try {
+                const res = await fetch('{{ route('profile.validate-email') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                const msg = data.message || (data.errors && data.errors.email ? data.errors.email[0] : 'Gagal memvalidasi email.');
+                status.textContent = msg;
+                status.className = 'text-xs mt-1.5 ' + (res.ok && data.success ? 'text-green-600 font-medium' : 'text-danger-600');
+            } catch (err) {
+                status.textContent = 'Terjadi kesalahan koneksi saat validasi email.';
+                status.className = 'text-xs mt-1.5 text-danger-600';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Validasi';
             }
         }
     </script>

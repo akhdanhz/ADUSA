@@ -283,4 +283,40 @@ class ProfileController extends Controller
             'device_type' => $deviceType,
         ];
     }
+
+    /**
+     * Send validation test email to verify replacement email address.
+     */
+    public function validateEmail(Request $request)
+    {
+        $user = auth()->user();
+
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:255', 'unique:users,email,' . $user->id],
+        ], [
+            'email.required' => 'Masukkan alamat email terlebih dahulu.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
+        ]);
+
+        try {
+            \App\Services\EmailService::sendEmailValidationTest($validated['email'], 'Profil Akun ADUSA');
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Email validasi terkirim ke ' . $validated['email'] . '. Silakan cek inbox.',
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Email validation test failed', [
+                'user_id' => $user->id,
+                'email' => $validated['email'],
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengirim email validasi: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 }
