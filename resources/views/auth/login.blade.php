@@ -33,6 +33,19 @@
             </div>
         </div>
     @endif
+
+    @if(session('unverified_email'))
+        <div class="mb-4 p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-sm flex items-center justify-between gap-3">
+            <span>Belum menerima email aktivasi?</span>
+            <form method="POST" action="{{ route('tenant.activate.resend') }}">
+                @csrf
+                <input type="hidden" name="email" value="{{ session('unverified_email') }}">
+                <button type="submit" class="px-3 py-1.5 bg-amber-600 text-white rounded-md text-xs font-medium hover:bg-amber-700 transition-colors">
+                    Kirim Ulang Link
+                </button>
+            </form>
+        </div>
+    @endif
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 

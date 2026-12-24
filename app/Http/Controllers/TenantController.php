@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\EmailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -125,7 +126,7 @@ class TenantController extends Controller
                 'city' => $validated['city'] ?? null,
             ]);
 
-            // Create admin user
+            // Create admin user (requires email activation)
             $admin = User::create([
                 'tenant_id' => $tenant->id,
                 'name' => $validated['admin_name'],
@@ -133,22 +134,92 @@ class TenantController extends Controller
                 'username' => $validated['admin_username'],
                 'password' => Hash::make($validated['admin_password']),
                 'role' => 'admin_tenant',
-                'email_verified_at' => now(),
+                'email_verified_at' => null,
             ]);
 
             DB::commit();
 
-            // TODO: Send confirmation email
-            // Mail::to($tenant->email)->send(new TenantRegistered($tenant, $admin));
+            try {
+                EmailService::sendTenantActivation($tenant, $admin);
+            } catch (\Throwable $mailError) {
+                Log::error('Failed to send tenant activation email on register', [
+                    'tenant_id' => $tenant->id,
+                    'admin_email' => $admin->email,
+                    'error' => $mailError->getMessage(),
+                ]);
+
+                return redirect()->route('login')
+                    ->with('unverified_email', $admin->email)
+                    ->with('error', 'Pendaftaran berhasil, namun email aktivasi gagal dikirim. Silakan klik Kirim Ulang Link Aktivasi atau hubungi Super Admin.');
+            }
 
             return redirect()->route('login')
-                ->with('success', 'Pendaftaran berhasil! Silakan login dengan akun admin Anda. Masa percobaan 7 hari dimulai.');
+                ->with('success', 'Pendaftaran berhasil! Link aktivasi telah dikirim ke ' . $admin->email . '. Silakan cek inbox atau folder spam.');
 
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()
                 ->with('error', 'Terjadi kesalahan. Silakan coba lagi.');
         }
+    }
+
+    /**
+     * Activate new tenant admin account via signed URL.
+     */
+    public function activate(Request $request, User $user, string $hash)
+    {
+        if (!hash_equals(sha1($user->email), $hash) || $user->role !== 'admin_tenant') {
+            abort(403, 'Link aktivasi tidak valid.');
+        }
+
+        if ($user->email_verified_at) {
+            return redirect()->route('login')
+                ->with('success', 'Akun perguruan tinggi Anda sudah aktif sebelumnya. Silakan login.');
+        }
+
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        return redirect()->route('login')
+            ->with('success', 'Aktivasi berhasil! Akun dan perguruan tinggi Anda sudah aktif. Silakan login.');
+    }
+
+    /**
+     * Resend tenant activation email.
+     */
+    public function resendActivation(Request $request)
+    {
+        $request->validate([
+            'email' => ['required', 'email'],
+        ]);
+
+        $admin = User::where('email', $request->email)
+            ->where('role', 'admin_tenant')
+            ->first();
+
+        if (!$admin || !$admin->tenant) {
+            return back()->with('error', 'Email admin perguruan tinggi tidak ditemukan.');
+        }
+
+        if ($admin->email_verified_at) {
+            return redirect()->route('login')
+                ->with('success', 'Akun sudah aktif. Silakan langsung login.');
+        }
+
+        try {
+            EmailService::sendTenantActivation($admin->tenant, $admin);
+        } catch (\Throwable $e) {
+            Log::error('Failed to resend tenant activation email', [
+                'user_id' => $admin->id,
+                'error' => $e->getMessage(),
+            ]);
+
+            return back()
+                ->with('unverified_email', $admin->email)
+                ->with('error', 'Gagal mengirim ulang email aktivasi. Silakan coba lagi nanti.');
+        }
+
+        return redirect()->route('login')
+            ->with('success', 'Link aktivasi baru telah dikirim ke ' . $admin->email . '.');
     }
 
     /**

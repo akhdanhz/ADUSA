@@ -65,6 +65,10 @@ return [
             'transport' => 'resend',
         ],
 
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'sendmail' => [
             'transport' => 'sendmail',
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
@@ -111,8 +115,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'noreply@ereport.systems'),
-        'name' => env('MAIL_FROM_NAME', 'e-Report'),
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@adusa.my.id'),
+        'name' => env('MAIL_FROM_NAME', 'ADUSA'),
     ],
 
 ];

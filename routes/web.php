@@ -43,6 +43,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::get('/register', [\App\Http\Controllers\TenantController::class, 'showRegistrationForm'])->name('register');
     Route::post('/register', [\App\Http\Controllers\TenantController::class, 'register'])->name('register.store');
+    Route::post('/tenant/activate/resend', [\App\Http\Controllers\TenantController::class, 'resendActivation'])
+        ->middleware('throttle:3,1')
+        ->name('tenant.activate.resend');
 
     // Self-Registration with Join Code
     Route::get('/register/join', [\App\Http\Controllers\JoinTenantController::class, 'showRegistrationForm'])->name('register.join');
@@ -54,6 +57,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
+
+Route::get('/tenant/activate/{user}/{hash}', [\App\Http\Controllers\TenantController::class, 'activate'])
+    ->middleware('signed')
+    ->name('tenant.activate');
 
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
@@ -205,6 +212,8 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::get('/tenants', [\App\Http\Controllers\AdminController::class, 'tenants'])->name('admin.tenants');
         Route::get('/tenants/{tenant}', [\App\Http\Controllers\AdminController::class, 'tenantDetail'])->name('admin.tenant.detail');
         Route::post('/tenants/{tenant}/toggle-status', [\App\Http\Controllers\AdminController::class, 'toggleTenantStatus'])->name('admin.tenant.toggle-status');
+        Route::post('/tenants/{tenant}/resend-activation', [\App\Http\Controllers\AdminController::class, 'resendTenantActivation'])->name('admin.tenant.resend-activation');
+        Route::post('/tenants/{tenant}/manual-activate', [\App\Http\Controllers\AdminController::class, 'manualActivateTenant'])->name('admin.tenant.manual-activate');
         Route::get('/audit-logs', [\App\Http\Controllers\AdminController::class, 'auditLogs'])->name('admin.audit-logs');
         Route::get('/backup', [\App\Http\Controllers\AdminController::class, 'backup'])->name('admin.backup');
 

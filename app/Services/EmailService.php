@@ -286,4 +286,29 @@ class EmailService
             ]);
         }
     }
+
+    /**
+     * Send tenant activation link email to new tenant admin.
+     */
+    public static function sendTenantActivation(Tenant $tenant, User $admin): void
+    {
+        $activationUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+            'tenant.activate',
+            now()->addHours(24),
+            [
+                'user' => $admin->id,
+                'hash' => sha1($admin->email),
+            ]
+        );
+
+        Mail::to($admin->email)->send(
+            new \App\Mail\TenantActivationMail($tenant, $admin, $activationUrl)
+        );
+
+        Log::info('Tenant activation email sent', [
+            'tenant_id' => $tenant->id,
+            'user_id' => $admin->id,
+            'recipient' => $admin->email,
+        ]);
+    }
 }

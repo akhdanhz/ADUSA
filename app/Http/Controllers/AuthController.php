@@ -93,6 +93,16 @@ class AuthController extends Controller
             ]);
         }
 
+        // Check if tenant admin has activated their email
+        if ($user->role === 'admin_tenant' && is_null($user->email_verified_at)) {
+            return back()
+                ->withInput($request->only('username'))
+                ->with('unverified_email', $user->email)
+                ->withErrors([
+                    'username' => ['Akun perguruan tinggi belum diaktivasi. Silakan cek email (' . $user->email . ') untuk klik link aktivasi.'],
+                ]);
+        }
+
         // Check if user is approved
         if (!$user->is_approved) {
             // Log them in temporarily so they can see the pending approval page

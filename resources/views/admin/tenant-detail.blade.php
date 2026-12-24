@@ -98,13 +98,26 @@
 
         <!-- Sidebar -->
         <div class="space-y-6">
+            @php
+                $adminUser = $tenant->users->firstWhere('role', 'admin_tenant');
+                $isPendingActivation = $adminUser && is_null($adminUser->email_verified_at);
+            @endphp
             <!-- Status -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Status Akun</h3>
-                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
-                    {{ $tenant->isSuspended() ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                    {{ $tenant->isSuspended() ? 'Dinonaktifkan' : 'Aktif' }}
-                </span>
+                @if($tenant->isSuspended())
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-red-100 text-red-700">
+                        Dinonaktifkan
+                    </span>
+                @elseif($isPendingActivation)
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-amber-100 text-amber-700">
+                        Menunggu Aktivasi Email
+                    </span>
+                @else
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-green-100 text-green-700">
+                        Aktif
+                    </span>
+                @endif
 
                 @if($tenant->isSuspended() && isset($tenant->settings['suspended_at']))
                 <div class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
@@ -140,6 +153,21 @@
             <!-- Actions -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Aksi</h3>
+
+                @if($isPendingActivation)
+                <form method="POST" action="{{ route('admin.tenant.resend-activation', $tenant) }}" class="mb-3">
+                    @csrf
+                    <button type="submit" class="w-full btn-secondary flex items-center justify-center">
+                        Kirim Ulang Link Aktivasi
+                    </button>
+                </form>
+                <form method="POST" action="{{ route('admin.tenant.manual-activate', $tenant) }}" class="mb-3">
+                    @csrf
+                    <button type="submit" class="w-full btn-primary flex items-center justify-center">
+                        Aktivasi Manual
+                    </button>
+                </form>
+                @endif
                 
                 @if($tenant->isSuspended())
                 <form method="POST" action="{{ route('admin.tenant.toggle-status', $tenant) }}" class="mb-3">

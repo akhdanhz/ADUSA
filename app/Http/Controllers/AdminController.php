@@ -6,9 +6,11 @@ use App\Models\AuditLog;
 use App\Models\Report;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\EmailService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class AdminController extends Controller
 {
@@ -17,7 +19,10 @@ class AdminController extends Controller
      */
     public function tenants(Request $request)
     {
-        $query = Tenant::withCount('users');
+        $query = Tenant::withCount('users')
+            ->with(['users' => function ($q) {
+                $q->where('role', 'admin_tenant')->select('id', 'tenant_id', 'email', 'email_verified_at');
+            }]);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -33,6 +38,8 @@ class AdminController extends Controller
                 $query->whereNotNull('settings->suspended_at');
             } elseif ($request->status === 'active') {
                 $query->whereNull('settings->suspended_at');
+            } elseif ($request->status === 'pending_activation') {
+                $query->whereHas('users', fn($q) => $q->where('role', 'admin_tenant')->whereNull('email_verified_at'));
             }
         }
 
@@ -42,6 +49,7 @@ class AdminController extends Controller
         $totalTenants = Tenant::count();
         $activeTenants = Tenant::whereNull('settings->suspended_at')->count();
         $suspendedTenants = Tenant::whereNotNull('settings->suspended_at')->count();
+        $pendingActivationTenants = Tenant::whereHas('users', fn($q) => $q->where('role', 'admin_tenant')->whereNull('email_verified_at'))->count();
         $totalUsers = User::whereNotNull('tenant_id')->count();
 
         return view('admin.tenants', compact(
@@ -49,6 +57,7 @@ class AdminController extends Controller
             'totalTenants',
             'activeTenants',
             'suspendedTenants',
+            'pendingActivationTenants',
             'totalUsers'
         ));
     }
@@ -118,6 +127,68 @@ class AdminController extends Controller
         }
 
         return back()->with('error', 'Aksi tidak valid.');
+    }
+
+    /**
+     * Super Admin - Resend tenant activation email.
+     */
+    public function resendTenantActivation(Request $request, Tenant $tenant)
+    {
+        $admin = $tenant->users()->where('role', 'admin_tenant')->first();
+
+        if (!$admin) {
+            return back()->with('error', 'Admin perguruan tinggi tidak ditemukan.');
+        }
+
+        if ($admin->email_verified_at) {
+            return back()->with('success', "Akun {$tenant->name} sudah aktif.");
+        }
+
+        try {
+            EmailService::sendTenantActivation($tenant, $admin);
+
+            AuditLog::create([
+                'user_id' => auth()->id(),
+                'action' => 'tenant_activation_resent',
+                'description' => "Super Admin resent activation link for tenant '{$tenant->name}' to {$admin->email}",
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+            ]);
+
+            return back()->with('success', "Link aktivasi berhasil dikirim ulang ke {$admin->email}.");
+        } catch (\Throwable $e) {
+            Log::error('Super Admin failed to resend tenant activation', [
+                'tenant_id' => $tenant->id,
+                'error' => $e->getMessage(),
+            ]);
+
+            return back()->with('error', 'Gagal mengirim email aktivasi. Periksa konfigurasi SMTP.');
+        }
+    }
+
+    /**
+     * Super Admin - Manually activate tenant admin email.
+     */
+    public function manualActivateTenant(Request $request, Tenant $tenant)
+    {
+        $updated = $tenant->users()
+            ->where('role', 'admin_tenant')
+            ->whereNull('email_verified_at')
+            ->update(['email_verified_at' => now()]);
+
+        if ($updated === 0) {
+            return back()->with('success', "Tenant {$tenant->name} sudah aktif sebelumnya.");
+        }
+
+        AuditLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'tenant_manual_activated',
+            'description' => "Super Admin manually activated tenant '{$tenant->name}'",
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        return back()->with('success', "Tenant {$tenant->name} berhasil diaktivasi secara manual.");
     }
 
     /**
