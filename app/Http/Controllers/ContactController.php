@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 class ContactController extends Controller
 {
     // Contact information constants
-    const SUPPORT_EMAIL = 'support@adusa.systems';
+    const SUPPORT_EMAIL = 'support@adusa.my.id';
     const SUPPORT_WHATSAPP = '+6285624036962';
     const SUPPORT_WHATSAPP_FORMATTED = '6285624036962';
 
@@ -32,7 +32,7 @@ class ContactController extends Controller
         ]);
 
         try {
-            ContactMessage::create([
+            $contactMessage = ContactMessage::create([
                 'source' => ContactMessage::SOURCE_LANDING,
                 'channel' => ContactMessage::CHANNEL_WEB,
                 'type' => 'inquiry',
@@ -43,6 +43,8 @@ class ContactController extends Controller
                 'message' => $validated['message'],
                 'status' => ContactMessage::STATUS_UNREAD,
             ]);
+
+            $this->notifySupportInbox($contactMessage);
 
             return response()->json([
                 'success' => true,
@@ -97,7 +99,7 @@ class ContactController extends Controller
         $user = Auth::user();
 
         try {
-            ContactMessage::create([
+            $contactMessage = ContactMessage::create([
                 'user_id' => $user->id,
                 'tenant_id' => $user->tenant_id,
                 'source' => ContactMessage::SOURCE_APP,
@@ -112,6 +114,7 @@ class ContactController extends Controller
                 'status' => ContactMessage::STATUS_UNREAD,
             ]);
 
+            $this->notifySupportInbox($contactMessage);
 
             return response()->json([
                 'success' => true,
@@ -431,6 +434,39 @@ class ContactController extends Controller
             Log::error('Reply error: ' . $e->getMessage());
 
             return back()->with('error', 'Gagal mengirim balasan: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Forward incoming support/landing message notification to support@adusa.my.id.
+     */
+    private function notifySupportInbox(ContactMessage $contactMessage): void
+    {
+        try {
+            $sourceLabel = $contactMessage->source === ContactMessage::SOURCE_LANDING
+                ? 'Halaman Home'
+                : 'Hubungi Support';
+
+            $subject = '[ADUSA ' . $sourceLabel . '] ' . ($contactMessage->subject ?: 'Pesan Baru dari ' . $contactMessage->name);
+
+            $body = "Pesan baru masuk dari {$sourceLabel}:\n\n"
+                . "Nama: {$contactMessage->name}\n"
+                . "Email: {$contactMessage->email}\n"
+                . ($contactMessage->tenant_name ? "Perguruan Tinggi: {$contactMessage->tenant_name}\n" : '')
+                . ($contactMessage->phone ? "WhatsApp/HP: {$contactMessage->phone}\n" : '')
+                . "Tipe: {$contactMessage->type}\n\n"
+                . "Isi Pesan:\n{$contactMessage->message}\n";
+
+            Mail::raw($body, function ($mail) use ($contactMessage, $subject) {
+                $mail->to(self::SUPPORT_EMAIL)
+                    ->replyTo($contactMessage->email, $contactMessage->name)
+                    ->subject($subject);
+            });
+        } catch (\Throwable $e) {
+            Log::warning('Failed to forward support message to email', [
+                'contact_message_id' => $contactMessage->id,
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 

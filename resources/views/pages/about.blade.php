@@ -235,11 +235,11 @@
                     membantu perguruan tinggi-perguruan tinggi di Indonesia dalam transformasi digital mereka.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="mailto:support@adusa.systems" class="inline-flex items-center px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
+                    <a href="mailto:support@adusa.my.id" class="inline-flex items-center px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        support@adusa.systems
+                        support@adusa.my.id
                     </a>
                     <a href="https://wa.me/6285624036962" target="_blank" class="inline-flex items-center px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 rounded-xl transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">

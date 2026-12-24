@@ -286,7 +286,7 @@
                         Jika Anda memiliki pertanyaan tentang Syarat dan Ketentuan ini, silakan hubungi kami:
                     </p>
                     <div class="space-y-2 text-white/80">
-                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@adusa.systems" class="text-emerald-400 hover:text-emerald-300">support@adusa.systems</a></p>
+                        <p><strong class="text-white">Email:</strong> <a href="mailto:support@adusa.my.id" class="text-emerald-400 hover:text-emerald-300">support@adusa.my.id</a></p>
                         <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/6285624036962" class="text-emerald-400 hover:text-emerald-300">+62 856 240 369 62</a></p>
                         <p><strong class="text-white">Perusahaan:</strong> PT. Kreasi Digital Creative Minds Indonesia</p>
                     </div>
