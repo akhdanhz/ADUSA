@@ -9,7 +9,6 @@ use App\Models\Report;
 use App\Models\ReportAuditLog;
 use App\Models\User;
 use App\Services\EmailService;
-use App\Services\GamificationService;
 use App\Services\SentimentAnalysisService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -222,8 +221,7 @@ class ReportController extends Controller
         $title = $validated['title'];
         $content = $validated['content'];
 
-        $userCategory = $validated['category'] ?? null;
-        $initialCategory = $userCategory ?? 'aspirasi';
+        $initialCategory = 'aspirasi';
 
         $report = Report::create([
             'tenant_id' => $user->tenant_id,
@@ -260,21 +258,10 @@ class ReportController extends Controller
         // Send email notifications
         EmailService::notifyReportSubmitted($report);
 
-        // Award gamification points (Only for Students)
-        if ($user->role === 'mahasiswa') {
-            $gamification = app(GamificationService::class);
-            $isFirstReport = $user->reports()->count() === 1;
-
-            if ($isFirstReport) {
-                $gamification->awardPoints($user, 'first_report', $report);
-            }
-            $gamification->awardPoints($user, 'report_submitted', $report);
-        }
-
         // Run Gemini AI analysis, auto-assignment, audit log & critical alerts after response
         \App\Jobs\AnalyzeReportWithAi::dispatchAfterResponse(
             $report->id,
-            $userCategory === null,
+            true,
             $accusedUserIds
         );
 

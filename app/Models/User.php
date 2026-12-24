@@ -22,9 +22,6 @@ class User extends Authenticatable
         'identity_number',
         'phone',
         'email_preferences',
-        'total_points',
-        'current_streak',
-        'last_activity_date',
         'avatar_path',
         'is_approved',
     ];
@@ -41,9 +38,6 @@ class User extends Authenticatable
             'password' => 'hashed',
             'locked_until' => 'datetime',
             'email_preferences' => 'array',
-            'last_activity_date' => 'date',
-            'total_points' => 'integer',
-            'current_streak' => 'integer',
         ];
     }
 
@@ -224,24 +218,6 @@ class User extends Authenticatable
     public function getAccusedCountAttribute(): int
     {
         return $this->reportsAsAccused()->count();
-    }
-
-    /**
-     * Get badges earned by this user.
-     */
-    public function badges(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
-    {
-        return $this->belongsToMany(Badge::class, 'user_badges')
-            ->withPivot('earned_at')
-            ->withTimestamps();
-    }
-
-    /**
-     * Get points history for this user.
-     */
-    public function points(): \Illuminate\Database\Eloquent\Relations\HasMany
-    {
-        return $this->hasMany(UserPoint::class);
     }
 
     /**

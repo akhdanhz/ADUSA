@@ -75,9 +75,6 @@ Route::middleware(['auth', 'approved'])->group(function () {
     // Main Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Leaderboard
-    Route::get('/leaderboard', [\App\Http\Controllers\LeaderboardController::class, 'index'])->name('leaderboard.index');
-
     // Profile & Settings - All authenticated users
     Route::prefix('profile')->group(function () {
         Route::get('/', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');

@@ -40,42 +40,12 @@
                 @error('content')<p class="mt-1 text-sm text-danger-600">{{ $message }}</p>@enderror
             </div>
 
-            <!-- Category Selection -->
-            <div>
-                <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
-                    Kategori Pengaduan
-                    <span class="text-gray-400 font-normal text-xs ml-1">(Opsional — AI akan menentukan jika tidak dipilih)</span>
-                </label>
-                <div class="relative">
-                    <select id="category" name="category"
-                        class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent appearance-none bg-white text-gray-700 @error('category') border-danger-500 @enderror">
-                        <option value="">Biarkan AI menentukan kategori</option>
-                        <option value="fasilitas" {{ old('category') == 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
-                        <option value="akademik" {{ old('category') == 'akademik' ? 'selected' : '' }}>Akademik</option>
-                        <option value="sosial" {{ old('category') == 'sosial' ? 'selected' : '' }}>Sosial</option>
-                        <option value="keamanan" {{ old('category') == 'keamanan' ? 'selected' : '' }}>Keamanan</option>
-                        <option value="administrasi" {{ old('category') == 'administrasi' ? 'selected' : '' }}>Administrasi</option>
-                        <option value="aspirasi" {{ old('category') == 'aspirasi' ? 'selected' : '' }}>Aspirasi</option>
-                    </select>
-                    <!-- Chevron icon -->
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </div>
-                </div>
-                @error('category')
-                    <p class="mt-1 text-sm text-danger-600">{{ $message }}</p>
-                @enderror
-                <!-- Preview badge: shows selected category with icon -->
-                <div id="category-preview" class="hidden mt-2">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                        </svg>
-                        Kategori dipilih: <strong id="category-label"></strong>
-                    </span>
-                </div>
+            <!-- Auto Category Info -->
+            <div class="flex items-center gap-2 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                <svg class="w-4 h-4 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>Kategori aduan akan ditentukan secara otomatis oleh sistem AI berdasarkan isi aduan Anda.</span>
             </div>
 
             <!-- Attachment -->
@@ -193,38 +163,6 @@
         content.addEventListener('input', function () {
             charCount.textContent = this.value.length;
         });
-
-        // Category preview badge
-        const categorySelect = document.getElementById('category');
-        const categoryPreview = document.getElementById('category-preview');
-        const categoryLabel = document.getElementById('category-label');
-
-        if (categorySelect) {
-            // Show badge on initial load if old value exists
-            if (categorySelect.value) {
-                const selectedOption = categorySelect.options[categorySelect.selectedIndex];
-                categoryLabel.textContent = selectedOption.text;
-                categoryPreview.classList.remove('hidden');
-            }
-
-            categorySelect.addEventListener('change', function () {
-                if (this.value) {
-                    const selectedOption = this.options[this.selectedIndex];
-                    categoryLabel.textContent = selectedOption.text;
-                    categoryPreview.classList.remove('hidden');
-                    // Animate in
-                    categoryPreview.style.opacity = '0';
-                    categoryPreview.style.transform = 'translateY(-4px)';
-                    requestAnimationFrame(() => {
-                        categoryPreview.style.transition = 'all 0.2s ease';
-                        categoryPreview.style.opacity = '1';
-                        categoryPreview.style.transform = 'translateY(0)';
-                    });
-                } else {
-                    categoryPreview.classList.add('hidden');
-                }
-            });
-        }
 
         // File name display
         const fileInput = document.getElementById('attachment');
