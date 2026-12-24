@@ -40,7 +40,7 @@ class ReportController extends Controller
         // Filter by tenant for non-super admins
         if (!$user->isSuperAdmin()) {
             if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
-                $query->where('tenant_id', $user->tenant_id);
+                $query->where('tenant_id', $user->tenant_id)->visibleTo($user);
             } else {
                 // Students see only their own reports
                 $query->where('user_id', $user->id);
@@ -277,14 +277,8 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Authorization check
-        if (!$user->isSuperAdmin()) {
-            if ($user->tenant_id !== $report->tenant_id) {
-                abort(403);
-            }
-            // Regular users can only view their own reports
-            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
-                abort(403);
-            }
+        if (!$user->canAccessReport($report)) {
+            abort(403);
         }
 
         $report->load(['user', 'tenant', 'accusedUsers', 'auditLogs', 'comments']);
@@ -299,12 +293,11 @@ class ReportController extends Controller
     {
         $user = auth()->user();
 
-        // Only admin_tenant, pimpinan, staf_kemahasiswaan can update status
         if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && !$user->isSuperAdmin()) {
             abort(403);
         }
 
-        if ($user->tenant_id !== $report->tenant_id && !$user->isSuperAdmin()) {
+        if (!$user->canAccessReport($report)) {
             abort(403);
         }
 
@@ -456,8 +449,7 @@ class ReportController extends Controller
             abort(403);
         }
 
-        // Must be same tenant
-        if ($user->tenant_id !== $report->tenant_id && !$user->isSuperAdmin()) {
+        if (!$user->canAccessReport($report)) {
             abort(403);
         }
 
@@ -592,8 +584,10 @@ class ReportController extends Controller
             'data' => ['report_id' => $report->id],
         ]);
 
-        // Send email notification
-        EmailService::notifyReportAssigned($report, $assignedUser);
+        // Send email notification only for admin_tenant (staff_tenant uses in-app notification)
+        if ($assignedUser->role === 'admin_tenant') {
+            EmailService::notifyReportAssigned($report, $assignedUser);
+        }
 
 
         return back()->with('success', 'Aduan berhasil ditugaskan ke ' . $assignedUser->name);
@@ -628,13 +622,8 @@ class ReportController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->isSuperAdmin()) {
-            if ($user->tenant_id !== $report->tenant_id) {
-                abort(403);
-            }
-            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
-                abort(403);
-            }
+        if (!$user->canAccessReport($report)) {
+            abort(403);
         }
 
         $ready = $report->ai_sentiment !== null || $report->ai_analysis !== null || $report->ai_summary !== null;
@@ -660,13 +649,8 @@ class ReportController extends Controller
         $user = auth()->user();
 
         // Authorization check
-        if (!$user->isSuperAdmin()) {
-            if ($user->tenant_id !== $report->tenant_id) {
-                abort(403);
-            }
-            if (!$user->hasAnyRole(['admin_tenant', 'staff_tenant']) && $user->id !== $report->user_id) {
-                abort(403);
-            }
+        if (!$user->canAccessReport($report)) {
+            abort(403);
         }
 
         $result = $this->geminiService->analyzeReport(

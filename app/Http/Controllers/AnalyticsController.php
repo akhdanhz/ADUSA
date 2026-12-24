@@ -56,19 +56,19 @@ class AnalyticsController extends Controller
         $startOfLastMonth = $now->copy()->subMonth()->startOfMonth();
         $endOfLastMonth = $now->copy()->subMonth()->endOfMonth();
 
-        $totalReports = Report::where('tenant_id', $tenantId)->count();
-        $thisMonthReports = Report::where('tenant_id', $tenantId)
+        $totalReports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())->count();
+        $thisMonthReports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->where('created_at', '>=', $startOfMonth)
             ->count();
-        $lastMonthReports = Report::where('tenant_id', $tenantId)
+        $lastMonthReports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
             ->count();
 
-        $pendingReports = Report::where('tenant_id', $tenantId)
+        $pendingReports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->whereIn('status', ['dikirim', 'diproses'])
             ->count();
 
-        $completedReports = Report::where('tenant_id', $tenantId)
+        $completedReports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->where('status', 'selesai')
             ->count();
 
@@ -83,7 +83,7 @@ class AnalyticsController extends Controller
             $avgQuery = 'AVG(DATEDIFF(updated_at, created_at)) as avg_days';
         }
 
-        $avgResolutionDays = Report::where('tenant_id', $tenantId)
+        $avgResolutionDays = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->where('status', 'selesai')
             ->whereNotNull('updated_at')
             ->selectRaw($avgQuery)
@@ -109,7 +109,7 @@ class AnalyticsController extends Controller
      */
     private function getReportsByCategory($tenantId)
     {
-        $reports = Report::where('tenant_id', $tenantId)
+        $reports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->select(DB::raw('LOWER(COALESCE(manual_category, ai_category, category)) as final_category'), DB::raw('count(*) as total'))
             ->groupBy('final_category')
             ->orderByDesc('total')
@@ -147,7 +147,7 @@ class AnalyticsController extends Controller
      */
     private function getReportsByStatus($tenantId)
     {
-        return Report::where('tenant_id', $tenantId)
+        return Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->select('status', DB::raw('count(*) as total'))
             ->groupBy('status')
             ->get()
@@ -178,7 +178,7 @@ class AnalyticsController extends Controller
             $selectMonth = "DATE_FORMAT(created_at, '%Y-%m') as month";
         }
 
-        $reports = Report::where('tenant_id', $tenantId)
+        $reports = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->where('created_at', '>=', Carbon::now()->subMonths(6))
             ->select(DB::raw($selectMonth), DB::raw('count(*) as total'))
             ->groupBy('month')
@@ -198,7 +198,7 @@ class AnalyticsController extends Controller
      */
     private function getClassificationStats($tenantId)
     {
-        $classifications = Report::where('tenant_id', $tenantId)
+        $classifications = Report::where('tenant_id', $tenantId)->visibleTo(auth()->user())
             ->select(
                 DB::raw('COALESCE(manual_sentiment, ai_sentiment, "netral") as classification'),
                 DB::raw('count(*) as total')

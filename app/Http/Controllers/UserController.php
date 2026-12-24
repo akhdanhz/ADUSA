@@ -104,6 +104,8 @@ class UserController extends Controller
                 'string',
                 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/',
             ],
+            'assigned_categories' => ['nullable', 'array'],
+            'assigned_categories.*' => ['string', Rule::in(\App\Models\Report::CATEGORIES)],
         ], [
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'username.min' => 'Username minimal 8 karakter.',
@@ -116,6 +118,10 @@ class UserController extends Controller
             'password.symbols' => 'Password harus ada simbol.',
         ]);
 
+        $assignedCategories = $validated['role'] === 'staff_tenant'
+            ? array_values(array_unique($validated['assigned_categories'] ?? []))
+            : [];
+
         User::create([
             'tenant_id' => auth()->user()->tenant_id,
             'name' => $validated['name'],
@@ -123,6 +129,7 @@ class UserController extends Controller
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
+            'assigned_categories' => $assignedCategories !== [] ? $assignedCategories : null,
             'identity_number' => $validated['identity_number'] ?? null,
             'phone' => $this->normalizePhone($validated['phone'] ?? null),
             'email_verified_at' => now(),
@@ -198,16 +205,23 @@ class UserController extends Controller
                 'string',
                 'regex:/^(\+62|62|0)?8[0-9]{8,13}$/',
             ],
+            'assigned_categories' => ['nullable', 'array'],
+            'assigned_categories.*' => ['string', Rule::in(\App\Models\Report::CATEGORIES)],
         ], [
             'username.regex' => 'Username hanya boleh huruf kecil dan angka.',
             'identity_number.regex' => 'NIP/NIM hanya boleh angka, titik (.), atau garis miring (/).',
             'phone.regex' => 'Format nomor HP tidak valid. Contoh: 08123456789 atau +628123456789',
         ]);
 
+        $assignedCategories = $validated['role'] === 'staff_tenant'
+            ? array_values(array_unique($validated['assigned_categories'] ?? []))
+            : [];
+
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->username = $validated['username'];
         $user->role = $validated['role'];
+        $user->assigned_categories = $assignedCategories !== [] ? $assignedCategories : null;
         $user->identity_number = $validated['identity_number'] ?? null;
         $user->phone = $this->normalizePhone($validated['phone'] ?? null);
 

@@ -19,6 +19,7 @@ class User extends Authenticatable
         'username',
         'password',
         'role',
+        'assigned_categories',
         'identity_number',
         'phone',
         'email_preferences',
@@ -38,6 +39,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'locked_until' => 'datetime',
             'email_preferences' => 'array',
+            'assigned_categories' => 'array',
         ];
     }
 
@@ -86,6 +88,66 @@ class User extends Authenticatable
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
+    }
+
+    /**
+     * Get categories assigned to this staff_tenant user (empty = all categories).
+     *
+     * @return array<int, string>
+     */
+    public function getAssignedCategories(): array
+    {
+        if ($this->role !== 'staff_tenant') {
+            return [];
+        }
+
+        $categories = $this->assigned_categories;
+        return is_array($categories) ? array_values(array_filter($categories)) : [];
+    }
+
+    /**
+     * Check if user has category-level access (empty assigned_categories = all).
+     */
+    public function hasCategoryAccess(?string $category): bool
+    {
+        if ($this->role !== 'staff_tenant') {
+            return true;
+        }
+
+        $assigned = $this->getAssignedCategories();
+        if ($assigned === []) {
+            return true;
+        }
+
+        return $category !== null && in_array($category, $assigned, true);
+    }
+
+    /**
+     * Check if user can access a specific report (by category or direct assignment).
+     */
+    public function canAccessReport(Report $report): bool
+    {
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        if ($this->tenant_id !== $report->tenant_id) {
+            return false;
+        }
+
+        if ($this->isMahasiswa()) {
+            return $this->id === $report->user_id;
+        }
+
+        if ($this->role === 'staff_tenant') {
+            if ((int) $report->assigned_to === (int) $this->id) {
+                return true;
+            }
+
+            return $this->hasCategoryAccess($report->category);
+        }
+
+        return true;
     }
 
     /**

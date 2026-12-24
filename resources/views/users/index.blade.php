@@ -238,6 +238,13 @@
                                 @else bg-secondary-100 text-secondary-700 @endif">
                                 {{ $user->getRoleDisplayName() }}
                             </span>
+                            @if($user->role === 'staff_tenant' && !empty($user->assigned_categories))
+                                <div class="flex flex-wrap gap-1 mt-1">
+                                    @foreach($user->assigned_categories as $cat)
+                                        <span class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] capitalize">{{ $cat }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <div class="flex items-center space-x-2 text-xs font-medium">

@@ -19,9 +19,9 @@ class EmailService
     public static function notifyReportSubmitted(Report $report): void
     {
         try {
-            // Get tenant's admin and BK staff emails
+            // Get tenant admin emails (staff_tenant uses in-app notification)
             $recipients = User::where('tenant_id', $report->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
+                ->where('role', 'admin_tenant')
                 ->where('id', '!=', $report->user_id) // Don't notify the reporter
                 ->whereNotNull('email')
                 ->pluck('email')

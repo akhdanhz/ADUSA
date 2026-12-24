@@ -56,14 +56,12 @@ class DashboardController extends Controller
         $tenantId = $user->tenant_id;
 
         if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
+            $base = Report::where('tenant_id', $tenantId)->visibleTo($user);
             return [
-                'total_reports' => Report::where('tenant_id', $tenantId)->count(),
-                'new_reports' => Report::where('tenant_id', $tenantId)
-                    ->where('created_at', '>=', now()->startOfWeek())->count(),
-                'pending_reports' => Report::where('tenant_id', $tenantId)
-                    ->where('status', 'dikirim')->count(),
-                'completed_reports' => Report::where('tenant_id', $tenantId)
-                    ->where('status', 'selesai')->count(),
+                'total_reports' => (clone $base)->count(),
+                'new_reports' => (clone $base)->where('created_at', '>=', now()->startOfWeek())->count(),
+                'pending_reports' => (clone $base)->where('status', 'dikirim')->count(),
+                'completed_reports' => (clone $base)->where('status', 'selesai')->count(),
                 'total_users' => User::where('tenant_id', $tenantId)->count(),
             ];
         }
@@ -201,7 +199,7 @@ class DashboardController extends Controller
         }
 
         if ($user->hasAnyRole(['admin_tenant', 'staff_tenant'])) {
-            return $query->where('tenant_id', $user->tenant_id)->get();
+            return $query->where('tenant_id', $user->tenant_id)->visibleTo($user)->get();
         }
 
         return $query->where('user_id', $user->id)->get();

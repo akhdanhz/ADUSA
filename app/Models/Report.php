@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -72,6 +73,26 @@ class Report extends Model
     public function reporter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Scope reports visible to the given user (isolates staff_tenant by assigned_categories or assigned_to).
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->role !== 'staff_tenant') {
+            return $query;
+        }
+
+        $categories = $user->getAssignedCategories();
+        if ($categories === []) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($categories, $user) {
+            $q->whereIn('category', $categories)
+              ->orWhere('assigned_to', $user->id);
+        });
     }
 
     /**

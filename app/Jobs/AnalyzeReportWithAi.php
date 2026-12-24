@@ -141,8 +141,28 @@ class AnalyzeReportWithAi implements ShouldQueue
                     'data' => ['report_id' => $report->id],
                 ]);
 
-                EmailService::notifyReportAssigned($report, $autoAssignedUser);
+                if ($autoAssignedUser->role === 'admin_tenant') {
+                    EmailService::notifyReportAssigned($report, $autoAssignedUser);
+                }
             }
+        }
+
+        // Notify staff_tenant handling this category (in-app only, skip if already auto-assigned)
+        $categoryStaff = User::where('tenant_id', $report->tenant_id)
+            ->where('role', 'staff_tenant')
+            ->where('id', '!=', $report->user_id)
+            ->get()
+            ->filter(fn (User $staff) => $staff->id !== $report->assigned_to && $staff->hasCategoryAccess($finalCategory));
+
+        foreach ($categoryStaff as $staff) {
+            Notification::create([
+                'user_id' => $staff->id,
+                'tenant_id' => $report->tenant_id,
+                'type' => 'new_report',
+                'title' => 'Aduan Baru (' . ucfirst($finalCategory) . ')',
+                'message' => "Aduan baru masuk pada kategori {$finalCategory}: '{$report->title}'",
+                'data' => ['report_id' => $report->id],
+            ]);
         }
 
         // Audit log for critical/high reports
@@ -161,10 +181,10 @@ class AnalyzeReportWithAi implements ShouldQueue
             );
         }
 
-        // Critical alert emails
+        // Critical alert emails (admin_tenant only)
         if ($report->urgency === 'critical') {
             $admins = User::where('tenant_id', $report->tenant_id)
-                ->whereIn('role', ['admin_tenant', 'staff_tenant'])
+                ->where('role', 'admin_tenant')
                 ->whereNotNull('email')
                 ->get();
 

@@ -67,6 +67,8 @@
                 @enderror
             </div>
 
+            @include('users._category-checkboxes')
+
             <!-- NIK/NIM -->
             <div>
                 <label for="identity_number" class="block text-sm font-medium text-gray-700 mb-2">
